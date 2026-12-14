@@ -8,15 +8,9 @@ Follow the [Velocity](./velocity) or [BungeeCord](./bungee) guide. Unsure which 
 
 ## 1. Install the plugins
 
-Start with [Paper](https://papermc.io/downloads/paper) 1.21.7+ running Java 21 or later. Download [LuckPerms](https://luckperms.net/download) for Bukkit and extract the TitanBans 1.0.0 distribution.
+Start with a supported [Paper](https://papermc.io/downloads/paper) installation. Review the [compatibility table](./compatibility) for tested Minecraft and Java combinations. Download [LuckPerms](https://luckperms.net/download) for Bukkit and extract the distribution archive supplied with TitanBans.
 
-Stop the server. Copy LuckPerms and the JAR from `backend/` into the server's plugins folder. Version numbers may vary.
-
-```text
-plugins/
-├── LuckPerms-Bukkit-5.5.17.jar
-└── titanbans-bukkit-1.0.0-all.jar
-```
+Stop the server. Copy LuckPerms and the Bukkit plugin JAR from the distribution's `backend/` directory into the server's `plugins/` folder. Leave the `proxy/` JARs out of this server.
 
 ## 2. Check startup
 

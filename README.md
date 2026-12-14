@@ -2,7 +2,7 @@
 
 [English](https://mizukilab.github.io/TitanBans-Wiki/) · [简体中文](https://mizukilab.github.io/TitanBans-Wiki/zh/)
 
-The English and Simplified Chinese handbook for TitanBans 1.0.0. The documentation repository is independent of the server plugin.
+The English and Simplified Chinese handbook for TitanBans. The documentation repository is independent of the server plugin.
 
 ## Local development
 
@@ -36,5 +36,6 @@ The check reads the generated pages, compares the two sets of articles and verif
 
 - Add both translations to the matching directories and update `docs/.vitepress/navigation.mjs`.
 - Store localized game captures in `docs/public/images/en/` and `docs/public/images/zh/`. Use test accounts and exclude private server data.
-- Keep product versions, platform requirements, default roles and commands in sync with the distribution.
+- Keep release numbers and tested builds in the two compatibility articles. Use directory names and stable filenames in tutorials.
+- To refresh the Java reference, run `./gradlew :titanbans-api:javadoc` in the plugin project. Replace `docs/public/api/reference/` with the contents of `titanbans-api/build/docs/javadoc/`, including search indexes, licenses and assets. Review the public packages and run the checks before pushing.
 - Never include plugin binaries, credentials, production logs or databases in this repository.

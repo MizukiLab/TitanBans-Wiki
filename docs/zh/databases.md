@@ -57,4 +57,10 @@ database:
 
 替换示例主机名。`${VARIABLE}` 必须占整个字段。为每个 Java 服务分别设置环境变量，远程连接配置证书验证。运行 `titanbans setup` 和 `titanbans health`，再确认两个节点能看到同一案件。
 
-存储层验证过 SQLite 3.50.3、MySQL 8.3.0、PostgreSQL 16.6 和 MongoDB 7.0.8。玩家实服测试使用 SQLite。
+## 连接正常，历史记录却是空的
+
+1. 暂停写入。对照备份检查数据库名称和 `network-id`。新建的 SQLite 空库也能通过健康检查。
+2. SQLite 相对路径以各自插件目录为起点。两台服务器使用相同的相对路径通常会打开两个文件。SQL 数据库请核对库名和 schema，MongoDB 除 URI 外还要核对 `name`。
+3. 在代理或单服用 `/tb case <编号>` 查询已知案件。能查到但限制未生效时，先查[作用域](./scopes)，避免重复导入。
+
+参阅[实测数据库](./compatibility)和[迁移指南](./migration)。

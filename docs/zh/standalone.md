@@ -4,7 +4,7 @@
 
 ## 安装
 
-1. 将 `backend/titanbans-bukkit-1.0.0-all.jar` 与 LuckPerms 放进 `plugins/`。
+1. 将发行包 `backend/` 目录中的 Bukkit 插件 JAR 与 LuckPerms 一起放入 `plugins/`。
 2. 启动服务器，等待控制台显示 `Done`。打开 `plugins/TitanBansBukkit/server.yml`。
 3. 核对以下字段，保留文件中的其余设置。新安装无需更改。
 

@@ -1,5 +1,12 @@
 # Backup and migration
 
+## Upgrade an existing TitanBans installation
+
+1. Record a known case code and a test player's active restrictions. Back up storage and all node settings before replacing files.
+2. Stop the backends, then the proxy. Replace each plugin JAR once, keeping a single copy per node. Compare `examples/` with local YAML and merge new keys without overwriting local values.
+3. Start the command host first. Run `tb setup`, `tb health` and `tb case <code>` in its console. Start backends and test chat, transfers and menus before reopening.
+4. If the checks fail, keep players out and restore the matching backups of the database, configuration and JARs together.
+
 ## Upgrading from MightyPunishment
 
 1. Stop every node and [back up your data](#what-should-i-back-up). Replace the old JARs together. The two versions use different messaging channels.

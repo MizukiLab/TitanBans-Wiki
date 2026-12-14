@@ -57,4 +57,10 @@ database:
 
 Replace example hosts. A `${VARIABLE}` must occupy the whole value. Set variables for each Java service and configure verified TLS remotely. Run `titanbans setup` and `titanbans health`, then verify the same case on both nodes.
 
-Storage tests covered SQLite 3.50.3, MySQL 8.3.0, PostgreSQL 16.6 and MongoDB 7.0.8. Live player tests used SQLite.
+## If the connection succeeds but history is empty
+
+1. Stop making changes. Check the database name and `network-id` against your backup. A fresh SQLite file can pass health checks.
+2. For SQLite, resolve relative paths from each plugin folder. Two servers with the same relative path usually open different files. For SQL check the database and schema. For MongoDB check `name` as well as the URI.
+3. Reopen a known case with `/tb case <code>` on the proxy or standalone server. If it is present but the restriction has no effect, check [scope](./scopes) before importing anything.
+
+See [tested databases](./compatibility) and [migration](./migration).

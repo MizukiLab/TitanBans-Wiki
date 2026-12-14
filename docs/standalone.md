@@ -4,7 +4,7 @@ Use this route for one independent Paper or Folia server. Check [Java and LuckPe
 
 ## Install
 
-1. Place `backend/titanbans-bukkit-1.0.0-all.jar` and LuckPerms in `plugins/`.
+1. Copy the Bukkit plugin JAR from the distribution's `backend/` directory and LuckPerms into `plugins/`.
 2. Start the server and wait for `Done` in the console. Open `plugins/TitanBansBukkit/server.yml`.
 3. Check these fields and keep the other settings. Fresh installations already use these values.
 

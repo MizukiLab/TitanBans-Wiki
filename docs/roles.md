@@ -42,3 +42,9 @@ roles:
 The highest role in one inheritance chain wins. Unrelated roles conflict and give no access. Explicit child `include` or `exclude` lists replace the corresponding parent lists.
 
 If an action still fails, check the target rank, `allowed-rules`, duration limit, scopes and [action permissions](./commands).
+
+## Verify a reviewer
+
+Use a test account without other staff roles. Grant `titanbans.role.reviewer` on the command host and sign in again. Check `/tb history River` and open a known case with `/tb case <code>`. On a test server, confirm `/tb mute River 5m network Test` is denied. If it succeeds, remove the test mute from the console and inspect inherited LuckPerms groups before using this account.
+
+The default moderator can issue temporary [IP bans](./commands) within the usual duration and scope limits. Avoid testing IP bans with accounts that share a connection.

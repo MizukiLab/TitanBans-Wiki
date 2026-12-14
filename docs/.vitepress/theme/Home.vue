@@ -16,7 +16,7 @@ const routes = [
   <main class="home" id="main-content">
     <header>
       <div>
-        <div class="kicker">MINECRAFT JAVA &nbsp; / &nbsp; {{ en ? 'HANDBOOK' : '插件手册' }} &nbsp; / &nbsp; 1.0.0</div>
+        <div class="kicker">MINECRAFT JAVA &nbsp; / &nbsp; {{ en ? 'HANDBOOK' : '插件手册' }}</div>
         <h1>Titan<span>Bans</span></h1>
         <p>{{ en ? 'Moderate a single Minecraft server or an entire network. Set rules, review case history and handle player appeals.' : '从一台服务器到整个群组，配置处罚规则、查询案件记录，处理玩家申诉。' }}</p>
         <a class="btn" :href="url('quick-start')">{{ en ? 'Quick start' : '快速开始' }}　→</a>
@@ -54,7 +54,7 @@ const routes = [
         <a v-for="[slug] in group.slice(2)" :key="slug" :href="url(slug)">{{ title(slug) }} <span>→</span></a>
       </section>
     </div>
-    <footer>MizukiLab　 /　TitanBans 1.0.0</footer>
+    <footer>MizukiLab　 /　TitanBans</footer>
   </main>
 </template>
 <style scoped>

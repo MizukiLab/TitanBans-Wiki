@@ -28,3 +28,7 @@
 ::: warning Folia
 Folia 拒绝加载 LuckPerms 5.5.17。请使用声明支持 Folia 的版本，例如 5.5.96。
 :::
+
+## 存储测试
+
+存储层验证过 SQLite 3.50.3、MySQL 8.3.0、PostgreSQL 16.6 和 MongoDB 7.0.8。玩家实服测试使用 SQLite。

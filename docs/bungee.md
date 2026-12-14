@@ -1,13 +1,13 @@
 # BungeeCord networks
 
-BungeeCord API 1.21-R0.4 · Java 21+ · `config.yml`
+Use this guide for a network with BungeeCord and Paper backends. Review [tested compatibility](./compatibility) before choosing platform builds.
 
-First confirm that players can join and switch servers through BungeeCord. Record the names under `servers` in your proxy configuration, for example `lobby` and `survival-1`.
+First confirm that players can join and switch servers through BungeeCord. Record the names under `servers` in `config.yml`, for example `lobby` and `survival-1`.
 
 ## Proxy
 
-1. Install LuckPerms for BungeeCord and `proxy/titanbans-bungee-1.0.0-all.jar` in the proxy's `plugins/`. Start once to generate files and stop.
-2. Locate `node.yml` in the generated plugin directory. The default MongoDB replica set needs `TB_MONGO_URI`. Alternatively replace the full [database block](./databases).
+1. Install LuckPerms for BungeeCord and the BungeeCord plugin JAR from the distribution's `proxy/` directory in the proxy's `plugins/`. Start once to generate files and stop.
+2. Open `plugins/TitanBans/node.yml`. The default MongoDB replica set needs `TB_MONGO_URI`. Alternatively replace the full [database block](./databases).
 3. Edit `config/network.yml` with your actual server names and fallback order. This example keeps the network ID `main`.
 
 ```yaml
@@ -24,7 +24,7 @@ Start the proxy and run `titanbans setup` and `titanbans health` in its console.
 
 ## Each Paper backend
 
-1. Install LuckPerms for Bukkit and `backend/titanbans-bukkit-1.0.0-all.jar`.
+1. Install LuckPerms for Bukkit and the Bukkit plugin JAR from the distribution's `backend/` directory.
 2. Create `plugins/TitanBansBukkit/` and copy `examples/network.yml` from the distribution into it as `server.yml`. Back up any existing file first.
 3. Confirm `mode: network`. Match the proxy's `network-id`, `database` and `messaging` on every backend. Configure the environment for each process and start it.
 

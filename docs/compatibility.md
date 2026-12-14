@@ -28,3 +28,7 @@ The last three runs used Java 25, SQLite and automated 1.21.11 protocol clients.
 ::: warning Folia
 Folia refuses LuckPerms 5.5.17. Use a build with Folia support such as 5.5.96.
 :::
+
+## Storage tests
+
+Storage tests covered SQLite 3.50.3, MySQL 8.3.0, PostgreSQL 16.6 and MongoDB 7.0.8. Live player tests used SQLite.

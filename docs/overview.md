@@ -1,6 +1,6 @@
 # Choose a deployment
 
-TitanBans 1.0.0 records warnings, kicks, mutes, bans and restrictions as cases. Each case has a seven-character code that both players and staff can use during review.
+TitanBans records warnings, kicks, mutes, bans and restrictions as cases. Each case has a seven-character code that both players and staff can use during review.
 
 ## Which files go where?
 
@@ -12,7 +12,7 @@ Extract the distribution and follow one route. Paths in the table start at the e
 | [Velocity](./velocity) | Velocity JAR from `proxy/` | Same Bukkit JAR |
 | [BungeeCord](./bungee) | Bungee JAR from `proxy/` | Same Bukkit JAR |
 
-Install LuckPerms wherever you install TitanBans. Developers use `api/` for compilation. The `examples/` directory contains configuration templates.
+Install LuckPerms wherever you install TitanBans. For integration dependencies see the [Java API guide](./api). The `examples/` directory contains configuration templates.
 
 ## Where does the data live?
 
@@ -21,3 +21,7 @@ Install LuckPerms wherever you install TitanBans. Developers use `api/` for comp
 - Menus and dialogs travel over the player connection by default. Redis and RabbitMQ require separate services only when selected.
 
 Check [compatibility](./compatibility) first. If you already have case history, read the [migration guide](./migration).
+
+## Plan a network
+
+For a lobby and a survival server, run one proxy and install the Bukkit plugin on both backends. Match `network-id`, storage and messaging on all three processes. Register `lobby` and `survival-1` under those exact names on the proxy and in the TitanBans groups. Pick a shared database server if the backends run on different machines. [Check which files belong to each process](./configuration).

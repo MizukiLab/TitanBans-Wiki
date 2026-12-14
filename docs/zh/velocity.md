@@ -1,13 +1,13 @@
 # Velocity 群组服
 
-Velocity 4.2.0 · Java 25 · `velocity.toml`
+本指南介绍 Velocity 代理与 Paper 子服组成的群组网络。选择平台构建前，请先查看[实测兼容性](./compatibility)。
 
-先让玩家能通过 Velocity 正常进入并切换子服。记下代理配置中 `servers` 下的名称，例如 `lobby` 和 `survival-1`。
+先让玩家能通过 Velocity 正常进入并切换子服。记下代理配置 `velocity.toml` 中 `servers` 下的名称，例如 `lobby` 和 `survival-1`。
 
 ## 代理端
 
-1. 在代理 `plugins/` 安装 Velocity 版 LuckPerms 和 `proxy/titanbans-velocity-1.0.0-all.jar`。首次启动生成文件后停服。
-2. 在插件生成的目录中找到 `node.yml`。默认使用 MongoDB 副本集，需要设置 `TB_MONGO_URI`。也可替换整个 [database 配置块](./databases)。
+1. 在代理 `plugins/` 安装 Velocity 版 LuckPerms 和发行包 `proxy/` 目录中的 Velocity 插件 JAR。首次启动生成文件后停服。
+2. 打开 `plugins/titanbans/node.yml`。默认使用 MongoDB 副本集，需要设置 `TB_MONGO_URI`。也可替换整个 [database 配置块](./databases)。
 3. 修改 `config/network.yml`，按实际名称配置分组和回退服务器。以下示例保留 `main` 作为网络 ID。
 
 ```yaml
@@ -24,7 +24,7 @@ fallback-servers: [lobby]
 
 ## 每台 Paper 子服
 
-1. 安装 Bukkit 版 LuckPerms 和 `backend/titanbans-bukkit-1.0.0-all.jar`。
+1. 安装 Bukkit 版 LuckPerms 和发行包 `backend/` 目录中的 Bukkit 插件 JAR。
 2. 新建 `plugins/TitanBansBukkit/`，将发行包的 `examples/network.yml` 复制为其中的 `server.yml`。已有文件请先备份。
 3. 核对 `mode: network`。将代理的 `network-id`、`database` 和 `messaging` 三段同步到每台子服，配置相同环境变量，再启动。
 

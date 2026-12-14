@@ -8,15 +8,9 @@
 
 ## 1. 安装插件
 
-准备运行 Java 21 或更高版本的 [Paper](https://papermc.io/downloads/paper) 1.21.7+ 服务器。从 [LuckPerms](https://luckperms.net/download) 下载 Bukkit 版本，再解压 TitanBans 1.0.0 发行包。
+准备一台 [Paper](https://papermc.io/downloads/paper) 服务器。具体受支持的 Minecraft 与 Java 组合请查看[兼容性表](./compatibility)。从 [LuckPerms](https://luckperms.net/download) 下载 Bukkit 版本，并解压 TitanBans 发行包。
 
-停止服务器，把 LuckPerms 和发行包 `backend/` 里的插件放到服务器目录下。版本号可能不同。
-
-```text
-plugins/
-├── LuckPerms-Bukkit-5.5.17.jar
-└── titanbans-bukkit-1.0.0-all.jar
-```
+停止服务器，将 LuckPerms JAR 和发行包 `backend/` 目录中的 Bukkit 插件 JAR 放入服务器的 `plugins/` 目录。单服无需安装 `proxy/` 中的文件。
 
 ## 2. 检查启动状态
 

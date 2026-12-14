@@ -42,3 +42,9 @@ roles:
 同一继承链取最高角色。无继承关系的多个角色会产生冲突并失去访问权限。子角色显式写出的 `include` 或 `exclude` 会替换对应的父级列表。
 
 授予了角色却不能处罚时，依次检查目标等级、`allowed-rules`、时长上限、作用域和[动作权限](./commands)。
+
+## 验证只读角色
+
+使用没有其他管理角色的测试账号。在命令所在节点授予 `titanbans.role.reviewer` 后重新登录。用 `/tb history River` 查询历史，再用 `/tb case <编号>` 打开已知案件。在测试服确认 `/tb mute River 5m network Test` 会被拒绝。如果意外成功，请立即在控制台解除测试禁言，再检查 LuckPerms 继承的权限组。
+
+默认 moderator 可在时长和作用域限制内执行临时 [IP 封禁](./commands)。避免使用共享同一连接的账号测试 IP 封禁。

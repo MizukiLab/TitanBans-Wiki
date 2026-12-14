@@ -1,0 +1,8 @@
+net.mizukilab.titanbans.api
+net.mizukilab.titanbans.api.event
+net.mizukilab.titanbans.api.exception
+net.mizukilab.titanbans.api.metadata
+net.mizukilab.titanbans.api.page
+net.mizukilab.titanbans.api.punishment
+net.mizukilab.titanbans.api.restriction
+net.mizukilab.titanbans.api.rule
