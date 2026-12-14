@@ -1,15 +1,27 @@
-# BungeeCord 群组服
+# 安装到 BungeeCord 群组服
 
-本指南介绍 BungeeCord 代理与 Paper 子服组成的群组网络。选择平台构建前，请先查看[实测兼容性](./compatibility)。
+代理装 **BungeeCord 插件**，每台子服装 **Bukkit 插件**。两边都要安装各自平台的 [LuckPerms](https://luckperms.net/download)。
 
-先让玩家能通过 BungeeCord 正常进入并切换子服。记下代理配置 `config.yml` 中 `servers` 下的名称，例如 `lobby` 和 `survival-1`。
+## 1. 准备文件
 
-## 代理端
+打开[配置生成器](./builder)，选择 **BungeeCord** 和要用的[数据库](./databases)。没有使用 Redis 或 RabbitMQ 时，通信方式保留「玩家连接」。下载两个文件，把页面列出的环境变量分别填进代理和每台子服的主机面板。
 
-1. 在代理 `plugins/` 安装 BungeeCord 版 LuckPerms 和发行包 `proxy/` 目录中的 BungeeCord 插件 JAR。首次启动生成文件后停服。
-2. 打开 `plugins/TitanBans/node.yml`。默认使用 MongoDB 副本集，需要设置 `TB_MONGO_URI`。也可替换整个 [database 配置块](./databases)。
-3. 修改 `config/network.yml`，按实际名称配置分组和回退服务器。以下示例保留 `main` 作为网络 ID。
+## 2. 文件放在哪里？
 
+先停服。目录不存在时手动创建。已经装过 TitanBans 的服务器，改动前请[备份](./migration)。
+
+| 位置 | 文件 | 放入目录 |
+|---|---|---|
+| 代理 | `proxy/` 里的 BungeeCord 插件 | `plugins/` |
+| 代理 | `node.yml` | `plugins/TitanBans/` |
+| 每台子服 | `backend/` 里的 Bukkit 插件 | `plugins/` |
+| 每台子服 | `server.yml` | `plugins/TitanBansBukkit/` |
+
+## 3. 填入自己的子服名
+
+启动一次代理生成文件，然后关闭代理。打开 `plugins/TitanBans/config/network.yml`，按 `config.yml` 中 `servers` 下的实际名称填写子服。把大厅排在 `fallback-servers` 第一位，玩家无法进入某个游戏服时会优先转到大厅。
+
+::: details 示例 · 一个大厅和一个生存服
 ```yaml
 network-id: main
 default-locale: zh_CN
@@ -19,21 +31,6 @@ groups:
   survival: [survival-1]
 fallback-servers: [lobby]
 ```
+:::
 
-启动代理，在代理控制台运行 `titanbans setup` 和 `titanbans health`。先修复输出中的文件路径或数据库错误，再启动子服。
-
-## 每台 Paper 子服
-
-1. 安装 Bukkit 版 LuckPerms 和发行包 `backend/` 目录中的 Bukkit 插件 JAR。
-2. 新建 `plugins/TitanBansBukkit/`，将发行包的 `examples/network.yml` 复制为其中的 `server.yml`。已有文件请先备份。
-3. 核对 `mode: network`。将代理的 `network-id`、`database` 和 `messaging` 三段同步到每台子服，配置相同环境变量，再启动。
-
-## 验证双向通信
-
-测试管理员登录后，在代理控制台授权，替换 `Alex`。
-
-```text
-lpb user Alex permission set titanbans.role.moderator true
-```
-
-从代理进入大厅，执行[测试处罚](./first-case)，带处罚切换到生存服并复查。若命令可用但菜单打不开，检查[消息通信](./messaging)。
+先启动代理，再启动子服。管理团队的[角色权限](./roles#grant)在代理上分配。

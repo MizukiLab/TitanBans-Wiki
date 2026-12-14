@@ -4,7 +4,7 @@
 
 ## Plugin Messaging
 
-默认方案。Velocity 和 BungeeCord 都能使用原生通道。消息依赖在线玩家连接，开服后请用在线玩家测试。
+默认方案。Velocity 和 BungeeCord 都能使用原生通道。消息依赖在线玩家连接。
 
 ```yaml
 messaging:
@@ -35,8 +35,6 @@ messaging:
     reconnect-delay: 5s
 ```
 
-## 如何验证？
+## 消息和数据分别存在哪里？
 
 只有选中的服务需要 URI。两个外部服务默认断线后每 5 秒重试。消息用于菜单、弹窗和玩家响应，案件保存在[数据库](./databases)。
-
-用管理员账号打开 `/punish River`，点击分类并返回。能打开但点击无响应时，核对代理和子服的传输方式、网络 ID、玩家所在子服、消息服务连接。切服后重新打开菜单。

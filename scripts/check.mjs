@@ -1,19 +1,23 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
-import { sections } from '../docs/.vitepress/navigation.mjs'
+import { articles, sections, flatten } from '../docs/.vitepress/navigation.mjs'
 
 const base = process.env.DOCS_BASE || '/'
 const dist = 'docs/.vitepress/dist/'
 const read = file => readFileSync(file, 'utf8')
-const pages = sections.flatMap(group => group.slice(2).map(row => row[0]))
+const pages = articles.map(row => row[0])
 // Keep release labels and versioned filenames on compatibility pages. Ignore IPv4 examples.
 const productVersion = /(?:\btitanbans(?:[-\w]*| java api)(?:\s+(?:version|版本))?[\s:：-]*v?\d+\.\d+|(?<![\d.])\d+\.\d+\.\d+(?![\d.]))/iu
-for (const file of ['README.md', 'docs/.vitepress/theme/Home.vue', 'docs/.vitepress/navigation.mjs'])
+for (const file of ['README.md', 'docs/.vitepress/theme/Home.vue', 'docs/.vitepress/theme/Builder.vue', 'docs/.vitepress/theme/settings.mjs', 'docs/.vitepress/navigation.mjs'])
   assert.doesNotMatch(read(file), productVersion, file + ' contains a release number')
 assert.equal(new Set(pages).size, pages.length, 'Repeated sidebar entry')
 const images = new Set()
 let references = 0
 for (const locale of ['', 'zh/']) {
+  for (const [slug] of sections.flatMap(group => flatten(group.slice(2)))) {
+    const [page, anchor] = slug.split('#')
+    if (anchor) assert.ok(read(dist + locale + page + '.html').includes('id="' + anchor + '"'), locale + slug)
+  }
   const files = readdirSync('docs/' + locale).filter(name => name !== 'index.md' && name.endsWith('.md'))
   assert.deepEqual(files.sort(), pages.map(slug => slug + '.md').sort())
   for (const route of [locale + 'index.html', ...pages.map(slug => locale + slug + '.html')]) {

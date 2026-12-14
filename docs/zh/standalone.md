@@ -1,31 +1,15 @@
 # Paper 与 Folia 单服
 
-适用于一台独立运行的 Paper 或 Folia。准备 [兼容的 Java 与 LuckPerms](./compatibility)，然后停止服务器。
+把 [Bukkit 版 LuckPerms](https://luckperms.net/download) 和 `backend/` 中的 Bukkit 插件 JAR 放入游戏服的 `plugins/`。Folia 请选[支持 Folia 的 LuckPerms 构建](./compatibility)。启动服务器就能使用。
 
-## 安装
+## 哪些可以保持默认？
 
-1. 将发行包 `backend/` 目录中的 Bukkit 插件 JAR 与 LuckPerms 一起放入 `plugins/`。
-2. 启动服务器，等待控制台显示 `Done`。打开 `plugins/TitanBansBukkit/server.yml`。
-3. 核对以下字段，保留文件中的其余设置。新安装无需更改。
+插件会自动生成 `plugins/TitanBansBukkit/server.yml`。新安装默认使用 SQLite，数据保存在插件目录下的 `data/titanbans.db`。无需安装代理插件、外部数据库或消息服务。命令里的 `network` 在单服代表整台服务器。
 
-```yaml
-mode: standalone
-network-id: main
-database:
-  type: sqlite
-  file: data/titanbans.db
-```
+## 想按自己的服规调整？
 
-相对路径从插件目录开始。旧版文件缺少 `mode` 时仍按群组服启动。如果要沿用旧数据，先看[模式切换](./migration)。
+- 通过 LuckPerms [给管理团队分配角色](./roles)。
+- 在 `config/punishments.yml` [调整重复违规的处罚力度](./rules)。
+- 如果主机提供数据库，也可以[选择其他存储](./databases)。切换前先[迁移记录](./migration)。
 
-## 完成检查
-
-在游戏服控制台执行以下命令，每行单独运行。
-
-```text
-titanbans setup
-titanbans health
-titanbans ladder show chat-spam
-```
-
-确认数据库可用且能够列出规则阶梯。给测试管理员授予[角色](./roles)，然后[验证第一次处罚](./first-case)。单服的作用域用 `network`，表示整台服务器。
+从群组服切回单服？已有文件缺少 `mode` 时会按群组模式运行，复用前请先看[模式切换](./migration)。

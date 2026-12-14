@@ -1,15 +1,27 @@
-# Velocity networks
+# Install on Velocity
 
-Use this guide for a network with Velocity and Paper backends. Review [tested compatibility](./compatibility) before choosing platform builds.
+You'll need the **Velocity JAR** on your proxy and the **Bukkit JAR** on each game server. Install the matching [LuckPerms](https://luckperms.net/download) plugin alongside each one.
 
-First confirm that players can join and switch servers through Velocity. Record the names under `servers` in `velocity.toml`, for example `lobby` and `survival-1`.
+## 1. Prepare the files
 
-## Proxy
+Open the [configuration builder](./builder), select **Velocity** and choose your [database](./databases). Leave messaging on **Player connection** unless you already use Redis or RabbitMQ. Download both files and set the listed variables in your hosting panel for the proxy and each game server.
 
-1. Install LuckPerms for Velocity and the Velocity plugin JAR from the distribution's `proxy/` directory in the proxy's `plugins/`. Start once to generate files and stop.
-2. Open `plugins/titanbans/node.yml`. The default MongoDB replica set needs `TB_MONGO_URI`. Alternatively replace the full [database block](./databases).
-3. Edit `config/network.yml` with your actual server names and fallback order. This example keeps the network ID `main`.
+## 2. Put each file in its folder
 
+Stop the servers. Create any missing folders. If you already have TitanBans installed, [back up your files](./migration) before changing them.
+
+| Where | File from the download | Destination |
+|---|---|---|
+| Proxy | Velocity JAR from `proxy/` | `plugins/` |
+| Proxy | `node.yml` | `plugins/titanbans/` |
+| Each game server | Bukkit JAR from `backend/` | `plugins/` |
+| Each game server | `server.yml` | `plugins/TitanBansBukkit/` |
+
+## 3. Use your server names
+
+Start the proxy once to create its files, then stop it. Open `plugins/titanbans/config/network.yml`. Use the exact names listed under `servers` in `velocity.toml`. Put your lobby first in `fallback-servers` so players have somewhere to go if they can't enter a game server.
+
+::: details Example for a lobby and a survival server
 ```yaml
 network-id: main
 default-locale: en_US
@@ -19,21 +31,6 @@ groups:
   survival: [survival-1]
 fallback-servers: [lobby]
 ```
+:::
 
-Start the proxy and run `titanbans setup` and `titanbans health` in its console. Resolve file or storage errors before starting backends.
-
-## Each Paper backend
-
-1. Install LuckPerms for Bukkit and the Bukkit plugin JAR from the distribution's `backend/` directory.
-2. Create `plugins/TitanBansBukkit/` and copy `examples/network.yml` from the distribution into it as `server.yml`. Back up any existing file first.
-3. Confirm `mode: network`. Match the proxy's `network-id`, `database` and `messaging` on every backend. Configure the environment for each process and start it.
-
-## Verify delivery
-
-After your test moderator joins, replace `Alex` and grant a role in the proxy console.
-
-```text
-lpv user Alex permission set titanbans.role.moderator true
-```
-
-Join the lobby through the proxy and [test a case](./first-case). Transfer while the case is active and check it again. If commands work but menus fail, check [messaging](./messaging).
+Start the proxy, then the game servers. [Assign staff roles](./roles#grant) on the proxy.

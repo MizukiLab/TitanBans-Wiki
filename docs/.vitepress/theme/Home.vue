@@ -1,11 +1,11 @@
 <script setup>
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
-import { sections } from '../navigation.mjs'
+import { sections, articles } from '../navigation.mjs'
 const { lang } = useData()
 const en = computed(() => lang.value === 'en-US')
 const url = slug => withBase((en.value ? '/' : '/zh/') + slug + '.html')
-const title = slug => sections.flatMap(g => g.slice(2)).find(p => p[0] === slug)[en.value ? 2 : 1]
+const title = slug => articles.find(p => p[0] === slug)[en.value ? 2 : 1]
 const routes = [
   ['standalone','Paper / Folia','一台服务器，使用本地 SQLite 起步。','One server with local SQLite storage.'],
   ['velocity','Velocity','代理管理规则，子服执行限制。','Publish rules to every backend from Velocity.'],
@@ -18,7 +18,7 @@ const routes = [
       <div>
         <div class="kicker">MINECRAFT JAVA &nbsp; / &nbsp; {{ en ? 'HANDBOOK' : '插件手册' }}</div>
         <h1>Titan<span>Bans</span></h1>
-        <p>{{ en ? 'Moderate a single Minecraft server or an entire network. Set rules, review case history and handle player appeals.' : '从一台服务器到整个群组，配置处罚规则、查询案件记录，处理玩家申诉。' }}</p>
+        <p>{{ en ? 'Choose a rule in game and preview the penalty based on the player’s history. Start with one server or manage your whole network.' : '在游戏里选择规则，根据玩家的历史记录预览处罚。单服可以直接开始，群组服也能统一管理。' }}</p>
         <a class="btn" :href="url('quick-start')">{{ en ? 'Quick start' : '快速开始' }}　→</a>
         <a class="secondary" :href="url('compatibility')">{{ en ? 'Check compatibility' : '查看版本兼容性' }}</a>
       </div>
@@ -46,15 +46,15 @@ const routes = [
       </a>
     </div>
     <nav class="shortcuts" :aria-label="en ? 'Common tasks' : '常用任务'">
-      <a v-for="slug in ['overview', 'first-case', 'commands']" :key="slug" :href="url(slug)">{{ title(slug) }} <span>→</span></a>
+      <a v-for="slug in ['first-case', 'roles', 'cases', 'questions']" :key="slug" :href="url(slug)">{{ title(slug) }} <span>→</span></a>
     </nav>
     <div class="links">
-      <section v-for="group in sections.slice(1)" :key="group[0]">
+      <section v-for="group in sections.slice(1, 4)" :key="group[0]">
         <h2>{{ group[en?1:0] }}</h2>
         <a v-for="[slug] in group.slice(2)" :key="slug" :href="url(slug)">{{ title(slug) }} <span>→</span></a>
       </section>
     </div>
-    <footer>MizukiLab　 /　TitanBans</footer>
+    <footer><a :href="url('support')">{{ title('support') }}</a>　/　<a :href="url('api')">{{ en ? 'Developers' : '开发者' }}</a>　/　MizukiLab</footer>
   </main>
 </template>
 <style scoped>

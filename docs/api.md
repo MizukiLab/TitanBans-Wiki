@@ -83,7 +83,7 @@ service-clients:
     role: shop-integration
 ```
 
-Use a dedicated least-privilege role for production. Choose its allowed rules, action grants, scopes, maximum duration, permanent-punishment grant, and target hierarchy deliberately. Apply changes with `titanbans reload`, then test both an allowed and a denied operation.
+Use a dedicated least-privilege role for production. Choose its allowed rules, action grants, scopes, maximum duration, permanent-punishment grant, and target hierarchy deliberately. Apply changes with `titanbans reload`.
 
 ## Restriction checks
 

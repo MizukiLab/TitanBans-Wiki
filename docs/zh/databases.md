@@ -53,9 +53,9 @@ database:
   name: titanbans
 ```
 
-## 连接检查
+## 连接设置
 
-替换示例主机名。`${VARIABLE}` 必须占整个字段。为每个 Java 服务分别设置环境变量，远程连接配置证书验证。运行 `titanbans setup` 和 `titanbans health`，再确认两个节点能看到同一案件。
+替换示例主机名。`${VARIABLE}` 必须占整个字段。为每个 Java 服务分别设置环境变量，远程连接配置证书验证。
 
 ## 连接正常，历史记录却是空的
 

@@ -13,19 +13,6 @@
 | `config/punishments.yml` | 规则、分类和阶梯 | `titanbans reload` |
 | `config/ui/` · `locales/` | 通知、界面与翻译 | `titanbans reload` |
 
-## 本机设置
-
-以下为单服默认值摘录。`deny` 表示数据库无法完成登录检查时拒绝进入。`workers.storage` 控制存储工作线程数，`expiry-interval` 控制到期处理周期。
-
-```yaml
-login:
-  database-failure-policy: deny
-timing:
-  expiry-interval: 30s
-workers:
-  storage: 2
-```
-
 ## 安全地更新配置
 
-先备份，再修改一类设置。YAML 用空格缩进，每个顶层键只出现一次。运行 `titanbans reload` 后用 `titanbans health` 检查状态，修改规则后再运行 `titanbans ladder show chat-spam` 检查实际阶梯。
+先备份，再修改一类设置。YAML 用空格缩进，每个顶层键只出现一次。运行 `titanbans reload` 可更新规则、角色和消息。更改 `node.yml` 或 `server.yml` 后需重启。

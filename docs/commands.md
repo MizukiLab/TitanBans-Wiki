@@ -1,8 +1,17 @@
 # Command reference
 
-Run `/titanbans` or `/tb` for help. Both names support every subcommand, including `/tb history River`. Use `/punish River` to open the moderation menu.
+Type `/punish River` to open the [menu](./first-case). For a single action, pick a command below and replace `River` with the player's name. In the server console, leave off the first slash.
 
-Use `/` in game and omit it in the console. Angle brackets mark required values and square brackets mark optional ones. Omit the brackets when typing. The permission column lists [role actions](./roles). Assign the corresponding role node to staff.
+| I want to… | Use |
+|---|---|
+| [Ban for a week](#bans) | `/tb ban River 7d Griefing` |
+| Lift a ban | `/tb unban River Appeal accepted` |
+| [Mute for 30 minutes](#mutes) | `/tb mute River 30m Spam` |
+| Let someone speak again | `/tb unmute River Resolved` |
+| [Warn a player](#warnings) | `/tb warn River Please stop spamming` |
+| See past actions | `/tb history River` |
+
+`/tb` is short for `/titanbans`. In the reference below, replace required values in `< >` and leave out optional ones in `[ ]`. Don't type the brackets. See [permissions](./roles) for the staff roles.
 
 ## Issue a rule
 
@@ -14,51 +23,41 @@ Use `/` in game and omit it in the console. Angle brackets mark required values 
 
 Requires `punishments.issue-rule` and access to the rule. To check the next penalty without issuing it, use `/titanbans ladder status River chat-spam`.
 
-## Direct actions
+## Bans and unbans {#bans}
 
-| Usage | Role action |
+**Include a duration for a temporary ban.** Leaving it out requests a permanent ban. Choose one example.
+
+| What you want to do | Command |
 |---|---|
-| `/titanbans ban <player> [duration] [scope] <reason...>` | `punishments.ban` |
-| `/titanbans mute <player> [duration] [scope] <reason...>` | `punishments.mute` |
-| `/titanbans warn <player> <reason...>` | `punishments.warn` |
-| `/titanbans kick <player> <reason...>` | `punishments.kick` |
-| `/titanbans unban <player> [reason...]` | `punishments.revoke` |
-| `/titanbans unmute <player> [reason...]` | `punishments.revoke` |
+| Ban River for a week | `/tb ban River 7d Griefing` |
+| Keep River out of Survival only | `/tb ban River 7d server:survival-1 Griefing` |
+| Request a permanent ban | `/tb ban River permanent Repeated cheating` |
+| Lift an account ban | `/tb unban River Appeal accepted` |
 
-::: warning
-Omitting the duration on a ban or mute requests a permanent penalty. Specify `30m`, `6h` or `7d` for a temporary case. The default scope is `network`.
+The second example needs a backend called `survival-1`. River can still play in the lobby if no other case blocks access. [Check the scope](./scopes) if the player can join somewhere unexpected.
+
+## Mutes {#mutes}
+
+Use `/tb mute River 30m Repeated messages` to block public chat for half an hour. A missing duration requests a permanent mute. To end it early, run `/tb unmute River Chat resolved`. If several mutes apply, [identify the exact case](./cases) first.
+
+Still seeing private messages? Check [channel settings](./restrictions). To let the server decide the duration, use the [rule menu](./first-case).
+
+## Warnings and kicks {#warnings}
+
+- `/tb warn River Please stop flooding chat` records a warning that River must acknowledge.
+- `/tb kick River Please change your nickname` disconnects River once. They can reconnect immediately if no ban applies.
+
+## Flags and durations {#flags}
+
+Use one duration token. `30m` means half an hour, `1d12h` means 36 hours and `1w` means seven days. Units are `ms`, `s`, `m`, `h`, `d` and `w`. Your [role](./roles) sets the maximum. The default scope is `network`.
+
+::: details Optional · Staff notes and extra flags
+Put flags before the reason. For example, `/tb warn River --note "Reviewed ticket 42" Please keep chat respectful` saves a private note. A ban, mute or warning can also carry `--meta {"ticket":"SUP-42"}`. Kicks take no attachments. Read about [shadow punishments](./shadow) before using `--shadow`.
 :::
-
-```text
-/titanbans mute River 30m network Repeated messages
-/titanbans warn River --note "Reviewed ticket 42" Please keep chat respectful
-/titanbans ban River 7d server:survival-1 Griefing
-```
-
-The last example is network-only. Place options before the reason. Bans, mutes and warnings can include `--meta {"ticket":"SUP-42"}`. Kicks take no attachments.
-
-### Shadow cases
-
-Add `--shadow` with both `punishments.shadow` and `lookup.shadow`. Shadow-muted chat appears only to its sender. Shadow bans and kicks show a generic connection message. The player cannot see the case, which still counts toward escalation.
 
 ## IP bans
 
-```text
-/tb banip River 1h Repeated spam
-/tb banip 192.0.2.10 7d Repeated violations
-/tb banip 2001:db8::1 permanent Repeated violations
-/tb unbanip 192.0.2.10
-```
-
-Use an online player name or an exact IPv4 or IPv6 address. Include a duration or `permanent` and a reason. Save the reference from the confirmation. Run `/tb unbanip <reference>` even after the player disconnects.
-
-These commands require `network` scope and the usual `punishments.ban` or `punishments.revoke` action. Role duration limits apply. To enable the shortcuts on an existing installation, add `banip` and `unbanip` to `commands.shortcuts` and restart.
-
-::: warning Shared addresses
-Check that your standalone server or proxy sees real client addresses first. A ban disconnects online players sharing the address and can affect other accounts. You cannot ban your own connection or the address of an online player who is protected or outside your authority. Protected accounts and those beyond the issuing role's reach are also exempt at login.
-:::
-
-Use an online name to keep addresses out of command logs. Affected players can see the reason. IP bans are separate from account cases and survive `/unban`. Keep a full database backup because case exports exclude IP bans.
+`/tb banip River 1h Repeated spam` can disconnect other players at the same address. [Read the shared address warning and removal steps](./ip-bans) first.
 
 ## Lookups and review
 
@@ -74,7 +73,7 @@ Use an online name to keep addresses out of command logs. Affected players can s
 | `/titanbans appeals [code]` | Queue and review | `appeals.review` |
 | `/alerts [on/off]` | Session alerts | `personal.alerts` |
 
-## Administration
+## Administration {#admin}
 
 Use `titanbans setup` in the console to validate configuration. `titanbans health` and `titanbans reload` require `admin.manage`. See [case corrections](./cases) for ladder resets and [migration](./migration) for console-only `titanbans export` and `titanbans import`.
 

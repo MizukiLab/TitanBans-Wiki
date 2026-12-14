@@ -1,12 +1,6 @@
 # Managing cases
 
-Each case has a seven-character code. Replace `7AB2CDE` with the actual one. Use `/titanbans history River` to confirm the player, timestamp and case before opening the details.
-
-```text
-/titanbans lookup #7AB2CDE
-/titanbans case 7AB2CDE
-/titanbans case 7AB2CDE get case:status
-```
+Looking for a player's history? Type `/tb history River` with the player's name. If someone sent you a case number, look it up directly with `/tb case 7AB2CDE`. Replace `7AB2CDE` with the seven characters from their message.
 
 ## Find a player or case
 
@@ -26,11 +20,9 @@ Choose **Search** to open the result. Use the player’s history to find the cas
 
 Choose one of the following operations. Inspect the preview before confirming a void or a reset.
 
-```text
-/titanbans case 7AB2CDE revoke Early release
-/titanbans case 7AB2CDE void Wrong player
-/titanbans ladder reset River chat-spam
-```
+- `/titanbans case 7AB2CDE revoke Early release`
+- `/titanbans case 7AB2CDE void Wrong player`
+- `/titanbans ladder reset River chat-spam`
 
 Revocation requires `punishments.revoke`, voiding requires `cases.void`, and resetting requires `admin.manage`. Case edits also need `lookup.case`.
 
@@ -43,15 +35,10 @@ Use `cases.amend`. Duration runs from the original issue time. A case issued at 
 /titanbans case 7AB2CDE set case:reason Repeated messages in public chat
 ```
 
-## Staff notes and ticket IDs
+## Add a private note
 
-Staff notes require `cases.add-note` and stay private. Custom fields take JSON values and require `cases.edit-metadata` to edit. Quote strings.
+Use `/tb case 7AB2CDE note Reviewed replay` to record a detail for other staff. The note stays private. This requires `cases.add-note`.
 
-```text
-/titanbans case 7AB2CDE note Reviewed replay
-/titanbans case 7AB2CDE set meta:ticket "SUP-42"
-/titanbans case 7AB2CDE get meta:ticket
-/titanbans case 7AB2CDE remove meta:ticket
-```
-
-Use `/titanbans case 7AB2CDE at <playerRevision> note Reviewed` during concurrent reviews. Reopen changed records before editing. Administrators can find the revision with `/titanbans case 7AB2CDE debug`.
+::: details Optional · Attach a ticket number
+Use `/tb case 7AB2CDE set meta:ticket "SUP-42"`. Keep the quotes around the ticket number. Use `/tb case 7AB2CDE get meta:ticket` to read it. Only store public information in fields used by [message templates](./placeholders).
+:::

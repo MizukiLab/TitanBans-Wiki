@@ -1,5 +1,9 @@
 # 规则与累进处罚
 
+River 这个月已经刷屏两次，这次该禁言多久？按默认规则，同一范围内第三次刷屏会禁言六小时。可以用 `/punish River chat-spam` 预览，再点「取消」，不会新增记录。
+
+你可以[创建自己的规则](./custom-rule)，也可以按下文修改现有阶梯。
+
 `config/punishments.yml` 中的 `categories` 决定菜单分类，`rules` 定义处罚规则，`defaults` 提供默认值。规则 ID 会关联历史记录，请保持稳定。
 
 ## 第几次会升级？
@@ -27,7 +31,7 @@ rules:
       5: mute 1d
 ```
 
-保存后在控制台检查。`show` 查看规则，`status` 查看指定玩家下次会触发哪一档。
+保存后在控制台重载。`show` 查看规则，`status` 查看指定玩家下次会触发哪一档。
 
 ```text
 titanbans reload

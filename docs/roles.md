@@ -10,19 +10,35 @@ LuckPerms assigns a role. The `config/roles.yml` file defines what it can do. Gr
 | `moderator` | Inherits helper, adds direct punishments, edits and appeals | 30 days |
 | `administrator` | Inherits moderator, adds void and management, protected | Permanent allowed |
 
-## Grant a role
+## Grant a role {#grant}
 
-The default node is `titanbans.role.<role-id>`. Pick one line for your platform and run it in the relevant console.
+Replace `Alex` with the player's name. Run **only the line for your platform** in its console. To give someone the helper role, change `moderator` to `helper`.
 
-```text
-lp user Alex permission set titanbans.role.moderator true
-lpv user Alex permission set titanbans.role.moderator true
-lpb user Alex permission set titanbans.role.moderator true
-```
+| Console | Command |
+|---|---|
+| Paper / Folia | `lp user Alex permission set titanbans.role.moderator true` |
+| Velocity | `lpv user Alex permission set titanbans.role.moderator true` |
+| BungeeCord | `lpb user Alex permission set titanbans.role.moderator true` |
 
-These correspond to Bukkit, Velocity and BungeeCord. To revoke, run `lp user Alex permission unset titanbans.role.moderator` with the appropriate prefix.
+To remove the role, replace `set titanbans.role.moderator true` with `unset titanbans.role.moderator`. Assign one role per person. Unrelated roles can conflict.
 
-## Add a read-only reviewer
+## Which role do I need? {#actions}
+
+Grant the **role node** in LuckPerms. The actions below belong inside `roles.yml`. They describe the bundled defaults.
+
+| Task | Action | First role with access |
+|---|---|---|
+| Preview and issue an allowed rule | `punishments.issue-rule` | helper |
+| Check history | `lookup.history` | helper |
+| Ban an account or IP temporarily | `punishments.ban` | moderator |
+| End a ban or mute | `punishments.revoke` | moderator |
+| Review an appeal | `appeals.review` | moderator |
+| Void a mistaken case | `cases.void` | administrator |
+
+A helper can issue an allowed rule and still be denied at its next step if that step exceeds one day. Check `/tb ladder status River chat-spam` before increasing their limit.
+
+
+::: details Optional · Add a read-only reviewer
 
 Merge the following entry under the existing `roles:`. Run `titanbans reload` and grant `titanbans.role.reviewer`.
 
@@ -43,8 +59,4 @@ The highest role in one inheritance chain wins. Unrelated roles conflict and giv
 
 If an action still fails, check the target rank, `allowed-rules`, duration limit, scopes and [action permissions](./commands).
 
-## Verify a reviewer
-
-Use a test account without other staff roles. Grant `titanbans.role.reviewer` on the command host and sign in again. Check `/tb history River` and open a known case with `/tb case <code>`. On a test server, confirm `/tb mute River 5m network Test` is denied. If it succeeds, remove the test mute from the console and inspect inherited LuckPerms groups before using this account.
-
-The default moderator can issue temporary [IP bans](./commands) within the usual duration and scope limits. Avoid testing IP bans with accounts that share a connection.
+:::

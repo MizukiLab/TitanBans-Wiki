@@ -1,5 +1,9 @@
 # Rules and escalation
 
+River has flooded chat twice this month. What happens next? With the default rule, the third incident in the same scope brings a six-hour mute. Preview it with `/punish River chat-spam` and choose **Cancel** to leave the record untouched.
+
+[Create your own rule](./custom-rule) or change the existing ladder below.
+
 In `config/punishments.yml`, `categories` organize the menu, `rules` define penalties and `defaults` supply shared values. Keep rule IDs stable so existing history remains associated.
 
 ## When does a penalty escalate?
@@ -27,7 +31,7 @@ rules:
       5: mute 1d
 ```
 
-Save and verify from the console. Use `show` for the thresholds and `status` for the player's next step.
+Save and run `titanbans reload` in the console. Use `show` for the thresholds and `status` for the player's next step.
 
 ```text
 titanbans reload

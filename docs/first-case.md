@@ -1,33 +1,27 @@
-# Your first case
+# Using the punishment menu
 
-Use two accounts on a staging server. Here `Alex` is the moderator and `River` is a regular player who has joined before. Omit the leading `/` in the console.
+Someone is flooding chat. Should they get a warning or a mute? Choose the rule and TitanBans will show you what the player's history calls for. You can stop at the preview.
 
-## Test a temporary mute
+## 1. Find the right player
 
-1. Give Alex the [moderator role](./roles). Send a message as River and confirm Alex receives it.
-2. Run the first command as Alex and record the returned case code. Use the second to check active restrictions.
-
-```text
-/titanbans mute River 5m network Chat test
-/titanbans check River
-```
-
-3. Send another message. River should see a mute notice and Alex should receive nothing. On a network, repeat on another backend.
-4. Replace the sample code with yours. Revoke the mute and confirm that Alex can see the next message.
+Use a [staff account](./roles). Replace `River` with a regular player who has joined before. If you're unsure of the name, use [lookup](./cases) first.
 
 ```text
-/titanbans case 7AB2CDE revoke Test complete
-/titanbans history River
+/punish River
 ```
 
-## Try a rule
+![River’s menu with a book, emerald and sword](/images/en/menu.webp)
 
-Run `/punish River`, select the conduct category and `chat-spam`, then review the target, scope, duration and reason. Cancel to preview only. Use `/punish River chat-spam` to go straight to confirmation.
+Check the name at the top. Choose the **book** for Conduct. The emerald opens Economy and the sword opens Gameplay. If a category is missing, check which rules your role can use.
 
-![Confirm menu for River with the green confirmation block and a Cancel button](/images/en/confirm.webp)
+## 2. Preview the next step
 
-Hover over the book to check the reason. The green block issues the penalty. For this walkthrough, use **Cancel** to leave without changing River’s record.
+Choose **Chat spam**. You can also go straight to this screen with `/punish River chat-spam`. Leave off the reason when previewing. Adding one can issue the punishment immediately.
 
-::: warning
-Adding a reason after the rule can issue it immediately. Revoking a case preserves its ladder impact. For a mistake see [case corrections](./cases).
-:::
+![Confirmation screen with the green confirmation button and Cancel](/images/en/confirm.webp)
+
+Hover over the book to read the reason. Check the player, duration and scope. **Cancel** closes the preview without saving a case. The green button applies the penalty.
+
+## 3. Check what happened
+
+If you confirmed, save the case code and run `/tb check River`. [Review the history](./cases) if the result surprised you. A valid penalty can end early. If you selected the wrong player, ask someone with void access to correct it.

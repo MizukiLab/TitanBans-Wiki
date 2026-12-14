@@ -4,7 +4,7 @@ Networks only. Put the same `messaging` block in the proxy's `node.yml` and each
 
 ## Plugin Messaging
 
-The default transport works on Velocity and BungeeCord. Messages travel over a player connection, so test with a player online.
+The default transport works on Velocity and BungeeCord. Messages travel over a player connection.
 
 ```yaml
 messaging:
@@ -35,8 +35,6 @@ messaging:
     reconnect-delay: 5s
 ```
 
-## How do I verify it?
+## Where do cases live?
 
 Only the selected broker needs a URI. Both brokers retry after five seconds by default. Messages deliver menus, dialogs and player responses. The [database](./databases) stores cases.
-
-Open `/punish River` as staff, select a category and go back. If clicks fail, check the transport, network ID, current backend and broker connection at both ends. Reopen the menu after transferring.

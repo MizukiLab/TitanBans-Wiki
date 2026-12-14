@@ -1,62 +1,21 @@
 # Quick start
 
-Install TitanBans on a fresh Paper server and verify a mute with two test accounts. The default configuration includes SQLite, staff roles and punishment rules.
+Running a single Paper or Folia server? TitanBans comes with a local SQLite database and ready-to-use rules. You can leave the configuration files alone.
 
-::: tip Running a proxy?
-Follow the [Velocity](./velocity) or [BungeeCord](./bungee) guide. Unsure which one to use? [Compare deployments](./overview).
-:::
+Using a proxy? Follow the [Velocity](./velocity) or [BungeeCord](./bungee) instructions instead.
 
-## 1. Install the plugins
+## Install TitanBans
 
-Start with a supported [Paper](https://papermc.io/downloads/paper) installation. Review the [compatibility table](./compatibility) for tested Minecraft and Java combinations. Download [LuckPerms](https://luckperms.net/download) for Bukkit and extract the distribution archive supplied with TitanBans.
+1. Stop your server and unzip your TitanBans download.
+2. Put the Bukkit JAR from `backend/` in `plugins/` alongside [LuckPerms for Bukkit](https://luckperms.net/download). On Folia, choose a [compatible LuckPerms build](./compatibility).
+3. Start your server. **You're ready to go.**
 
-Stop the server. Copy LuckPerms and the Bukkit plugin JAR from the distribution's `backend/` directory into the server's `plugins/` folder. Leave the `proxy/` JARs out of this server.
+## Give your team access
 
-## 2. Check startup
-
-Start the server. Wait for `Done`, then enter each line in the **server console**.
-
-```text
-titanbans setup
-titanbans health
-```
-
-Check the storage and configuration results. A fresh installation creates `plugins/TitanBansBukkit/server.yml` with `mode: standalone`. If you see a MongoDB connection attempt, see [troubleshooting](./faq).
-
-## 3. Assign a moderator
-
-Join with two accounts. In this example `Alex` is the moderator and `River` is the test player. Substitute real names and run this in the **console**.
+In the server console, run this command with your moderator's Minecraft name in place of `Alex`.
 
 ```text
 lp user Alex permission set titanbans.role.moderator true
 ```
 
-## 4. Test a mute
-
-First send a message as River and check Alex can see it. Then run these commands **in game** as Alex.
-
-```text
-/titanbans mute River 5m network Chat test
-/titanbans check River
-```
-
-When River tries again, they should see a mute notice. Alex should receive no message.
-
-## 5. Revoke and verify
-
-```text
-/titanbans unmute River Test complete
-/titanbans history River
-```
-
-Check that chat works again and the case remains in history. Open `/punish River` to preview the rule menu and cancel without issuing another case.
-
-![River’s moderation menu with three rule categories and a Cancel button](/images/en/menu.webp)
-
-The book, emerald and sword open Conduct, Economy and Gameplay. Choose **Cancel** at the bottom to close the menu.
-
-## Next steps
-
-- [Customize the mute ladder](./rules)
-- [Assign staff permissions](./roles)
-- [Browse commands](./commands)
+Replace `River` with the player you want to manage. Moderators can open the [punishment menu](./first-case) with `/punish River` or use `/tb history River` to [review past cases](./cases). Want helpers to use only a few rules? [Choose a staff role](./roles).

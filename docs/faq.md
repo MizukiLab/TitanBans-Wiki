@@ -34,6 +34,4 @@ Folia needs a compatible LuckPerms build. BungeeCord #2118 sometimes reports `Er
 2. If both show the restriction, compare the network ID, database and system clock across nodes. With SQLite, make sure all nodes open the same local file.
 3. If payments still work on one backend, check that LuckPerms loaded there and confirm which permission the trading plugin checks. If only menu clicks fail, see [messaging](./messaging).
 
-## What should I include in a report?
-
-Include plugin and platform versions, Java, mode, storage engine, transport, reproduction steps, expected behavior and the first stack trace. Redact credentials, addresses, player data, staff notes and real case contents.
+[Still stuck? Get help](./support)

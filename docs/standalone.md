@@ -1,31 +1,15 @@
 # Standalone Paper & Folia
 
-Use this route for one independent Paper or Folia server. Check [Java and LuckPerms compatibility](./compatibility) and stop the server.
+Install [LuckPerms for Bukkit](https://luckperms.net/download) and the Bukkit JAR from `backend/` in your server's `plugins/` folder. On Folia, pick a [Folia-compatible LuckPerms build](./compatibility). Start the server and you're done.
 
-## Install
+## What can I leave alone?
 
-1. Copy the Bukkit plugin JAR from the distribution's `backend/` directory and LuckPerms into `plugins/`.
-2. Start the server and wait for `Done` in the console. Open `plugins/TitanBansBukkit/server.yml`.
-3. Check these fields and keep the other settings. Fresh installations already use these values.
+TitanBans creates `plugins/TitanBansBukkit/server.yml` for you. New servers use SQLite in `data/titanbans.db` inside that folder. You can skip the proxy JARs, external databases and message brokers. In commands, `network` means your entire server.
 
-```yaml
-mode: standalone
-network-id: main
-database:
-  type: sqlite
-  file: data/titanbans.db
-```
+## What can I customize?
 
-Relative paths start in the plugin directory. Existing files without `mode` keep network behavior. Read [migration](./migration) before reusing existing history.
+- [Give staff access](./roles) with LuckPerms.
+- [Change the penalty for repeat offenses](./rules) in `config/punishments.yml`.
+- [Use a different database](./databases) if your hosting plan includes one. [Move your records](./migration) before switching.
 
-## Verify the installation
-
-Run each line in the game server console.
-
-```text
-titanbans setup
-titanbans health
-titanbans ladder show chat-spam
-```
-
-Check that storage is healthy and the ladder is visible. Assign a [role](./roles) to a test moderator and [verify your first case](./first-case). The `network` scope covers the entire standalone server.
+Coming from a network? An existing file without `mode` keeps network behavior. Read [switching modes](./migration) before reusing it.

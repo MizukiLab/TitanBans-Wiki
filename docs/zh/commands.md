@@ -1,8 +1,17 @@
 # 命令速查
 
-输入 `/titanbans` 或 `/tb` 查看帮助。两种写法支持相同的子命令，例如 `/tb history River`。用 `/punish River` 打开处罚菜单。
+输入 `/punish River` 打开[处罚菜单](./first-case)。只想做一件事？从下表选一条命令，把 `River` 换成玩家名。在服务器控制台输入时去掉开头的斜杠。
 
-游戏内输入带 `/` 的命令，控制台省略 `/`。`< >` 表示必填，`[ ]` 表示选填。输入时省略括号。权限列列出 [roles.yml 中的动作](./roles)，给玩家分配对应的角色节点即可。
+| 我想… | 用这条命令 |
+|---|---|
+| [封禁一周](#bans) | `/tb ban River 7d 破坏建筑` |
+| 解除封禁 | `/tb unban River 申诉通过` |
+| [禁言半小时](#mutes) | `/tb mute River 30m 刷屏` |
+| 解除禁言 | `/tb unmute River 已沟通` |
+| [警告玩家](#warnings) | `/tb warn River 请不要刷屏` |
+| 查看历史 | `/tb history River` |
+
+`/tb` 是 `/titanbans` 的简写。下文 `< >` 里的内容必填，`[ ]` 里的可省略，输入时不用带括号。谁可以执行哪些命令，见[角色与权限](./roles)。
 
 ## 按规则处罚
 
@@ -14,51 +23,41 @@
 
 需要 `punishments.issue-rule` 及对应规则的使用权。只想查看结果时，使用 `/titanbans ladder status River chat-spam`。
 
-## 直接处罚与解除
+## 封禁与解封 {#bans}
 
-| 用法 | 动作权限 |
+**临时封禁一定要写时长。** 省略时长会请求永久封禁。下表按需选一条即可。
+
+| 想做什么 | 命令 |
 |---|---|
-| `/titanbans ban <player> [duration] [scope] <reason...>` | `punishments.ban` |
-| `/titanbans mute <player> [duration] [scope] <reason...>` | `punishments.mute` |
-| `/titanbans warn <player> <reason...>` | `punishments.warn` |
-| `/titanbans kick <player> <reason...>` | `punishments.kick` |
-| `/titanbans unban <player> [reason...]` | `punishments.revoke` |
-| `/titanbans unmute <player> [reason...]` | `punishments.revoke` |
+| 封禁一周 | `/tb ban River 7d 破坏建筑` |
+| 只禁止进入生存服 | `/tb ban River 7d server:survival-1 破坏建筑` |
+| 请求永久封禁 | `/tb ban River permanent 多次作弊` |
+| 解除账号封禁 | `/tb unban River 申诉通过` |
 
-::: warning
-省略封禁或禁言时长会请求永久处罚。临时处罚请明确写 `30m`、`6h`、`7d` 等时长。省略作用域时默认为 `network`。
+第二个例子要求代理注册了 `survival-1`。没有其他处罚时，River 仍可以进入大厅。生效位置不对时请[检查作用域](./scopes)。
+
+## 禁言与解除 {#mutes}
+
+用 `/tb mute River 30m 反复刷屏` 禁止玩家在公共频道发言半小时。省略时长会请求永久禁言。提前解除用 `/tb unmute River 已沟通`。同时有多条禁言时，先[核对案件编号](./cases)。
+
+禁言后还能私聊？检查[频道设置](./restrictions)。希望插件自动选时长，可以使用[处罚菜单](./first-case)。
+
+## 警告与踢出 {#warnings}
+
+- `/tb warn River 请不要刷屏` 会留下警告记录，River 需要确认已读。
+- `/tb kick River 请修改昵称` 会将 River 踢出一次。没有其他封禁时，玩家可以立即重连。
+
+## 参数与时长 {#flags}
+
+时长中间不要加空格。`30m` 表示半小时，`1d12h` 表示 36 小时，`1w` 表示七天。支持 `ms`、`s`、`m`、`h`、`d`、`w`。最大时长取决于[角色](./roles)。默认范围是 `network`。
+
+::: details 可选 · 内部备注和附加参数
+把选项放在理由之前。例如 `/tb warn River --note "已核对工单 42" 请文明发言` 会保存私密备注。封禁、禁言和警告还能附加 `--meta {"ticket":"SUP-42"}`。踢出不支持附件。使用 `--shadow` 前请先了解[隐藏处罚](./shadow)。
 :::
-
-```text
-/titanbans mute River 30m network Repeated messages
-/titanbans warn River --note "Reviewed ticket 42" Please keep chat respectful
-/titanbans ban River 7d server:survival-1 Griefing
-```
-
-最后一条仅适用于群组服。在原因之前放选项。可在封禁、禁言或警告中添加 `--meta {"ticket":"SUP-42"}`。踢出不接受附件。
-
-### 隐藏处罚
-
-`--shadow` 还要求 `punishments.shadow` 和 `lookup.shadow`。隐藏禁言时只有本人能看到所发的聊天内容。隐藏封禁或踢出显示通用连接提示。玩家看不到隐藏案件，规则仍计入累进。
 
 ## IP 封禁
 
-```text
-/tb banip River 1h 重复刷屏
-/tb banip 192.0.2.10 7d 反复违规
-/tb banip 2001:db8::1 permanent 多次违规
-/tb unbanip 192.0.2.10
-```
-
-玩家名仅适用于在线玩家。也可输入完整 IPv4 或 IPv6 地址。必须填写时长或 `permanent`，并附上原因。保存回执中的封禁编号，玩家离线后可用 `/tb unbanip <编号>` 解封。
-
-需要 `network` 范围和 `punishments.ban` 或 `punishments.revoke` 权限。沿用角色时长上限。旧配置若要启用 `/banip` 和 `/unbanip` 快捷命令，请将 `banip`、`unbanip` 加入 `commands.shortcuts` 并重启。
-
-::: warning 共享地址
-先确认单服或代理能看到真实客户端地址。封禁会断开使用该地址的在线玩家，并影响其他共享地址的账号。不能封禁自己、受保护玩家或超出管理权限的在线玩家所在的地址。登录时受保护及超出该角色管理权限的账号也会豁免。
-:::
-
-使用在线玩家名可避免在命令日志中输入 IP。封禁原因会显示给受影响的玩家。IP 封禁与账号案件分开保存，`/unban` 不会解除 IP 封禁。备份时请保留完整数据库，案件导出不包含这些记录。
+`/tb banip River 1h 反复刷屏` 可能同时断开其他共用该地址的玩家。请先阅读[共享地址风险和解封步骤](./ip-bans)。
 
 ## 查询与审核
 
@@ -74,7 +73,7 @@
 | `/titanbans appeals [code]` | 队列与审批 | `appeals.review` |
 | `/alerts [on/off]` | 当前会话提醒 | `personal.alerts` |
 
-## 管理命令
+## 管理命令 {#admin}
 
 控制台使用 `titanbans setup` 验证配置。`titanbans health` 和 `titanbans reload` 需要 `admin.manage`。重置规则计数请看[纠错流程](./cases)。`titanbans export` 和 `titanbans import` 仅限控制台，操作前阅读[迁移步骤](./migration)。
 

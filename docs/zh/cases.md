@@ -1,12 +1,6 @@
 # 案件与纠错
 
-每次处罚都有一个七位案件编号。以下示例用 `7AB2CDE` 代替实际编号。先用 `/titanbans history River` 确认玩家、时间和案件，再打开详情。
-
-```text
-/titanbans lookup #7AB2CDE
-/titanbans case 7AB2CDE
-/titanbans case 7AB2CDE get case:status
-```
+想看玩家过去的记录？把 `/tb history River` 里的 River 换成玩家名。玩家发来了案件编号？直接用 `/tb case 7AB2CDE` 查询，末尾七位换成对方提供的编号。
 
 ## 查询玩家或案件
 
@@ -16,7 +10,7 @@
 
 点击「搜索」打开结果。
 
-![测试玩家 River 的查询结果，包含处罚记录、累计违规和处罚入口](/images/zh/player.webp)
+![玩家 River 的查询结果，包含处罚记录、累计违规和处罚入口](/images/zh/player.webp)
 
 如果只知道玩家名，打开「处罚记录」即可查看案件编号。
 
@@ -30,11 +24,9 @@
 
 以下三种处理方式请按需选择。作废和重置需要检查预览再确认。
 
-```text
-/titanbans case 7AB2CDE revoke Early release
-/titanbans case 7AB2CDE void Wrong player
-/titanbans ladder reset River chat-spam
-```
+- `/titanbans case 7AB2CDE revoke 提前解除`
+- `/titanbans case 7AB2CDE void 误罚玩家`
+- `/titanbans ladder reset River chat-spam`
 
 撤销需要 `punishments.revoke`，作废需要 `cases.void`，重置需要 `admin.manage`。编辑案件还需 `lookup.case`。
 
@@ -44,18 +36,13 @@
 
 ```text
 /titanbans case 7AB2CDE set case:duration 30m
-/titanbans case 7AB2CDE set case:reason Repeated messages in public chat
+/titanbans case 7AB2CDE set case:reason 公共频道刷屏
 ```
 
-## 内部备注与工单号
+## 添加内部备注
 
-备注仅供内部查阅，需 `cases.add-note`。自定义字段使用 JSON 值，修改需要 `cases.edit-metadata`。字符串要带双引号。
+用 `/tb case 7AB2CDE note 已核对录像` 给其他管理员留一条备注。玩家看不到这条备注。需要 `cases.add-note` 权限。
 
-```text
-/titanbans case 7AB2CDE note Reviewed replay
-/titanbans case 7AB2CDE set meta:ticket "SUP-42"
-/titanbans case 7AB2CDE get meta:ticket
-/titanbans case 7AB2CDE remove meta:ticket
-```
-
-多人协作时可用 `/titanbans case 7AB2CDE at <playerRevision> note Reviewed`。记录已变更时先重新查看详情。管理员可用 `/titanbans case 7AB2CDE debug` 查看修订号。
+::: details 可选 · 关联工单号
+使用 `/tb case 7AB2CDE set meta:ticket "SUP-42"`，工单号两侧保留引号。用 `/tb case 7AB2CDE get meta:ticket` 查询。[消息模板](./placeholders)引用的字段只填写可以公开的信息。
+:::

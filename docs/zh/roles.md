@@ -10,19 +10,35 @@ LuckPerms 负责分配角色，`config/roles.yml` 决定每个角色能做什么
 | `moderator` | 继承 helper，可直接处罚、改案件、审理申诉 | 30 天 |
 | `administrator` | 继承 moderator，可作废、管理配置，受保护 | 允许永久 |
 
-## 怎样授权？
+## 怎样授权？ {#grant}
 
-默认节点是 `titanbans.role.<角色ID>`。按平台选一行，在对应控制台运行。
+把 `Alex` 换成玩家名，在对应的控制台**只执行自己平台那一行**。想授予协管角色，把 `moderator` 改成 `helper`。
 
-```text
-lp user Alex permission set titanbans.role.moderator true
-lpv user Alex permission set titanbans.role.moderator true
-lpb user Alex permission set titanbans.role.moderator true
-```
+| 在哪里输入 | 命令 |
+|---|---|
+| Paper / Folia 单服控制台 | `lp user Alex permission set titanbans.role.moderator true` |
+| Velocity 代理控制台 | `lpv user Alex permission set titanbans.role.moderator true` |
+| BungeeCord 代理控制台 | `lpb user Alex permission set titanbans.role.moderator true` |
 
-分别对应 Bukkit、Velocity、BungeeCord。撤回角色可运行 `lp user Alex permission unset titanbans.role.moderator`，代理上替换命令前缀。
+撤回角色时，把 `set titanbans.role.moderator true` 改为 `unset titanbans.role.moderator`。建议每人分配一个角色，多个互不继承的角色可能冲突。
 
-## 示例：增加只读审核员
+## 该给什么角色？ {#actions}
+
+在 LuckPerms 中给玩家授予**角色节点**。下表中的动作写在 `roles.yml` 内，表格按默认配置整理。
+
+| 要执行的操作 | 动作 | 最低默认角色 |
+|---|---|---|
+| 预览并执行允许的规则 | `punishments.issue-rule` | helper |
+| 查询历史 | `lookup.history` | helper |
+| 临时封禁账号或 IP | `punishments.ban` | moderator |
+| 解除封禁或禁言 | `punishments.revoke` | moderator |
+| 审理申诉 | `appeals.review` | moderator |
+| 作废误罚 | `cases.void` | administrator |
+
+即使 helper 有权执行某条规则，如果下一档超过一天也可能被拒绝。调整上限前，先用 `/tb ladder status River chat-spam` 查看下一档。
+
+
+::: details 可选 · 添加只读审核员
 
 把以下子项加入现有 `roles:`，运行 `titanbans reload`，再授予 `titanbans.role.reviewer`。
 
@@ -43,8 +59,4 @@ roles:
 
 授予了角色却不能处罚时，依次检查目标等级、`allowed-rules`、时长上限、作用域和[动作权限](./commands)。
 
-## 验证只读角色
-
-使用没有其他管理角色的测试账号。在命令所在节点授予 `titanbans.role.reviewer` 后重新登录。用 `/tb history River` 查询历史，再用 `/tb case <编号>` 打开已知案件。在测试服确认 `/tb mute River 5m network Test` 会被拒绝。如果意外成功，请立即在控制台解除测试禁言，再检查 LuckPerms 继承的权限组。
-
-默认 moderator 可在时长和作用域限制内执行临时 [IP 封禁](./commands)。避免使用共享同一连接的账号测试 IP 封禁。
+:::

@@ -53,9 +53,9 @@ database:
   name: titanbans
 ```
 
-## Verify the connection
+## Connection settings
 
-Replace example hosts. A `${VARIABLE}` must occupy the whole value. Set variables for each Java service and configure verified TLS remotely. Run `titanbans setup` and `titanbans health`, then verify the same case on both nodes.
+Replace example hosts. A `${VARIABLE}` must occupy the whole value. Set variables for each Java service and configure verified TLS remotely.
 
 ## If the connection succeeds but history is empty
 

@@ -1,62 +1,21 @@
 # 快速开始
 
-这篇教程带你在一台全新的 Paper 服务器上安装 TitanBans，并用两个测试账号验证一次禁言。默认配置已经包含 SQLite、管理角色和处罚规则。
+一台 Paper 或 Folia 就能用。TitanBans 自带 SQLite 和默认处罚规则，新装单服不用改配置。
 
-::: tip 使用代理？
-请直接使用 [Velocity 教程](./velocity) 或 [BungeeCord 教程](./bungee)。还没选好架构？先看[部署模式](./overview)。
-:::
+使用代理？请直接看 [Velocity](./velocity) 或 [BungeeCord](./bungee) 教程。
 
-## 1. 安装插件
+## 安装插件
 
-准备一台 [Paper](https://papermc.io/downloads/paper) 服务器。具体受支持的 Minecraft 与 Java 组合请查看[兼容性表](./compatibility)。从 [LuckPerms](https://luckperms.net/download) 下载 Bukkit 版本，并解压 TitanBans 发行包。
+1. 关闭服务器，解压 TitanBans 发行包。
+2. 把 `backend/` 里的 Bukkit 插件 JAR 和 [Bukkit 版 LuckPerms](https://luckperms.net/download) 放进 `plugins/`。Folia 请选[兼容的 LuckPerms 构建](./compatibility)。
+3. 启动服务器，**现在就可以用了。**
 
-停止服务器，将 LuckPerms JAR 和发行包 `backend/` 目录中的 Bukkit 插件 JAR 放入服务器的 `plugins/` 目录。单服无需安装 `proxy/` 中的文件。
+## 给管理团队授权
 
-## 2. 检查启动状态
-
-启动服务器，等控制台显示 `Done`，在**服务器控制台**逐行运行。
-
-```text
-titanbans setup
-titanbans health
-```
-
-检查数据库连接和配置加载结果。新安装会生成 `plugins/TitanBansBukkit/server.yml`，其中 `mode` 应为 `standalone`。如果提示连接 MongoDB，先看[故障排查](./faq)。
-
-## 3. 给管理员授权
-
-让两个账号进服。以下示例中的 `Alex` 是管理员，`River` 是测试玩家。替换为实际玩家名，在**控制台**执行。
+要把 Alex 设为管理员，将下面的 `Alex` 换成实际游戏名，在游戏服控制台执行。
 
 ```text
 lp user Alex permission set titanbans.role.moderator true
 ```
 
-## 4. 试一次禁言
-
-先让 River 发言，确认 Alex 能收到。接着让 Alex 在**游戏内**执行。
-
-```text
-/titanbans mute River 5m network Chat test
-/titanbans check River
-```
-
-River 再次发言时应看到禁言提示。Alex 应收不到这条消息。
-
-## 5. 解除并核对记录
-
-```text
-/titanbans unmute River Test complete
-/titanbans history River
-```
-
-确认聊天恢复，历史中仍能查到案件。现在可以用 `/punish River` 打开规则菜单，预览时长后取消。
-
-![River 的处罚菜单，第二行显示三个分类](/images/zh/menu.webp)
-
-书、绿宝石和剑分别对应行为规范、经济交易和游戏玩法。选择底部的「取消」即可退出。
-
-## 下一步
-
-- [调整默认禁言时长](./rules)
-- [分配不同管理权限](./roles)
-- [查看命令速查表](./commands)
+把 `River` 换成要管理的玩家名。管理员可以用 `/punish River` 打开[处罚菜单](./first-case)，也可以用 `/tb history River` [查看历史记录](./cases)。希望协管只能使用部分规则？了解[角色分配](./roles)。
