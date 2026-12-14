@@ -1,3 +1,7 @@
+---
+pageClass: wiki-guide
+---
+
 # TitanBans Wiki
 
 TitanBans 是一款 Minecraft 服务器管理插件，用于处理警告、禁言、封禁和玩家申诉。想了解处罚规则和案件记录的关系，可以先看[插件介绍](./overview)。

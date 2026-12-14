@@ -37,6 +37,16 @@
   .vp-doc h1 { font-size: 27px }
 }
 
+.wiki-guide .vp-doc h1::before {
+  content: "";
+  float: right;
+  width: min(22%, 180px);
+  aspect-ratio: 320 / 244;
+  margin-inline-start: 4%;
+  background: url('./emblem.svg') center / contain no-repeat,
+              radial-gradient(closest-side, var(--vp-c-brand-soft), transparent);
+}
+
 .dark .VPNavBarTitle .logo {
   filter: brightness(0) saturate(100%) invert(84%) sepia(21%) saturate(886%) hue-rotate(106deg);
 }

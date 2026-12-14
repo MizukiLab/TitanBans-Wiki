@@ -1,3 +1,7 @@
+---
+pageClass: wiki-guide
+---
+
 # TitanBans Wiki
 
 TitanBans is a Minecraft plugin for managing warnings, mutes, bans and player appeals. The [introduction](./overview) explains how rules and case records work.
