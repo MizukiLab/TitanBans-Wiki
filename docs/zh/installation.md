@@ -1,8 +1,8 @@
-# 插件到底装在哪里？
+# 安装指南
 
-玩家直接连 Paper 或 Folia，按[单服教程](./standalone)安装。玩家通过代理进服，选下表对应的代理教程。下载前先看[兼容性](./compatibility)。
+根据玩家的进服方式选择下表中的一份教程。只要玩家通过代理进服，即使只有一台子服，也请按对应的代理教程安装。
 
-两种方式都能让基岩版玩家进服。[查看间歇泉和 Floodgate 的安装位置](./geyser)。
+[查看服务端和 Java 版本要求](./compatibility) · [为基岩版玩家安装间歇泉](./geyser)
 
 | 玩家通过哪里进服 | 代理的 `plugins/` | 每台游戏服的 `plugins/` |
 |---|---|---|
@@ -10,9 +10,9 @@
 | [Velocity](./velocity) | Velocity 插件和 Velocity 版 LuckPerms | Bukkit 插件和 Bukkit 版 LuckPerms |
 | [BungeeCord](./bungee) | BungeeCord 插件和 BungeeCord 版 LuckPerms | Bukkit 插件和 Bukkit 版 LuckPerms |
 
-解压后，游戏服插件在 `backend/`，两种代理插件在 `proxy/`。代理插件二选一。`examples/` 里是示例配置，无需整目录放进插件文件夹。
+解压后，游戏服插件在 `backend/`，两种代理插件在 `proxy/`。单服只需要游戏服插件，群组服再选择对应的代理插件。`examples/` 里是示例配置，无需整目录放进插件文件夹。
 
-上面的三种安装方式只选一种。装好后就可以[分配角色](./roles)。
+安装完成后，给管理团队[分配角色](./roles)。
 
 ## 要准备数据库吗？
 

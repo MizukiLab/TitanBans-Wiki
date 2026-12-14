@@ -1,8 +1,10 @@
 # 聊天与交易限制
 
+禁言默认只限制公共聊天。你可以把私聊也纳入禁言范围，还可以用单独的规则限制交易和付款。
+
 ## 禁言后为什么还能使用 /msg？
 
-默认禁言针对 `public`。若希望规则同时限制私聊，在 `config/punishments.yml` 中把 `defaults.mute-channels` 改为 `[public, private]`。在各服 `server.yml` 中把实际使用的命令映射到 `private`。
+若希望规则同时限制私聊，在 `config/punishments.yml` 中把 `defaults.mute-channels` 改为 `[public, private]`。在各服 `server.yml` 中把实际使用的命令映射到 `private`。
 
 ```yaml
 chat:

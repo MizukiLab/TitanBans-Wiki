@@ -2,13 +2,7 @@
 
 When staff select a rule in `/punish`, TitanBans uses the penalty you set for that violation. A [role](./roles) controls who can use the rule. The default rules are ready to use.
 
-| Your server policy | How to set it up |
-| --- | --- |
-| Advertising always gets a one-day ban | [Fixed penalty](./fixed-ban). Keep only `1: ban 1d` under `ladder`. |
-| Warn for advertising, then mute for an hour | [Escalating penalty](./custom-rule). Add a second step for the repeat offense. |
-| Use the built-in spam rule | [Select Chat Spam in the menu](./first-case). No edits needed. |
-
-The two advertising examples are alternatives. Choose one policy for your server. A direct command such as `/tb ban` uses the duration given by the moderator. To apply your preset, select it with `/punish`.
+A **fixed penalty** stays the same each time a player breaks a rule. An **escalating penalty** increases as the player repeats the same offense within a set period.
 
 ## What comes with TitanBans? {#defaults}
 
@@ -33,6 +27,13 @@ TitanBans counts incidents for the same player, rule and [scope](./scopes). The 
 | Harassment and Abuse | Warn | Ban 1 day | Ban 7 days | Permanent ban |
 
 If River has two previous spam incidents in the last 30 days, the next one is number three. Enter `/tb ladder status River chat-spam` to see the six-hour mute without applying it.
+
+## Choose a policy for a new rule
+
+For example, if your server prohibits advertising, choose one of these policies.
+
+- [Fixed ban](./fixed-ban) — ban for one day every time. You can let staff apply this rule without granting direct ban access.
+- [Escalating penalty](./custom-rule) — warn the first time, then mute for one hour if the player advertises again within 30 days.
 
 ## Change the first spam penalty to a warning {#edit}
 

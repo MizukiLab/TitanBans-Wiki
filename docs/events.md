@@ -1,5 +1,7 @@
 # Writes and events
 
+Use the [Java API](./api) to preview a rule, apply it after confirmation and receive notifications when a punishment is issued. The example below uses a Paper plugin named `ChatBridge`.
+
 ## Register a service client
 
 Replace the empty `service-clients: {}` in the command host's `config/roles.yml`. Here the Bukkit plugin name `ChatBridge` becomes `chatbridge`. Velocity uses its plugin description ID.

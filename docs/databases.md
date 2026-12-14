@@ -1,9 +1,11 @@
 # Databases
 
-Choose **one** `database` block for `server.yml` or the proxy's `node.yml`. The proxy and all backends connect directly and must share the database, schema and `network-id`. Restart affected processes after editing.
+TitanBans saves player history and cases in a database. A single server uses SQLite automatically. On a network, the proxy and all game servers must share the same database, schema and `network-id`.
+
+Use the [configuration builder](./builder) for complete files. To edit by hand, choose one `database` block below for each game server’s `server.yml` and, if you use a proxy, its `node.yml`. Restart the affected servers after saving.
 
 ::: warning
-Switching types does not copy cases. [Export and back up](./migration) existing data first.
+Changing the connection does not move your records. [Back up and migrate existing data](./migration) before switching.
 :::
 
 ## SQLite

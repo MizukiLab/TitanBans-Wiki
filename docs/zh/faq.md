@@ -1,8 +1,6 @@
 # 故障排查
 
-先在单服或代理控制台运行 `titanbans setup`，再运行 `titanbans health`。记下第一个错误和配置路径，按下面的现象定位。
-
-## 单服为何尝试连接 MongoDB？
+## 单服为什么会尝试连接 MongoDB？
 
 检查 `plugins/TitanBansBukkit/server.yml`。旧文件缺少 `mode` 时会走群组服路径。检查是否误用了 `examples/network.yml`。确认数据位置后按[单服安装](./standalone)修改并重启。
 
@@ -33,5 +31,9 @@
 1. 在代理执行 `/titanbans check River lobby` 和 `/titanbans check River survival-1`，把示例名称替换成实际子服。结果不一致时先核对[处罚作用域](./scopes)和分组成员。
 2. 两边都显示处罚时，检查代理与子服的 `network-id`、数据库和时钟。使用 SQLite 时，核对是否共用同一个本地文件。
 3. 只在某一服能使用付款命令时，检查该服的 LuckPerms 是否加载，并核对交易插件实际检查的权限节点。若只是菜单点击没有响应，请查看[消息通信](./messaging)。
+
+## 仍然无法定位问题时
+
+在单服或代理控制台依次运行 `titanbans setup` 和 `titanbans health`，记下第一条报错和相关的文件路径或配置项。
 
 [仍未解决？获取帮助](./support)

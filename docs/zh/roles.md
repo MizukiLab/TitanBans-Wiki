@@ -1,12 +1,6 @@
 # 角色与权限
 
-先看成员负责什么，再用 LuckPerms 给他一个角色。使用默认角色无需改配置。单服在游戏服授权，群组服在代理授权。
-
-**按规则处罚和直接指定处罚是两种权限。** 例如协管可以用 `/punish River abuse` 处理辱骂与骚扰。按默认规则，30 天内第三次会封禁 1 天。协管可以确认这次封禁，但不能用 `/tb ban` 自己指定时长。
-
-## LuckPerms 和 TitanBans 怎么分工？
-
-在 LuckPerms 中给 Alex 授予 `titanbans.role.helper`，Alex 就成了协管。TitanBans 从 `config/roles.yml` 读取协管能用的规则。例如 `chat-spam` 就是「聊天刷屏」的规则名，具体罚多久由 `config/punishments.yml` 里的[处罚规则](./rules)决定。
+角色决定成员能使用哪些规则、能否直接处罚玩家，以及最长能罚多久。通过 LuckPerms 分配内置角色即可使用，无需修改配置。
 
 ## 默认角色
 
@@ -16,7 +10,11 @@
 | 版主 `moderator` | 继承 helper，可直接处罚、改案件、审理申诉 | 30 天 |
 | 管理员 `administrator` | 继承 moderator，可作废、管理配置，受保护 | 允许永久 |
 
+**使用规则和直接执行命令是两种权限。** 例如，玩家在 30 天内第三次违反「辱骂与骚扰」规则时，协管可以按规则封禁该玩家 1 天，但不能用 `/tb ban` 自定时长。[查看内置规则](./rules#defaults)。
+
 ## 怎样授权？ {#grant}
+
+在单服或代理控制台通过 LuckPerms 给成员分配角色。TitanBans 会从 `config/roles.yml` 读取该角色的权限。
 
 把 `Alex` 换成玩家名，在对应的控制台**只执行自己平台那一行**。想授予协管角色，把 `moderator` 改成 `helper`。要授予管理员角色，改成 `administrator`。
 
@@ -32,7 +30,7 @@
 
 在单服或代理上打开 `config/roles.yml`，找到 `roles → helper → allowed-rules`，将 `include: [chat-spam, abuse]` 改成 `include: [chat-spam]`。保存后在控制台运行 `titanbans reload`。所有协管都会受到影响。默认版主有自己的规则列表，仍能使用全部规则。
 
-如果只有部分成员需要不同权限，可以[单独创建一个角色](./fixed-ban)。默认权限够用时，直接[打开处罚菜单](./first-case)。
+如果只有部分成员需要不同权限，可以[单独创建一个角色](./fixed-ban)。要调整处罚时长，请看[处罚规则](./rules)。
 
 ## 权限名称分别代表什么？ {#actions}
 
@@ -48,7 +46,6 @@
 | 作废误罚 | `cases.void` | administrator |
 
 即使 helper 有权执行某条规则，如果下一档超过一天也可能被拒绝。调整上限前，先用 `/tb ladder status River chat-spam` 查看下一档。
-
 
 ::: details 可选 · 添加只读审核员
 

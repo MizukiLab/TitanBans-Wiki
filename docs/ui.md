@@ -1,5 +1,7 @@
 # Languages and dialogs
 
+TitanBans uses language files for rule names and reasons, and XML templates for notifications and punishment screens. Edit these files on the [standalone server or proxy](./configuration).
+
 ## How do I change the language?
 
 Edit `config/network.yml` on the standalone server or proxy to set the default language and time zone. Keep the other keys.
@@ -27,6 +29,5 @@ Run `titanbans reload`, switch client languages and reopen `/punish River` to ch
 - XML under `config/ui/screens/` defines ban, kick and restriction screens. Shared components live in `config/ui/components/common.xml` and notifications in `config/ui/notifications.xml`.
 
 Back up files before editing. Keep shadow connection messages generic and private notes out of player-facing text.
-
 
 [Browse placeholders for case details and reasons](./placeholders).

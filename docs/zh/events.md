@@ -1,5 +1,7 @@
 # 处罚写入与事件
 
+通过 [Java API](./api)，其他插件可以预览处罚、在确认后执行规则，并在处罚生效时接收事件。下文以 Paper 插件 `ChatBridge` 为例。
+
 ## 注册服务客户端
 
 在管理端 `config/roles.yml` 中用下面的映射替换空的 `service-clients: {}`。示例插件在 Bukkit 注册为 `ChatBridge`，对应 ID 为 `chatbridge`。Velocity 使用插件描述中的 ID。

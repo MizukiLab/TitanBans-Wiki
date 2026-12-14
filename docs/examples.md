@@ -4,9 +4,9 @@ import Builder from './.vitepress/theme/Builder.vue'
 
 # Configuration examples
 
-For a new Paper or Folia server, [install the plugins](./quick-start) and keep the defaults. If you already have cases, [back up your data](./migration) before switching databases. Changing the connection alone leaves your records in the old database.
+Download a configuration for your server setup below, or go directly to the examples for [fixed bans](./fixed-ban), [escalating penalties](./custom-rule) or [chat spam](#spam).
 
-Looking for staff policies? See [a fixed one-day ban](./fixed-ban), [a warning followed by a mute](./custom-rule) or [two chat spam examples](#spam).
+A new [single server](./quick-start) can keep the defaults. If you switch databases, [back up and migrate existing records](./migration) first.
 
 ## Pick your setup
 

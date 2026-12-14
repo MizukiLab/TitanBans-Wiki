@@ -9,14 +9,14 @@ const en = computed(() => lang.value === 'en-US')
 const url = slug => withBase((en.value ? '/' : '/zh/') + slug + '.html')
 const title = slug => articles.find(p => p[0] === slug)[en.value ? 2 : 1]
 const routes = [
-  ['installation', 'Install TitanBans', '安装插件', '按玩家进服方式选择单服、Velocity 或 BungeeCord。', 'Choose Paper, Folia, Velocity or BungeeCord.'],
-  ['roles', 'Assign staff roles', '分配角色', '给协管开放指定规则，让版主处理超出权限的情况。', 'Choose who can apply rules and who can issue bans directly.'],
-  ['rules', 'Set penalties', '设置服规', '采用默认规则，或设置固定封禁和重复违规加重处罚。', 'Use the defaults, set a fixed ban or increase penalties for repeat offenses.']
+  ['installation', 'Install TitanBans', '安装插件', '按进服方式选择单服或群组服安装指南。', 'Choose the guide for a single server or a proxy network.'],
+  ['roles', 'Assign staff roles', '分配角色', '了解各角色的权限，用 LuckPerms 给成员授权。', 'Compare staff permissions and assign roles with LuckPerms.'],
+  ['first-case', 'Use the punishment menu', '使用处罚菜单', '在游戏里选择玩家和规则，核对后确认或取消。', 'Select a player and a rule, then review the penalty in game.']
 ]
 const icons = {
   installation: 'M12 2 3 7v10l9 5 9-5V7L12 2Zm0 10 9-5M3 7l9 5v10M7.5 4.5l9 5',
   roles: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM17 4a4 4 0 0 1 0 7.7M22 21v-2a4 4 0 0 0-3-3.87',
-  rules: 'm3 6 2 2 4-4m-6 9 2 2 4-4m-6 9 2 2 4-4M13 6h8m-8 7h8m-8 7h8',
+  'first-case': 'm3 6 2 2 4-4m-6 9 2 2 4-4m-6 9 2 2 4-4M13 6h8m-8 7h8m-8 7h8',
   book: 'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1Zm0 0v14',
   layers: 'M12 2 2 7l10 5 10-5L12 2ZM2 12l10 5 10-5M2 17l10 5 10-5',
   settings: 'M3 7h3m6 0h9M3 17h9m6 0h3M12 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm6 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z'
@@ -56,7 +56,7 @@ const groups = ['book', 'layers', 'settings']
     </div>
 
     <nav class="shortcuts" :aria-label="en ? 'Common tasks' : '常用任务'">
-      <a v-for="slug in ['first-case', 'fixed-ban', 'examples', 'geyser', 'compatibility']" :key="slug" :href="url(slug)">{{ title(slug) }} <span aria-hidden="true">→</span></a>
+      <a v-for="slug in ['rules', 'commands', 'examples', 'geyser', 'compatibility']" :key="slug" :href="url(slug)">{{ title(slug) }} <span aria-hidden="true">→</span></a>
     </nav>
     <div class="links">
       <section v-for="(group, i) in [sections[1], sections[2], sections[4]]" :key="group[0]">
@@ -186,9 +186,9 @@ h2 { font-size: 21px; font-weight: 670; line-height: 1.4; letter-spacing: -.03em
   color: var(--accent);
 }
 .roles .icon { background: #629cff22; color: #387fd8 }
-.rules .icon { background: #9867fd20; color: #8357d8 }
+.first-case .icon { background: #9867fd20; color: #8357d8 }
 .dark .roles .icon { color: #8dbfff }
-.dark .rules .icon { color: #bf9fff }
+.dark .first-case .icon { color: #bf9fff }
 strong { display: block; margin: 14px 0 4px; font-size: 20px; font-weight: 650; color: var(--ink); letter-spacing: -.03em }
 .arrow { margin-left: auto; font-size: 18px; font-weight: 400; color: var(--muted); opacity: .7 }
 .routes a:hover { border-color: var(--accent); box-shadow: 0 5px 16px #eb5a1017 }

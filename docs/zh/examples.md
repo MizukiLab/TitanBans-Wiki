@@ -4,9 +4,9 @@ import Builder from '../.vitepress/theme/Builder.vue'
 
 # 配置示例
 
-新开的 Paper 或 Folia 单服[装好插件](./quick-start)就能用。已有处罚记录的服务器请先[备份并迁移数据](./migration)。只更换数据库地址，旧记录会留在原来的数据库里。
+下方提供六套单服和群组服配置，可直接预览或下载。调整服规请看[固定封禁](./fixed-ban)、[累进处罚](./custom-rule)或[刷屏处罚示例](#spam)。
 
-想调整服规？可以看[固定封禁 1 天](./fixed-ban)、[先警告再禁言](./custom-rule)或[两套刷屏处罚示例](#spam)。
+新装[单服](./quick-start)可以保留默认设置。已有记录的服务器切换数据库前，请先[备份并迁移数据](./migration)。
 
 ## 按开服方式选择
 

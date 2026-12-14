@@ -1,10 +1,10 @@
 # 间歇泉与基岩版玩家
 
-基岩版玩家已经能进服了？保留现有 TitanBans 配置即可，无需另装扩展或打开开关。可以直接看[玩家名怎么填](#names)。
+[Geyser（间歇泉）](https://geysermc.org/wiki/geyser/setup/) 让基岩版玩家进入 Java 版服务器。如果希望玩家只用基岩版账号就能进服，无需拥有 Java 版，还要安装 [Floodgate](https://geysermc.org/wiki/floodgate/setup/)。
+
+TitanBans 已内置对这两个插件的支持，无需额外配置。基岩版玩家已经能进服时，可以直接看[玩家名怎么填](#names)。
 
 ## 插件装在哪里？
-
-[Geyser（间歇泉）](https://geysermc.org/wiki/geyser/setup/) 让基岩版玩家进入 Java 版服务器。如果希望玩家只用基岩版账号就能进服，无需拥有 Java 版，还要安装 [Floodgate](https://geysermc.org/wiki/floodgate/setup/)。
 
 | 玩家从哪里进入 | Geyser 和可选的 Floodgate 装在哪里 | TitanBans 装在哪里 |
 | --- | --- | --- |

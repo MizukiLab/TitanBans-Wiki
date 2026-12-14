@@ -1,10 +1,15 @@
 # Managing cases
 
-Looking for a player's history? Type `/tb history River` with the player's name. If someone sent you a case number, look it up directly with `/tb case 7AB2CDE`. Replace `7AB2CDE` with the seven characters from their message.
-
-A **case** is the record created when staff issue a punishment. Helpers can view ordinary cases. Moderators can lift a penalty early, and administrators can void mistakes. [Compare roles](./roles#actions).
+A **case** records a punishment issued to a player. Each case has a seven-character code. Helpers can view ordinary cases, moderators can end penalties early, and administrators can void mistakes. [Compare staff roles](./roles#actions).
 
 ## Find a player or case
+
+| What you have | Command | Result |
+| --- | --- | --- |
+| Player name | `/tb history River` | The player’s punishment history |
+| Case code | `/tb case 7AB2CDE` | Details of that case |
+
+Replace `River` or `7AB2CDE` with the player's name or the code from the punishment notice.
 
 Run `/titanbans lookup` in game. Enter a player name, a UUID or a case code such as `#7AB2CDE`.
 
@@ -44,6 +49,5 @@ Use `/tb case 7AB2CDE note Reviewed replay` to record a detail for other staff. 
 ::: details Optional · Attach a ticket number
 Use `/tb case 7AB2CDE set meta:ticket "SUP-42"`. Keep the quotes around the ticket number. Use `/tb case 7AB2CDE get meta:ticket` to read it. Only store public information in fields used by [message templates](./placeholders).
 :::
-
 
 If a player disputes a case, [review their appeal](./appeals) using the same case code.

@@ -4,9 +4,9 @@ import Builder from '../.vitepress/theme/Builder.vue'
 
 # 配置生成器
 
-新装[单服](./quick-start)可以直接跳过。群组服选好平台和存储后，把文件下载到下方指定位置。已有配置请先[备份](./migration)，只合并需要修改的部分。
+选择平台和数据库，即可生成游戏服的 `server.yml`。群组服还会生成代理的 `node.yml`。每份文件旁都标有存放路径。
 
-想直接套用？[按开服方式选择六套配置示例](./examples)。
+新装[单服](./quick-start)可以保留默认设置。已有配置请先[备份](./migration)，只合并需要修改的部分。也可以[直接下载示例配置](./examples)。
 
 <Builder />
 

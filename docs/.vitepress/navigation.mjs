@@ -92,11 +92,11 @@ const readingPaths = {
   'velocity': ['installation', 'roles'],
   'bungee': ['installation', 'roles'],
   'geyser': ['installation', 'roles'],
-  'roles': ['quick-start', 'rules'],
+  'roles': ['quick-start', 'first-case'],
   'rules': ['roles', 'first-case'],
   'fixed-ban': ['rules', 'first-case'],
   'custom-rule': ['rules', 'first-case'],
-  'first-case': ['rules', 'cases'],
+  'first-case': ['roles', 'cases'],
   'support': ['faq', false],
   'api': [false, 'events']
 }

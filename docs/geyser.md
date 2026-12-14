@@ -1,10 +1,10 @@
 # Geyser & Floodgate
 
-Bedrock players already joining your server? Keep your current TitanBans files. There is no extra TitanBans JAR or switch to enable. [Skip to player names](#names).
+[Geyser](https://geysermc.org/wiki/geyser/setup/) lets Bedrock players join a Java server. Add [Floodgate](https://geysermc.org/wiki/floodgate/setup/) if you want players to join with their Bedrock accounts without owning Java Edition.
+
+TitanBans works with both plugins without extra configuration. If Bedrock players can already join, [see how to enter their names](#names).
 
 ## Where do I install the plugins?
-
-[Geyser](https://geysermc.org/wiki/geyser/setup/) lets Bedrock players join a Java server. Add [Floodgate](https://geysermc.org/wiki/floodgate/setup/) if you want players to join with their Bedrock accounts without owning Java Edition.
 
 | Players join through | Install Geyser and optional Floodgate on | Install TitanBans on |
 | --- | --- | --- |

@@ -2,12 +2,10 @@
 
 TitanBans is a Minecraft moderation plugin for single servers and proxy networks. It handles warnings, kicks, mutes, bans, restrictions and appeals.
 
-You want helpers to handle chat spam while moderators deal with cheating. You also want the same penalty for the same offense, whoever is on duty. TitanBans lets you make those decisions in advance.
-
 - **Roles decide who can act.** Choose the rules a staff member may use, the players and servers they can moderate, and the longest penalty they can issue.
 - **Rules decide what happens.** Set one penalty for every incident, or increase it for repeat offenses. Staff identify the violation and select the rule in game.
 
-## What does this look like in game?
+## How a helper handles chat spam
 
 Alex is a **helper**. River floods chat. Alex opens `/punish River` and chooses **Conduct → Chat Spam**. With the default rules, TitanBans counts River’s previous spam incidents in the same scope over the past 30 days.
 

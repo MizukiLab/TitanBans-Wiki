@@ -1,7 +1,5 @@
 # Troubleshooting
 
-Run `titanbans setup` and then `titanbans health` in the standalone or proxy console. Record the first error and its configuration path, then match the symptom below.
-
 ## Why is standalone trying MongoDB?
 
 Inspect `plugins/TitanBansBukkit/server.yml`. Legacy files without `mode` use network behavior. Check whether you copied `examples/network.yml`. Confirm the data location before applying [standalone settings](./standalone) and restarting.
@@ -33,5 +31,9 @@ Use the name in the server player list. Keep any Floodgate prefix, for example `
 1. Run `/titanbans check River lobby` and `/titanbans check River survival-1` on the proxy, substituting your backend names. If the results differ, check the [case scope](./scopes) and group membership.
 2. If both show the restriction, compare the network ID, database and system clock across nodes. With SQLite, make sure all nodes open the same local file.
 3. If payments still work on one backend, check that LuckPerms loaded there and confirm which permission the trading plugin checks. If only menu clicks fail, see [messaging](./messaging).
+
+## If the cause is still unclear
+
+Run `titanbans setup` and `titanbans health` in the standalone or proxy console. Note the first error and the file or setting it mentions.
 
 [Still stuck? Get help](./support)

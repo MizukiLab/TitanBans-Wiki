@@ -1,10 +1,12 @@
 # 消息通信
 
-仅群组服需要此设置。把同一个 `messaging` 块写入代理的 `node.yml` 和每台子服的 `server.yml`。重启所有节点。
+群组服通过消息通道在代理和子服之间传递菜单、弹窗和玩家的操作。处罚记录保存在[数据库](./databases)中。单服无需配置消息通信。
+
+Velocity 和 BungeeCord 默认都可以通过玩家连接传递消息，无需额外服务。要使用 Redis 或 RabbitMQ，请在代理的 `node.yml` 和每台子服的 `server.yml` 中填写相同的 `messaging` 配置。修改后重启代理和各子服。
 
 ## Plugin Messaging
 
-默认方案。Velocity 和 BungeeCord 都能使用原生通道。消息依赖在线玩家连接。
+消息通过在线玩家的连接传输。
 
 ```yaml
 messaging:
@@ -35,6 +37,5 @@ messaging:
     reconnect-delay: 5s
 ```
 
-## 消息和数据分别存在哪里？
 
-只有选中的服务需要 URI。两个外部服务默认断线后每 5 秒重试。消息用于菜单、弹窗和玩家响应，案件保存在[数据库](./databases)。
+使用 Redis 或 RabbitMQ 时，在代理和每台子服上设置所选服务的连接地址。断线后默认每 5 秒尝试重连。

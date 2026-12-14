@@ -1,10 +1,12 @@
 # Messaging
 
-Networks only. Put the same `messaging` block in the proxy's `node.yml` and each backend's `server.yml`. Restart all nodes.
+On a network, the proxy and game servers exchange menus, dialogs and player responses. The [database](./databases) stores the cases. Single servers need no messaging setup.
+
+The default option works on both Velocity and BungeeCord without extra services. If you choose Redis or RabbitMQ, use the same `messaging` settings in the proxy’s `node.yml` and every game server’s `server.yml`. Restart the proxy and game servers after a change.
 
 ## Plugin Messaging
 
-The default transport works on Velocity and BungeeCord. Messages travel over a player connection.
+This option sends messages over an online player’s connection.
 
 ```yaml
 messaging:
@@ -35,6 +37,5 @@ messaging:
     reconnect-delay: 5s
 ```
 
-## Where do cases live?
 
-Only the selected broker needs a URI. Both brokers retry after five seconds by default. Messages deliver menus, dialogs and player responses. The [database](./databases) stores cases.
+For Redis and RabbitMQ, set the connection address for the service you chose on each server. TitanBans retries the connection every five seconds by default.

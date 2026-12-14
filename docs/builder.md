@@ -4,9 +4,9 @@ import Builder from './.vitepress/theme/Builder.vue'
 
 # Configuration builder
 
-New [single server](./quick-start)? You can skip this page. For a network, choose your platform and storage, then download the files to the folders shown. [Back up](./migration) existing files and merge only the changes you need.
+Choose a platform and database to generate `server.yml` for your game server. Networks also get `node.yml` for the proxy. Each download shows the folder where the file belongs.
 
-Prefer a ready-made setup? [Browse six examples](./examples).
+A new [single server](./quick-start) can keep the defaults. If you already have configuration files, [back them up](./migration) and merge only the settings you need. [Browse ready-made examples](./examples).
 
 <Builder />
 

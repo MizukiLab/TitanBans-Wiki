@@ -1,12 +1,8 @@
 # Placeholders in messages
 
-Want players to include a case number in their appeal? Add it to a line in the appropriate XML screen under `config/ui/screens/`.
+Placeholders insert details from a case into a message or screen. TitanBans replaces each placeholder with the matching value when it displays the message.
 
-```xml
-<line><text>Appealing this decision? Quote #</text><var name="case:code" /></line>
-```
-
-The code contains seven characters. The `#` above is part of the text. Use these fields in templates with a case available.
+## Case fields
 
 | Variable | What the viewer sees |
 |---|---|
@@ -16,6 +12,16 @@ The code contains seven characters. The `#` above is part of the text. Use these
 | `case:duration` | Duration or permanent |
 | `case:scope` | Where the punishment applies |
 | `case:rule` | Rule title, when applicable |
+
+## Display a case code
+
+The default `CaseMetadata` component in `config/ui/components/common.xml` already shows the case code. It uses this expression inside the line that displays the ID.
+
+```xml
+#<var name="case:code" />
+```
+
+For a case with code `7AB2CDE`, the player sees `#7AB2CDE`. The `#` is ordinary text. Only the code changes.
 
 ## Can I display my own fields?
 

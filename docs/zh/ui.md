@@ -1,5 +1,7 @@
 # 语言、菜单与弹窗
 
+语言文件决定规则名称和处罚原因的显示文字，XML 模板控制通知和处罚界面。请在[单服或代理](./configuration)上修改这些文件。
+
 ## 如何显示中文？
 
 在单服或代理的 `config/network.yml` 中调整默认语言与时区。保留其他键。
@@ -27,6 +29,5 @@ rules:
 - `config/ui/screens/` 中的 XML 定义封禁、踢出和限制界面。共享组件位于 `config/ui/components/common.xml`，通知位于 `config/ui/notifications.xml`。
 
 修改前备份文件。隐藏处罚的连接提示应保持通用，避免显示内部备注。
-
 
 [查看案件详情与处罚原因占位符](./placeholders)。

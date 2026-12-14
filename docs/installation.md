@@ -1,8 +1,8 @@
-# Where do I install TitanBans?
+# Installation
 
-If players connect directly to Paper or Folia, follow the [single-server guide](./standalone). If players connect through a proxy, use the guide for that proxy. Check [compatibility](./compatibility) before choosing a build.
+Choose the guide that matches how players join your server. If they connect through a proxy, follow the proxy guide even if you have only one game server.
 
-Bedrock players can join either setup. [Where to install Geyser and Floodgate](./geyser).
+[Check server and Java requirements](./compatibility) · [Set up Geyser for Bedrock players](./geyser)
 
 | Players join through | Put these in the proxy's `plugins/` | Put these in each game server's `plugins/` |
 |---|---|---|
@@ -10,9 +10,9 @@ Bedrock players can join either setup. [Where to install Geyser and Floodgate](.
 | [Velocity](./velocity) | Velocity JAR and LuckPerms for Velocity | Bukkit JAR and LuckPerms for Bukkit |
 | [BungeeCord](./bungee) | BungeeCord JAR and LuckPerms for BungeeCord | Bukkit JAR and LuckPerms for Bukkit |
 
-You'll find the game plugin under `backend/` and both proxy plugins under `proxy/` in your download. Use one proxy plugin. Leave `examples/` outside the plugins folder.
+You'll find the game plugin under `backend/` and both proxy plugins under `proxy/` in your download. Only networks need a proxy plugin. Choose the one that matches your proxy. Leave `examples/` outside the plugins folder.
 
-Follow only the guide for the platform you use. After installation, [assign staff roles](./roles).
+After installation, [assign staff roles](./roles).
 
 ## Do I need a database?
 
