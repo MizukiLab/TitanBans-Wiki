@@ -4,7 +4,7 @@ import { withBase } from 'vitepress'
 
 # Java API
 
-Build integrations for Paper, Folia, Velocity or BungeeCord. For example, a shop can check a restriction before a trade, and a staff tool can issue a case and subscribe to changes.
+Build integrations for Spigot, Paper, Folia, Velocity or BungeeCord. For example, a shop can check a restriction before a trade, and a staff tool can issue a case and subscribe to changes.
 
 <a :href="withBase('/api/reference/index.html')" target="_blank" rel="noopener">Java API reference</a> · <a :href="withBase('/api/reference/search.html')" target="_blank" rel="noopener">Search classes and methods</a> · <a :href="withBase('/api/reference/net/mizukilab/titanbans/api/TitanBansAccess.html')" target="_blank" rel="noopener">TitanBansAccess</a>
 
@@ -28,11 +28,11 @@ Obtain `TitanBansAccess` from the installed TitanBans plugin, then pass your plu
 
 | Host | Required dependency |
 |---|---|
-| Paper / Folia (`plugin.yml`) | `depend: [TitanBansBukkit]` |
+| Spigot / Paper / Folia (`plugin.yml`) | `depend: [TitanBansBukkit]` |
 | Velocity (`@Plugin`) | `dependencies = {@Dependency(id = "titanbans")}` |
 | BungeeCord (`bungee.yml`) | `depends: [TitanBans]` |
 
-### Paper and Folia
+### Spigot, Paper and Folia
 
 ```java
 var access = getServer().getServicesManager()
@@ -69,7 +69,7 @@ var api = access.api(this);
 
 Local chat and custom-action checks work without a `service-clients` entry. Punishment, case, metadata, and event access are checked against the integration's current role.
 
-Add an entry under the command host's `config/roles.yml`. The ID is the lowercase Bukkit plugin name on Paper, the declared plugin ID on Velocity, or the lowercase plugin name on BungeeCord.
+Add an entry under the command host's `config/roles.yml`. The ID is the lowercase Bukkit plugin name on Bukkit, the declared plugin ID on Velocity, or the lowercase plugin name on BungeeCord.
 
 ```yaml
 # Merge into the existing roles map.

@@ -65,7 +65,7 @@
 
 | 控制台 | 命令 |
 | --- | --- |
-| Paper / Folia | `lp user Alex permission set titanbans.role.patrol true` |
+| Spigot / Paper / Folia | `lp user Alex permission set titanbans.role.patrol true` |
 | Velocity | `lpv user Alex permission set titanbans.role.patrol true` |
 | BungeeCord | `lpb user Alex permission set titanbans.role.patrol true` |
 

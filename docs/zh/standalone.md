@@ -1,4 +1,4 @@
-# Paper 与 Folia 单服
+# Spigot、Paper 与 Folia 单服
 
 把 [Bukkit 版 LuckPerms](https://luckperms.net/download) 和 `backend/` 中的 Bukkit 插件 JAR 放入游戏服的 `plugins/`。Folia 请选[支持 Folia 的 LuckPerms 构建](./compatibility)。启动服务器就能使用。
 

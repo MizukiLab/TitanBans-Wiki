@@ -10,7 +10,7 @@
 ::: details Upgrading from MightyPunishment
 
 1. Stop every node and [back up your data](#what-should-i-back-up). Replace the old JARs together. The two versions use different messaging channels.
-2. Prepare the new folders under `plugins/` before restarting. Use `TitanBansBukkit/` on Paper or Folia, `titanbans/` on Velocity and `TitanBans/` on BungeeCord. Merge your settings into the new templates. Match the environment variables to your YAML placeholders. New templates use `TB_*`.
+2. Prepare the new folders under `plugins/` before restarting. Use `TitanBansBukkit/` on Spigot, Paper or Folia, `titanbans/` on Velocity and `TitanBans/` on BungeeCord. Merge your settings into the new templates. Match the environment variables to your YAML placeholders. New templates use `TB_*`.
 3. Keep the database name, connection and `network-id`. SQL table names are unchanged. For SQLite, copy the closed database with its companion files and set `database.file` to the copied file. The new default is `data/titanbans.db`.
 4. Update default role nodes to `titanbans.role.<role>`, replace `/mp` in scripts and custom messages with `/tb` and rebuild [API integrations](./api).
 

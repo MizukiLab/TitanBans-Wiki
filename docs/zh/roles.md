@@ -20,7 +20,7 @@
 
 | 在哪里输入 | 命令 |
 |---|---|
-| Paper / Folia 单服控制台 | `lp user Alex permission set titanbans.role.moderator true` |
+| Spigot / Paper / Folia 单服控制台 | `lp user Alex permission set titanbans.role.moderator true` |
 | Velocity 代理控制台 | `lpv user Alex permission set titanbans.role.moderator true` |
 | BungeeCord 代理控制台 | `lpb user Alex permission set titanbans.role.moderator true` |
 

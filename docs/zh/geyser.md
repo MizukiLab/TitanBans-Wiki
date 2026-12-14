@@ -8,7 +8,7 @@ TitanBans 已内置对这两个插件的支持，无需额外配置。基岩版�
 
 | 玩家从哪里进入 | Geyser 和可选的 Floodgate 装在哪里 | TitanBans 装在哪里 |
 | --- | --- | --- |
-| [Paper 单服](./standalone) | 游戏服 | 同一台游戏服 |
+| [游戏单服](./standalone) | 游戏服 | 同一台游戏服 |
 | [Velocity 群组服](./velocity) | Velocity 代理 | 代理和每台子服 |
 | [BungeeCord 群组服](./bungee) | BungeeCord 代理 | 代理和每台子服 |
 

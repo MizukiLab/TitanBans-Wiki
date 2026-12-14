@@ -1,6 +1,6 @@
 # 快速开始
 
-玩家通过代理进服？即使只有一台子服，也请看 [Velocity](./velocity) 或 [BungeeCord](./bungee) 教程。玩家直接连接 Paper 或 Folia 时，按下面三步安装。
+玩家通过代理进服？即使只有一台子服，也请看 [Velocity](./velocity) 或 [BungeeCord](./bungee) 教程。玩家直接连接 Spigot、Paper 或 Folia 时，按下面三步安装。
 
 ## 1. 安装两个插件
 

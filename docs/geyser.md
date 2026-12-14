@@ -8,7 +8,7 @@ TitanBans works with both plugins without extra configuration. If Bedrock player
 
 | Players join through | Install Geyser and optional Floodgate on | Install TitanBans on |
 | --- | --- | --- |
-| [One Paper server](./standalone) | The game server | The same server |
+| [One game server](./standalone) | The game server | The same server |
 | [Velocity](./velocity) | The Velocity proxy | The proxy and every game server |
 | [BungeeCord](./bungee) | The BungeeCord proxy | The proxy and every game server |
 

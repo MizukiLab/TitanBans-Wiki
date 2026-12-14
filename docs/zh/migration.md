@@ -10,7 +10,7 @@
 ::: details 从 MightyPunishment 升级
 
 1. 停止所有节点并备份数据。新旧版本的消息通道不同，请一次性替换全部节点的旧 JAR。
-2. 启动前在 `plugins/` 下准备新目录。Paper 和 Folia 使用 `TitanBansBukkit/`，Velocity 使用 `titanbans/`，BungeeCord 使用 `TitanBans/`。将原配置合并到新模板，确保环境变量与 YAML 占位符一致。新模板使用 `TB_*` 前缀。
+2. 启动前在 `plugins/` 下准备新目录。Spigot、Paper 和 Folia 使用 `TitanBansBukkit/`，Velocity 使用 `titanbans/`，BungeeCord 使用 `TitanBans/`。将原配置合并到新模板，确保环境变量与 YAML 占位符一致。新模板使用 `TB_*` 前缀。
 3. 保留原数据库名、连接信息和 `network-id`。SQL 表名不变。使用 SQLite 时，关闭数据库后将数据库及其附属文件一起复制，并让 `database.file` 指向复制后的文件。新安装默认使用 `data/titanbans.db`。
 4. 将默认权限节点改成 `titanbans.role.<角色名>`，把脚本和自定义消息中的 `/mp` 改为 `/tb`，重新编译 [API 对接插件](./api)。
 

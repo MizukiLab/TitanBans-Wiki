@@ -4,7 +4,7 @@ import { withBase } from 'vitepress'
 
 # Java API
 
-在 Paper、Folia、Velocity 或 BungeeCord 上对接 TitanBans。商店插件可以在交易前检查限制，管理插件可以创建案件并订阅变更。
+在 Spigot、Paper、Folia、Velocity 或 BungeeCord 上对接 TitanBans。商店插件可以在交易前检查限制，管理插件可以创建案件并订阅变更。
 
 <a :href="withBase('/api/reference/index.html')" target="_blank" rel="noopener">Java API 参考（英文）</a> · <a :href="withBase('/api/reference/search.html')" target="_blank" rel="noopener">搜索类与方法</a> · <a :href="withBase('/api/reference/net/mizukilab/titanbans/api/TitanBansAccess.html')" target="_blank" rel="noopener">TitanBansAccess</a>
 
@@ -28,11 +28,11 @@ API 模块可使用 Java 21 或更高版本。依赖应保持为 compile-only，
 
 | 平台 | 必需依赖 |
 |---|---|
-| Paper / Folia (`plugin.yml`) | `depend: [TitanBansBukkit]` |
+| Spigot / Paper / Folia (`plugin.yml`) | `depend: [TitanBansBukkit]` |
 | Velocity (`@Plugin`) | `dependencies = {@Dependency(id = "titanbans")}` |
 | BungeeCord (`bungee.yml`) | `depends: [TitanBans]` |
 
-### Paper 和 Folia
+### Spigot、Paper 和 Folia
 
 ```java
 var access = getServer().getServicesManager()
@@ -69,7 +69,7 @@ var api = access.api(this);
 
 本地聊天和自定义行为检查无需 `service-clients` 配置。处罚、案件、元数据和事件操作都会按照当前对接角色进行权限检查。
 
-在命令宿主的 `config/roles.yml` 中添加映射。对接 ID 在 Paper 上是小写 Bukkit 插件名，在 Velocity 上是声明的插件 ID，在 BungeeCord 上是小写插件名。
+在命令宿主的 `config/roles.yml` 中添加映射。对接 ID 在 Bukkit 上是小写 Bukkit 插件名，在 Velocity 上是声明的插件 ID，在 BungeeCord 上是小写插件名。
 
 ```yaml
 # 合并到现有 roles 节点。

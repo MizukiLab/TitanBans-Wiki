@@ -1,4 +1,4 @@
-# Standalone Paper & Folia
+# Standalone Spigot, Paper & Folia
 
 Install [LuckPerms for Bukkit](https://luckperms.net/download) and the Bukkit JAR from `backend/` in your server's `plugins/` folder. On Folia, pick a [Folia-compatible LuckPerms build](./compatibility). Start the server and you're done.
 

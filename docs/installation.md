@@ -6,7 +6,7 @@ Choose the guide that matches how players join your server. If they connect thro
 
 | Players join through | Put these in the proxy's `plugins/` | Put these in each game server's `plugins/` |
 |---|---|---|
-| [Paper or Folia](./standalone) | No proxy | Bukkit JAR and LuckPerms for Bukkit |
+| [Spigot, Paper or Folia](./standalone) | No proxy | Bukkit JAR and LuckPerms for Bukkit |
 | [Velocity](./velocity) | Velocity JAR and LuckPerms for Velocity | Bukkit JAR and LuckPerms for Bukkit |
 | [BungeeCord](./bungee) | BungeeCord JAR and LuckPerms for BungeeCord | Bukkit JAR and LuckPerms for Bukkit |
 

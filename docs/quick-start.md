@@ -1,6 +1,6 @@
 # Quick start
 
-If players join through a proxy, go to [Velocity](./velocity) or [BungeeCord](./bungee), even if you only have one game server. For a single Paper or Folia server, follow the steps below.
+If players join through a proxy, go to [Velocity](./velocity) or [BungeeCord](./bungee), even if you only have one game server. For a single Spigot, Paper or Folia server, follow the steps below.
 
 ## 1. Install two plugins
 

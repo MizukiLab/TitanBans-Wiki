@@ -20,7 +20,7 @@ Replace `Alex` with the player's name. Run **only the line for your platform** i
 
 | Console | Command |
 |---|---|
-| Paper / Folia | `lp user Alex permission set titanbans.role.moderator true` |
+| Spigot / Paper / Folia | `lp user Alex permission set titanbans.role.moderator true` |
 | Velocity | `lpv user Alex permission set titanbans.role.moderator true` |
 | BungeeCord | `lpb user Alex permission set titanbans.role.moderator true` |
 

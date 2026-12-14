@@ -12,7 +12,7 @@ import Builder from '../.vitepress/theme/Builder.vue'
 
 展开一套示例就能看到下载按钮和文件路径。群组服把 `node.yml` 放在代理上，每台子服使用同一份 `server.yml`。示例使用 `network-id: main`。如果原来的 `network-id` 不同，请在所有文件中保留原值。
 
-::: details Paper 或 Folia 单服 · SQLite（默认）
+::: details Spigot、Paper 或 Folia 单服 · SQLite（默认）
 
 <Builder preset="single" database="sqlite" messaging="plugin-message" />
 

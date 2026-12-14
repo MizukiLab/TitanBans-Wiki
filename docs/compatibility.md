@@ -1,14 +1,17 @@
 # Compatibility
 
-For a single server, install TitanBans and LuckPerms on [Paper or Folia](./standalone). For a network, install both plugins on the [Velocity](./velocity) or [BungeeCord](./bungee) proxy and on each game server.
+For a single server, install TitanBans and LuckPerms on [Spigot, Paper or Folia](./standalone). For a network, install both plugins on the [Velocity](./velocity) or [BungeeCord](./bungee) proxy and on each game server.
 
 ## Server requirements
 
 | Platform | Server version | Java |
 | --- | --- | --- |
+| Spigot | Minecraft 1.21.11 or later | 21 or later |
 | Paper or Folia | Minecraft 1.21.7 or later | 21 or later |
 | Velocity | 4.2.0 or later | 25 |
 | BungeeCord | Compatible with API 1.21-R0.4 | 21 or later |
+
+Spigot, Paper and Folia use the same Bukkit JAR from `backend/`. TitanBans detects the platform at startup.
 
 Use LuckPerms with API 5.5 support. On Folia, choose a Folia-compatible build such as 5.5.96. Your server software may require a newer Java version than the plugin does.
 

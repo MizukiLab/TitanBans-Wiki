@@ -4,7 +4,7 @@
 
 | 开服方式 | `config/` 和 `locales/` 在哪个目录 |
 | --- | --- |
-| Paper 或 Folia 单服 | `plugins/TitanBansBukkit/` |
+| Spigot、Paper 或 Folia 单服 | `plugins/TitanBansBukkit/` |
 | Velocity 群组服 | 代理的 `plugins/titanbans/` |
 | BungeeCord 群组服 | 代理的 `plugins/TitanBans/` |
 

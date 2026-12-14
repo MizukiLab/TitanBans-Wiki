@@ -6,7 +6,7 @@
 
 | 玩家通过哪里进服 | 代理的 `plugins/` | 每台游戏服的 `plugins/` |
 |---|---|---|
-| [Paper 或 Folia](./standalone) | 无代理 | Bukkit 插件和 Bukkit 版 LuckPerms |
+| [Spigot、Paper 或 Folia](./standalone) | 无代理 | Bukkit 插件和 Bukkit 版 LuckPerms |
 | [Velocity](./velocity) | Velocity 插件和 Velocity 版 LuckPerms | Bukkit 插件和 Bukkit 版 LuckPerms |
 | [BungeeCord](./bungee) | BungeeCord 插件和 BungeeCord 版 LuckPerms | Bukkit 插件和 Bukkit 版 LuckPerms |
 

@@ -6,7 +6,7 @@ export const sections = [
     ['quick-start', '快速开始', 'Quick Start'],
     ['compatibility', '运行要求与兼容性', 'Compatibility'],
     ['installation', '安装指南', 'Installation', [
-      ['standalone', 'Paper 与 Folia 单服', 'Paper & Folia'],
+      ['standalone', '单服安装', 'Standalone'],
       ['velocity', 'Velocity 群组服', 'Velocity'],
       ['bungee', 'BungeeCord 群组服', 'BungeeCord']
     ]],

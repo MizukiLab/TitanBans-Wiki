@@ -65,7 +65,7 @@ Choose a staff member with no other TitanBans role. Replace `Alex` with their na
 
 | Console | Command |
 | --- | --- |
-| Paper / Folia | `lp user Alex permission set titanbans.role.patrol true` |
+| Spigot / Paper / Folia | `lp user Alex permission set titanbans.role.patrol true` |
 | Velocity | `lpv user Alex permission set titanbans.role.patrol true` |
 | BungeeCord | `lpb user Alex permission set titanbans.role.patrol true` |
 
