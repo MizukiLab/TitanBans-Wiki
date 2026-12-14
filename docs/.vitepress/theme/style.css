@@ -13,6 +13,8 @@
   --vp-c-brand-3: #156c61;
   --vp-c-bg-alt: #14191d;
 }
+/* Allow for a scrollbar on 320px-wide windows. */
+body { min-width: min(320px, 100%) }
 .vp-doc :is(h1,h2,h3) { letter-spacing: -.022em }
 .vp-doc :is(td,th) { min-width: 105px }
 .vp-doc p, .vp-doc li { line-height: 1.85 }
@@ -35,16 +37,6 @@
 @media(max-width: 600px) {
   .vp-doc :is(th,td) { min-width: 90px; padding: 9px 12px }
   .vp-doc h1 { font-size: 27px }
-}
-
-.wiki-guide .vp-doc h1::before {
-  content: "";
-  float: right;
-  width: min(22%, 180px);
-  aspect-ratio: 320 / 244;
-  margin-inline-start: 4%;
-  background: url('./emblem.svg') center / contain no-repeat,
-              radial-gradient(closest-side, var(--vp-c-brand-soft), transparent);
 }
 
 .dark .VPNavBarTitle .logo {
