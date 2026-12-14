@@ -21,6 +21,21 @@ A role’s limit never shortens the rule. Alex also cannot use `/tb mute` to pic
 
 Yes. For example, give a patrol member one rule, **Server Advertising**, that always bans for one day. They can apply it through `/punish` without permission to choose an arbitrary ban length with `/tb ban`. [Set up this fixed ban](./fixed-ban) or [increase penalties for repeat offenses](./custom-rule).
 
+## Find a feature {#features}
+
+| What do you want to do? | Open this guide |
+|---|---|
+| Moderate a player | [Punishment menu](./first-case), [ban or unban](./commands#bans), [IP bans](./ip-bans), [mute or unmute](./commands#mutes), [warn or kick](./commands#warnings) |
+| Follow up on a warning | [Acknowledgement time and pending warnings](./warnings), [shadow punishments](./shadow) |
+| Delegate a rule | [Roles and target protection](./roles), [fixed bans](./fixed-ban), [escalation and counting windows](./custom-rule), [rule status and resets](./commands#ladder) |
+| Limit specific actions | [Private messages](./restrictions), [LuckPerms nodes and trade actions](./restrictions#permissions), [server groups and scopes](./scopes) |
+| Investigate and correct a case | [Search, history and staff alerts](./commands#lookup), [notes and fields](./commands#cases), [edits, revocation and recalculation](./cases), [appeals and replies](./appeals) |
+| Customize player screens | [Languages, dialogs and XML](./ui), [placeholders](./placeholders), [Bedrock forms](./geyser) |
+| Run the server | [Installation](./installation), [configuration builder](./builder), [storage](./databases), [messaging](./messaging), [health and reload](./commands#admin), [migration](./migration) |
+| Connect another plugin | [Java API](./api) · [Rule previews and events](./events) |
+
+For exact syntax and role actions see the [command reference](./commands).
+
 ## Where do I start?
 
 1. **Owner** — [Install TitanBans](./quick-start), [assign staff roles](./roles) and [choose your rules](./rules). The defaults work immediately.

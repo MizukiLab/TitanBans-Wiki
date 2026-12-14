@@ -17,6 +17,12 @@ Run `/titanbans lookup` in game. Enter a player name, a UUID or a case code such
 
 Choose **Search** to open the result. Use the player’s history to find the case code if you only know their name.
 
+## What can I do from chat?
+
+Open a case from the history list. In this example, River has a one-day payment restriction. Staff can see the time left and use the buttons below the case to add a note, change the length or reason, or correct a mistake. Your role determines which actions are available.
+
+![Case details in chat with remaining time and actions for the moderator](/images/en/case-actions.webp)
+
 ## Revoke or void?
 
 | Situation | Action | Ladder impact |

@@ -32,18 +32,39 @@
 
 如果只有部分成员需要不同权限，可以[单独创建一个角色](./fixed-ban)。要调整处罚时长，请看[处罚规则](./rules)。
 
+## 可以处罚哪些人？ {#targets}
+
+默认情况下，版主可以处罚普通玩家和协管，不能处罚另一位版主或管理员。若要允许处罚相同角色的成员，将 `limits.targets` 设为 `same-or-lower-roles`。保留 `lower-roles` 即可排除同级。对受保护的目标，即使有权处罚也需要额外确认。
+
+还可以用[生效范围](./scopes)限制管理区域。例如，生存服管理组只授予 `group:survival` 范围，使用的规则也要设为相同范围。
+
 ## 权限名称分别代表什么？ {#actions}
 
 在 LuckPerms 中给玩家授予**角色节点**。下表中的动作写在 `roles.yml` 内，表格按默认配置整理。
 
-| 要执行的操作 | 动作 | 最低默认角色 |
+| 操作 | 角色动作 | 默认最低角色 |
 |---|---|---|
-| 预览并执行允许的规则 | `punishments.issue-rule` | helper |
+| 预览并执行允许的服规 | `punishments.issue-rule` | helper |
+| 查询玩家及生效限制 | `lookup.player` | helper |
 | 查询历史 | `lookup.history` | helper |
-| 直接用命令封禁账号或 IP | `punishments.ban` | moderator |
-| 解除封禁或禁言 | `punishments.revoke` | moderator |
-| 审理申诉 | `appeals.review` | moderator |
-| 作废误罚 | `cases.void` | administrator |
+| 查看案件、内部备注 | `lookup.case` | helper |
+| 切换自己的提醒 | `personal.alerts` | helper |
+| 直接封禁账号或 IP | `punishments.ban` | moderator |
+| 直接禁言 | `punishments.mute` | moderator |
+| 直接踢出 | `punishments.kick` | moderator |
+| 直接警告 | `punishments.warn` | moderator |
+| 通过 API 直接限制权限或行为 | `punishments.restrict` | moderator |
+| 解除生效中的处罚或 IP 封禁 | `punishments.revoke` | moderator |
+| 查看有权访问的隐藏案件 | `lookup.shadow` | moderator |
+| 执行隐藏处罚 | `punishments.shadow` + `lookup.shadow` | moderator |
+| 添加内部备注 | `cases.add-note` | moderator |
+| 编辑自定义字段 | `cases.edit-metadata` | moderator |
+| 修改理由或时长 | `cases.amend` | moderator |
+| 审批申诉 | `appeals.review` | moderator |
+| 直接作废误罚 | `cases.void` | administrator |
+| 重载、查看运行状态、重置违规计数 | `admin.manage` | administrator |
+
+仅按规则处理时，可授予指定服规而不开放直接封禁。若要允许规则里的封禁，请省略 `ban`，显式写 `ban: false` 会连规则里的封禁一起禁止。参见[固定封禁](./fixed-ban)。编辑案件还需要查看该案件的权限。对接插件请使用 [API 角色映射](./api)。
 
 即使 helper 有权执行某条规则，如果下一档超过一天也可能被拒绝。调整上限前，先用 `/tb ladder status River chat-spam` 查看下一档。
 

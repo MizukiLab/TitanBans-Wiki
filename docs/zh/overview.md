@@ -21,6 +21,21 @@ TitanBans 是一款适用于 Minecraft 单服和群组服的管理插件，可�
 
 可以。比如给巡查员只开放「发布服务器广告」这一条规则，每次固定封禁 1 天。巡查员可以在 `/punish` 里选择这条规则，但不能用 `/tb ban` 自定封禁时长。查看[固定封禁的完整设置](./fixed-ban)，或了解[如何让重复违规罚得更重](./custom-rule)。
 
+## 功能索引 {#features}
+
+| 我想做什么？ | 对应指南 |
+|---|---|
+| 处理玩家违规 | [处罚菜单](./first-case)、[账号封禁与解封](./commands#bans)、[IP 封禁](./ip-bans)、[禁言与解除](./commands#mutes)、[警告与踢出](./commands#warnings) |
+| 跟进警告 | [确认时间和待确认警告](./warnings)、[隐藏处罚](./shadow) |
+| 给管理成员授权 | [角色与目标保护](./roles)、[固定封禁](./fixed-ban)、[累进处罚和计数窗口](./custom-rule)、[查询与重置](./commands#ladder) |
+| 限制某项操作 | [私聊](./restrictions)、[权限节点与交易行为](./restrictions#permissions)、[生效范围和分组](./scopes) |
+| 查案与纠错 | [查询、历史与提醒](./commands#lookup)、[备注与字段](./commands#cases)、[修改、撤销与重算](./cases)、[申诉与回复](./appeals) |
+| 定制玩家界面 | [语言、对话框与 XML](./ui)、[占位符](./placeholders)、[基岩版表单](./geyser) |
+| 部署与维护 | [安装](./installation)、[配置生成器](./builder)、[存储](./databases)、[消息](./messaging)、[状态和重载](./commands#admin)、[迁移](./migration) |
+| 对接其他插件 | [Java API](./api) · [预览规则和订阅事件](./events) |
+
+所有指令的用法和所需权限见[命令速查](./commands)。
+
 ## 从哪里开始？
 
 1. **服主**先[安装插件](./quick-start)，再[给管理团队分配角色](./roles)，[选择适合自己的处罚规则](./rules)。默认配置可以直接用。

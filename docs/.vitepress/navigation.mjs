@@ -2,7 +2,7 @@
 // Fragment links jump into reference pages without making duplicate articles.
 export const sections = [
   ['开始使用', 'Getting Started',
-    ['overview', '插件介绍', 'Introduction'],
+    ['overview', '插件介绍', 'Introduction', [['overview#features', '功能索引', 'Feature Index']]],
     ['quick-start', '快速开始', 'Quick Start'],
     ['compatibility', '运行要求与兼容性', 'Compatibility'],
     ['installation', '安装指南', 'Installation', [
@@ -26,18 +26,26 @@ export const sections = [
     ['custom-rule', '示例 · 重复违规加重处罚', 'Escalating a Penalty']],
   ['日常管理', 'Moderation',
     ['first-case', '使用处罚菜单', 'Punishment Menu'],
+    ['warnings', '警告已读确认', 'Warning Acknowledgements'],
     ['cases', '历史记录与纠错', 'History & Cases'],
     ['appeals', '申诉与审批', 'Appeals'],
     ['commands', '命令速查', 'Commands', [
+      ['commands#help', '帮助和快捷命令', 'Help & Shortcuts'],
+      ['commands#rules', '按规则处罚', 'Apply a Rule'],
       ['commands#bans', '封禁与解封', 'Bans'],
       ['commands#mutes', '禁言与解除', 'Mutes'],
       ['commands#warnings', '警告与踢出', 'Warnings & Kicks'],
       ['commands#flags', '参数与时长', 'Flags & Durations'],
+      ['commands#ip', 'IP 封禁与解封', 'IP Bans'],
+      ['commands#lookup', '查询与提醒', 'Lookup & Alerts'],
+      ['commands#cases', '案件与备注', 'Case Commands'],
+      ['commands#ladder', '累进次数', 'Rule Progression'],
+      ['commands#appeals', '申诉与审批', 'Appeal Commands'],
       ['commands#admin', '管理命令', 'Administration']
     ]]],
   ['处罚范围与限制', 'Scopes & Restrictions',
     ['scopes', '处罚生效范围', 'Server Scopes'],
-    ['restrictions', '聊天与交易限制', 'Chat & Trading'],
+    ['restrictions', '聊天、权限与交易', 'Chat, Permissions & Trading'],
     ['ip-bans', 'IP 封禁', 'IP Bans'],
     ['shadow', '隐藏处罚', 'Shadow Punishments']],
   ['配置', 'Configuration',
