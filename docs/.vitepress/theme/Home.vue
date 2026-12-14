@@ -2,93 +2,242 @@
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { sections, articles } from '../navigation.mjs'
+import Shield from './Shield.vue'
+
 const { lang } = useData()
 const en = computed(() => lang.value === 'en-US')
 const url = slug => withBase((en.value ? '/' : '/zh/') + slug + '.html')
 const title = slug => articles.find(p => p[0] === slug)[en.value ? 2 : 1]
 const routes = [
-  ['standalone','Paper / Folia','一台服务器，使用本地 SQLite 起步。','One server with local SQLite storage.'],
-  ['velocity','Velocity','代理管理规则，子服执行限制。','Publish rules to every backend from Velocity.'],
-  ['bungee','BungeeCord','安装独立代理模块，连接共享数据库。','Install the BungeeCord module and share storage.']
+  ['standalone', 'Paper / Folia', '单服安装，默认使用本地 SQLite。', 'Run one server with built-in SQLite storage.'],
+  ['velocity', 'Velocity', '连接 Velocity 代理和各台子服。', 'Connect your Velocity proxy to each game server.'],
+  ['bungee', 'BungeeCord', '安装 BungeeCord 模块，配置共享数据库。', 'Set up the BungeeCord module and a shared database.']
 ]
+const icons = {
+  standalone: 'M12 2 3 7v10l9 5 9-5V7L12 2Zm0 10 9-5M3 7l9 5v10M7.5 4.5l9 5',
+  velocity: 'M13 2 4 14h7l-1 8 10-13h-8l1-7Z',
+  bungee: 'M8 3h8v6H8zM2 16h7v5H2zm13 0h7v5h-7zM12 9v4m-6.5 3v-3h13v3',
+  book: 'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1Zm0 0v14',
+  layers: 'M12 2 2 7l10 5 10-5L12 2ZM2 12l10 5 10-5M2 17l10 5 10-5',
+  settings: 'M3 7h3m6 0h9M3 17h9m6 0h3M12 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm6 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z'
+}
+const groups = ['book', 'layers', 'settings']
 </script>
+
 <template>
   <main class="home" id="main-content">
     <header>
-      <div>
-        <div class="kicker">MINECRAFT JAVA &nbsp; / &nbsp; {{ en ? 'HANDBOOK' : '插件手册' }}</div>
+      <div class="intro">
+        <div class="kicker">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path :d="icons.book"/></svg>
+          {{ en ? 'Minecraft Java Handbook' : 'Minecraft Java 插件手册' }}
+        </div>
         <h1>Titan<span>Bans</span></h1>
-        <p>{{ en ? 'Choose a rule in game and preview the penalty based on the player’s history. Start with one server or manage your whole network.' : '在游戏里选择规则，根据玩家的历史记录预览处罚。单服可以直接开始，群组服也能统一管理。' }}</p>
-        <a class="btn" :href="url('quick-start')">{{ en ? 'Quick start' : '快速开始' }}　→</a>
-        <a class="secondary" :href="url('compatibility')">{{ en ? 'Check compatibility' : '查看版本兼容性' }}</a>
+        <p>{{ en ? 'Set up TitanBans on a single server or a network. Learn how to apply rules, review player history and handle appeals in game.' : '从单服到群组服，了解如何安装 TitanBans，在游戏里按规则处罚玩家、查询历史记录和处理申诉。' }}</p>
+        <div class="actions">
+          <a class="btn" :href="url('quick-start')">{{ en ? 'Quick start' : '快速开始' }} <span aria-hidden="true">→</span></a>
+          <a class="secondary" :href="url('compatibility')">{{ en ? 'Check compatibility' : '查看版本兼容性' }}</a>
+        </div>
       </div>
-      <svg class="emblem" viewBox="0 0 320 244" aria-hidden="true">
-        <defs>
-          <pattern id="grid" width="44" height="24" patternUnits="userSpaceOnUse"><path d="M0 12 22 0 44 12 22 24Z" stroke="currentColor" opacity=".16" fill="none"/></pattern>
-          <g id="block"><path fill="#17645d" d="M0 0 44 24V68L0 44Z"/><path fill="#0b454c" d="M44 24 88 0V44L44 68Z"/><path fill="#67c3a3" d="M0 0 44-24 88 0 44 24Z"/><path fill="#42ac94" d="M0 0 44 24V34L0 10Z"/><path fill="#289888" d="M44 24 88 0V10L44 34Z"/></g>
-        </defs>
-        <path fill="url(#grid)" d="M0 0H320V244H0Z"/>
-        <use href="#block" x="28" y="116"/><use href="#block" x="204" y="116"/>
-        <use href="#block" x="72" y="140"/><use href="#block" x="160" y="140"/>
-        <use href="#block" x="116" y="164"/><use href="#block" x="116" y="120"/>
-        <g transform="translate(94 8) scale(3.3)">
-          <path fill="#0d524e" d="M4 6h8V3h16v3h8v18h-4v6h-5v4h-4v3h-6v-3h-4v-4H8v-6H4z" stroke="#b7f5d7" stroke-width="2"/>
-          <path fill="#7cf2b5" d="M10 13h5v4h3v4h4v-5h4v-5h5v8h-4v5h-4v4h-6v-4h-4v-5h-3z"/>
-        </g>
-      </svg>
+      <Shield />
     </header>
+
     <h2>{{ en ? 'Install on your platform' : '按平台安装' }}</h2>
     <div class="routes">
-      <a v-for="(r,i) in routes" :key="r[0]" :href="url(r[0])">
-        <small>0{{ i+1 }} / {{ i ? (en?'NETWORK':'群组服') : (en?'STANDALONE':'单服') }}</small>
-        <strong>{{ r[1] }} <span>→</span></strong>
-        {{ r[en?3:2] }}
+      <a v-for="([slug, name, zh, english], i) in routes" :key="slug" :class="slug" :href="url(slug)">
+        <div class="type">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path :d="icons[slug]"/></svg>
+          {{ i ? (en ? 'Network' : '群组服') : (en ? 'Standalone' : '单服') }}
+          <span class="arrow" aria-hidden="true">→</span>
+        </div>
+        <strong>{{ name }}</strong>
+        {{ en ? english : zh }}
       </a>
     </div>
+
     <nav class="shortcuts" :aria-label="en ? 'Common tasks' : '常用任务'">
-      <a v-for="slug in ['first-case', 'roles', 'cases', 'questions']" :key="slug" :href="url(slug)">{{ title(slug) }} <span>→</span></a>
+      <a v-for="slug in ['first-case', 'roles', 'cases', 'questions']" :key="slug" :href="url(slug)">{{ title(slug) }} <span aria-hidden="true">→</span></a>
     </nav>
     <div class="links">
-      <section v-for="group in sections.slice(1, 4)" :key="group[0]">
-        <h2>{{ group[en?1:0] }}</h2>
-        <a v-for="[slug] in group.slice(2)" :key="slug" :href="url(slug)">{{ title(slug) }} <span>→</span></a>
+      <section v-for="(group, i) in sections.slice(1, 4)" :key="group[0]">
+        <h2>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path :d="icons[groups[i]]"/></svg>
+          {{ group[en ? 1 : 0] }}
+        </h2>
+        <a v-for="[slug] in group.slice(2)" :key="slug" :href="url(slug)">{{ title(slug) }} <span class="arrow" aria-hidden="true">→</span></a>
       </section>
     </div>
-    <footer><a :href="url('support')">{{ title('support') }}</a>　/　<a :href="url('api')">{{ en ? 'Developers' : '开发者' }}</a>　/　MizukiLab</footer>
+    <footer>
+      <a :href="url('support')">{{ title('support') }}</a>
+      <a :href="url('api')">{{ en ? 'Developers' : '开发者' }}</a>
+      <span>MizukiLab</span>
+    </footer>
   </main>
 </template>
-<style scoped>
-.home{max-width:clamp(1160px, 75vw, 1680px);margin:auto;padding:0 clamp(32px, 3vw, 64px)}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:64px 0 50px}
-.emblem{width:min(30%, 320px);flex-shrink:0;color:var(--vp-c-brand-1)}
-.kicker,small,footer{font:600 12px var(--vp-font-family-mono);letter-spacing:.08em;color:var(--vp-c-brand-1)}
-h1{font-size:clamp(32px,5.1vw,66px);line-height:1.14;letter-spacing:-.055em;margin:18px 0}
-span{color:var(--vp-c-brand-1)}
-p{max-width:540px;color:var(--vp-c-text-2);font-size:18px;line-height:1.8;margin-bottom:27px}
-.btn,.secondary{display:inline-block;font-size:15px;font-weight:600;padding:10px 18px;border-radius:9px}
-.btn{background:#116b61;color:white;margin-right:8px}
-.secondary{background:var(--vp-c-bg-alt)}
-h2{font-size:20px;font-weight:650;margin-bottom:18px}
-.routes,.links{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.routes a{border:1px solid var(--vp-c-divider);border-radius:14px;padding:23px 24px 26px;font-size:14px;color:var(--vp-c-text-2);background:var(--vp-c-bg-alt)}
-strong{display:block;margin:12px 0 8px;font-size:22px;color:var(--vp-c-text-1);letter-spacing:-.03em}
-.routes span,.links span{float:right}
-.links{margin:48px auto;gap:44px}
-.links a{display:block;border-bottom:1px solid var(--vp-c-divider);padding:11px 0;font-size:15px}
-a:hover{color:var(--vp-c-brand-1);border-color:currentColor}
-.btn:hover{background:#07554e;color:white}
-footer{padding:18px 0 38px}
-.shortcuts {display:flex;gap:14px 28px;flex-wrap:wrap;margin-top:22px}
-.shortcuts a {font-size:14px;font-weight:550;color:var(--vp-c-brand-1)}
-.shortcuts a:hover,.secondary:hover{text-decoration:underline;text-underline-offset:4px}
-.routes a{transition:border-color .18s;background:linear-gradient(115deg,var(--vp-c-bg-alt),var(--vp-c-bg))}
-.routes a:hover{border-color:var(--vp-c-brand-1)}
-header>div{min-width:0}
-header{position:relative;isolation:isolate}
-header a{display:inline-block;margin-bottom:6px}
-header:after{content:"";position:absolute;inset:0 0 0 60%;background:radial-gradient(closest-side,var(--vp-c-brand-soft),transparent);z-index:-1}
-@media(max-width:900px){.routes a{padding:18px 16px}strong{font-size:19px}.links{gap:22px}}
-@media(max-width:390px){.home .secondary,.home .btn{font-size:13px;padding:9px}.home .btn{margin-right:5px}}
 
-@media(max-width:760px){.home{padding:0 22px}.emblem{position:absolute;right:0;top:40px;width:24%}.kicker{font-size:clamp(9px,2.6vw,12px)}header>div{width:100%}header:after{inset:30px 0 auto auto;width:28%;aspect-ratio:1}.routes,.links{grid-template-columns:1fr;gap:12px}header{padding:44px 0 36px}h1{font-size:clamp(28px,8.6vw,52px);margin-bottom:max(18px,6vw)}p{font-size:16px}.links{gap:30px}.btn,.secondary{font-size:14px;padding:10px 12px}}
+<style scoped>
+.home {
+  --ink: #162d32;
+  --accent: #078570;
+  --muted: #50636a;
+  --line: #dce8e5;
+  max-width: clamp(1160px, 75vw, 1640px);
+  margin: auto;
+  padding: 0 clamp(32px, 3.4vw, 72px);
+  color: var(--ink);
+  container-type: inline-size;
+}
+.dark .home {
+  --ink: #eef9f8;
+  --accent: #60e7c2;
+  --muted: #b4c5c6;
+  --line: #333f42;
+}
+header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(36px, 4cqw, 60px) 0;
+  gap: 3%;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 30px;
+}
+.intro { flex: 1; min-width: 0 }
+.emblem {
+  width: min(41%, 530px);
+  color: var(--accent);
+  background: radial-gradient(closest-side, #3de5b32e, transparent);
+}
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kicker, .type, h2, .actions, .actions a, .shortcuts, footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.kicker, .type {
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 650;
+  letter-spacing: .095em;
+  text-transform: uppercase;
+  color: var(--vp-c-brand-1);
+}
+.kicker .icon { width: 17px }
+h1 {
+  font-size: clamp(46px, 6.4cqw, 78px);
+  line-height: 1.07;
+  font-weight: 750;
+  letter-spacing: -.045em;
+  margin: 15px 0;
+}
+h1 span, h2 .icon { color: var(--accent) }
+p {
+  max-width: 565px;
+  font-size: clamp(16px, 1.5cqw, 18px);
+  line-height: 1.7;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.actions { flex-wrap: wrap; margin-top: 24px }
+.actions a {
+  justify-content: center;
+  min-height: 43px;
+  padding: 8px 18px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 2px 3px #003d3008;
+}
+.btn { color: white; background: #08796a; border: 1px solid #006655 }
+.btn span { font-size: 18px }
+.btn:hover { background: #055f55 }
+.secondary { border: 1px solid var(--line) }
+.secondary:hover { background: var(--vp-c-brand-soft) }
+h2 { font-size: 21px; font-weight: 670; line-height: 1.4; letter-spacing: -.03em; margin-bottom: 16px }
+.routes, .links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6cqw, 24px) }
+.routes a {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(16px, 1.85cqw, 26px);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  background: linear-gradient(120deg, var(--vp-c-bg), var(--vp-c-bg-alt));
+  box-shadow: 0 3px 6px #11383204, 0 1px 2px #11383208;
+  transition: box-shadow .2s, border-color .2s;
+}
+.type { font-size: 11px; color: var(--muted) }
+.type .icon {
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  border-radius: 10px;
+  background: var(--vp-c-brand-soft);
+  color: var(--accent);
+}
+.velocity .icon { background: #629cff22; color: #387fd8 }
+.bungee .icon { background: #9867fd20; color: #8357d8 }
+.dark .velocity .icon { color: #8dbfff }
+.dark .bungee .icon { color: #bf9fff }
+strong { display: block; margin: 14px 0 4px; font-size: 20px; font-weight: 650; color: var(--ink); letter-spacing: -.03em }
+.arrow { margin-left: auto; font-size: 18px; font-weight: 400; color: var(--muted); opacity: .7 }
+.routes a:hover { border-color: var(--accent); box-shadow: 0 5px 16px #0e947117 }
+a:hover .arrow { opacity: 1; color: var(--accent) }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+.shortcuts { flex-wrap: wrap; gap: 8px 24px; margin: 18px 0 36px }
+.shortcuts a, footer a { font-size: 14px; font-weight: 550; color: var(--vp-c-brand-1) }
+.shortcuts a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px }
+.links { gap: clamp(20px, 3.5cqw, 56px) }
+.links h2 { font-size: 18px; margin-bottom: 10px }
+.links a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+.links a:hover { color: var(--vp-c-brand-1) }
+footer { margin-top: 32px; padding: 22px 0 36px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); flex-wrap: wrap; gap: 18px }
+footer span { margin-left: auto }
+@media (max-width: 760px) {
+  .home { padding: 0 22px }
+}
+@container (max-width: 770px) {
+  .actions a { padding-inline: 13px }
+  .emblem { width: 36% }
+  .type { letter-spacing: .04em; gap: 7px }
+  .type .icon { width: 31px; height: 31px; padding: 6px }
+  strong { font-size: 18px }
+}
+@container (max-width: 620px) {
+  header { padding: 32px 0 27px; margin-bottom: 24px }
+  .kicker { font-size: clamp(9px, 2.8cqw, 12px); letter-spacing: .06em; gap: 6px }
+  .emblem { position: absolute; right: -3%; top: 21px; width: min(37%, 168px) }
+  h1 { font-size: clamp(32px, 11.6cqw, 54px); margin: 9px 0 max(18px, 5cqw) }
+  p { font-size: 15px }
+  .actions { margin-top: 18px; gap: 8px }
+  .actions a { padding: 7px 10px; font-size: 13px; gap: 5px; min-height: 40px }
+  .routes, .links { grid-template-columns: 1fr }
+  .type .icon { position: absolute; left: 15px; top: 16px; width: 34px; height: 34px }
+  .routes a { padding: 15px 16px 16px 62px; position: relative }
+  .type { line-height: 16px }
+  strong { margin: 2px 0 4px }
+  h2 { font-size: 19px }
+  .shortcuts { gap: 10px 20px; margin-bottom: 28px }
+}
+@container (max-width: 290px) {
+  .actions a { padding-inline: 7px; font-size: 12px }
+}
 </style>
