@@ -41,6 +41,25 @@ The last example is network-only. Place options before the reason. Bans, mutes a
 
 Add `--shadow` with both `punishments.shadow` and `lookup.shadow`. Shadow-muted chat appears only to its sender. Shadow bans and kicks show a generic connection message. The player cannot see the case, which still counts toward escalation.
 
+## IP bans
+
+```text
+/tb banip River 1h Repeated spam
+/tb banip 192.0.2.10 7d Repeated violations
+/tb banip 2001:db8::1 permanent Repeated violations
+/tb unbanip 192.0.2.10
+```
+
+Use an online player name or an exact IPv4 or IPv6 address. Include a duration or `permanent` and a reason. Save the reference from the confirmation. Run `/tb unbanip <reference>` even after the player disconnects.
+
+These commands require `network` scope and the usual `punishments.ban` or `punishments.revoke` action. Role duration limits apply. To enable the shortcuts on an existing installation, add `banip` and `unbanip` to `commands.shortcuts` and restart.
+
+::: warning Shared addresses
+Check that your standalone server or proxy sees real client addresses first. A ban disconnects online players sharing the address and can affect other accounts. You cannot ban your own connection or the address of an online player who is protected or outside your authority. Protected accounts and those beyond the issuing role's reach are also exempt at login.
+:::
+
+Use an online name to keep addresses out of command logs. Affected players can see the reason. IP bans are separate from account cases and survive `/unban`. Keep a full database backup because case exports exclude IP bans.
+
 ## Lookups and review
 
 | Usage | Purpose | Role action |
