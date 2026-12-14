@@ -1,5 +1,6 @@
 ---
 layout: page
+sidebar: false
 title: TitanBans 使用指南
 ---
 <script setup>

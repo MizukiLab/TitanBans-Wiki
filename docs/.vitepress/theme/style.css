@@ -1,4 +1,5 @@
 :root {
+  --vp-layout-max-width: clamp(1440px, 94vw, 2240px);
   --vp-c-brand-1: #086864;
   --vp-c-brand-2: #087470;
   --vp-c-brand-3: #126c66;
@@ -34,4 +35,41 @@
 @media(max-width: 600px) {
   .vp-doc :is(th,td) { min-width: 90px; padding: 9px 12px }
   .vp-doc h1 { font-size: 27px }
+}
+
+/* Match the masthead to the illustration while keeping article pages in the reader's theme. */
+.Layout:has(.home .guardian) .VPNavBar {
+  --vp-nav-bg-color: #090e16;
+  --vp-c-text-1: #f4fafa;
+  --vp-c-text-2: #b7c7d1;
+  --vp-c-brand-1: #6febc8;
+  --vp-c-default-soft: #19232e;
+  --vp-c-bg-soft: #19232e;
+  --vp-c-bg-alt: #141e28;
+  --vp-c-bg-elv: #141e28;
+  --vp-c-gutter: #1b2730;
+  --vp-c-divider: #2b3a43;
+  --vp-c-bg: #090e16;
+}
+.Layout:has(.home .guardian) .VPNavBarTitle .logo,
+.dark .VPNavBarTitle .logo {
+  filter: brightness(0) saturate(100%) invert(84%) sepia(21%) saturate(886%) hue-rotate(106deg);
+}
+
+@media (min-width: 1440px) {
+  :root { --vp-sidebar-width: clamp(272px, 16vw, 312px) }
+  .VPDoc.has-sidebar.has-aside .content .content-container { max-width: clamp(720px, 51vw, 1100px) }
+  .VPDoc.has-sidebar .aside { max-width: clamp(256px, 15vw, 320px) }
+  .VPDoc.has-sidebar .content { padding-inline: clamp(32px, 3vw, 64px) }
+  .vp-doc > div > p { max-width: 84ch }
+  .VPDoc.has-sidebar .vp-doc { font-size: clamp(16px, .92vw, 19px) }
+}
+
+/* Keep all five destinations visible between the mobile and desktop layouts. */
+@media (min-width: 768px) and (max-width: 1080px) {
+  .VPNavBar .VPNavBarSearch { padding-left: 12px }
+  .VPNavBar .DocSearch-Button { width: 38px; padding: 0; justify-content: center }
+  .VPNavBar .DocSearch-Button-Keys,
+  .VPNavBar .DocSearch-Button-Placeholder { display: none }
+  .VPNavBar .VPNavBarMenuLink { padding-inline: clamp(5px, .8vw, 9px) }
 }

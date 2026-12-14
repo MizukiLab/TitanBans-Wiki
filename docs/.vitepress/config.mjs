@@ -7,7 +7,7 @@ export default defineConfig({
   title: 'TitanBans Wiki',
   lang: 'en-US',
   description: 'Install and configure TitanBans for Minecraft. Learn about moderation commands, player appeals and the Java API.',
-  head: [['link', { rel: 'icon', href: base + 'mark.svg' }]],
+  head: [['link', { rel: 'icon', href: base + 'favicon.svg' }]],
   locales: {
     root: { label: 'English', lang: 'en-US', themeConfig: menu(true) },
     zh: {
