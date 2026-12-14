@@ -77,10 +77,10 @@ const groups = ['book', 'layers', 'settings']
 
 <style scoped>
 .home {
-  --ink: #162d32;
-  --accent: #078570;
-  --muted: #50636a;
-  --line: #dce8e5;
+  --ink: #222128;
+  --accent: #e75c12;
+  --muted: #5e5d66;
+  --line: #e9e5e2;
   max-width: clamp(1160px, 75vw, 1640px);
   margin: auto;
   padding: 0 clamp(32px, 3.4vw, 72px);
@@ -88,10 +88,10 @@ const groups = ['book', 'layers', 'settings']
   container-type: inline-size;
 }
 .dark .home {
-  --ink: #eef9f8;
-  --accent: #60e7c2;
-  --muted: #b4c5c6;
-  --line: #333f42;
+  --ink: #fffaf6;
+  --accent: #ff974d;
+  --muted: #c7c2c0;
+  --line: #403b3a;
 }
 header {
   position: relative;
@@ -105,9 +105,9 @@ header {
 }
 .intro { flex: 1; min-width: 0 }
 .emblem {
-  width: min(41%, 530px);
-  color: var(--accent);
-  background: radial-gradient(closest-side, #3de5b32e, transparent);
+  width: min(33%, 380px);
+  margin-right: 4%;
+  flex-shrink: 0;
 }
 .icon {
   width: 20px;
@@ -155,11 +155,11 @@ p {
   border-radius: 9px;
   font-size: 14px;
   font-weight: 600;
-  box-shadow: 0 2px 3px #003d3008;
+  box-shadow: 0 2px 3px #401e0008;
 }
-.btn { color: white; background: #08796a; border: 1px solid #006655 }
+.btn { color: white; background: var(--vp-c-brand-3); border: 1px solid #af3b07 }
 .btn span { font-size: 18px }
-.btn:hover { background: #055f55 }
+.btn:hover { background: #a83507 }
 .secondary { border: 1px solid var(--line) }
 .secondary:hover { background: var(--vp-c-brand-soft) }
 h2 { font-size: 21px; font-weight: 670; line-height: 1.4; letter-spacing: -.03em; margin-bottom: 16px }
@@ -173,7 +173,7 @@ h2 { font-size: 21px; font-weight: 670; line-height: 1.4; letter-spacing: -.03em
   line-height: 1.6;
   color: var(--muted);
   background: linear-gradient(120deg, var(--vp-c-bg), var(--vp-c-bg-alt));
-  box-shadow: 0 3px 6px #11383204, 0 1px 2px #11383208;
+  box-shadow: 0 3px 6px #31170204, 0 1px 2px #31170208;
   transition: box-shadow .2s, border-color .2s;
 }
 .type { font-size: 11px; color: var(--muted) }
@@ -191,7 +191,7 @@ h2 { font-size: 21px; font-weight: 670; line-height: 1.4; letter-spacing: -.03em
 .dark .bungee .icon { color: #bf9fff }
 strong { display: block; margin: 14px 0 4px; font-size: 20px; font-weight: 650; color: var(--ink); letter-spacing: -.03em }
 .arrow { margin-left: auto; font-size: 18px; font-weight: 400; color: var(--muted); opacity: .7 }
-.routes a:hover { border-color: var(--accent); box-shadow: 0 5px 16px #0e947117 }
+.routes a:hover { border-color: var(--accent); box-shadow: 0 5px 16px #eb5a1017 }
 a:hover .arrow { opacity: 1; color: var(--accent) }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
 .shortcuts { flex-wrap: wrap; gap: 8px 24px; margin: 18px 0 36px }
@@ -216,7 +216,7 @@ footer span { margin-left: auto }
 }
 @container (max-width: 770px) {
   .actions a { padding-inline: 13px }
-  .emblem { width: 36% }
+  .emblem { width: 31% }
   .type { letter-spacing: .04em; gap: 7px }
   .type .icon { width: 31px; height: 31px; padding: 6px }
   strong { font-size: 18px }
@@ -224,7 +224,7 @@ footer span { margin-left: auto }
 @container (max-width: 620px) {
   header { padding: 32px 0 27px; margin-bottom: 24px }
   .kicker { font-size: clamp(9px, 2.8cqw, 12px); letter-spacing: .06em; gap: 6px }
-  .emblem { position: absolute; right: -3%; top: 21px; width: min(37%, 168px) }
+  .emblem { position: absolute; right: -2%; top: 15px; width: min(34%, 138px); margin: 0 }
   h1 { font-size: clamp(32px, 11.6cqw, 54px); margin: 9px 0 max(18px, 5cqw) }
   p { font-size: 15px }
   .actions { margin-top: 18px; gap: 8px }
