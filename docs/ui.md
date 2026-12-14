@@ -2,7 +2,7 @@
 
 ## How do I change the language?
 
-On a network edit the default locale and time zone in the proxy's `config/network.yml`. Keep the other keys.
+Edit `config/network.yml` on the standalone server or proxy to set the default language and time zone. Keep the other keys.
 
 ```yaml
 default-locale: en_US
@@ -23,7 +23,7 @@ Run `titanbans reload`, switch client languages and reopen `/punish River` to ch
 ## Menus, dialogs and notifications
 
 - `/punish` uses inventory menus for categories and rules. Native dialogs support editing reasons, submitting appeals and acknowledging warnings.
-- Native dialogs require protocol 771 or newer. Older clients and consoles may see chat prompts. Check [transport availability](./messaging) on networks.
+- See [Java client requirements](./compatibility) and [Bedrock forms](./geyser). Older clients and consoles may see chat prompts. Check [transport availability](./messaging) on networks.
 - XML under `config/ui/screens/` defines ban, kick and restriction screens. Shared components live in `config/ui/components/common.xml` and notifications in `config/ui/notifications.xml`.
 
 Back up files before editing. Keep shadow connection messages generic and private notes out of player-facing text.

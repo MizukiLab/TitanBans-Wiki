@@ -11,33 +11,39 @@ export const sections = [
       ['bungee', 'BungeeCord 群组服', 'BungeeCord']
     ]],
     ['geyser', '间歇泉与基岩版玩家', 'Geyser & Floodgate']],
-  ['日常管理', 'Usage',
-    ['first-case', '处罚菜单', 'Punishment Menu'],
+  ['角色与服规', 'Staff & Rules',
+    ['roles', '角色与权限', 'Staff Roles', [
+      ['roles#grant', '授予角色', 'Assign Roles'],
+      ['roles#limits', '限制可用规则', 'Limit Rules'],
+      ['roles#actions', '权限对照表', 'Role Actions']
+    ]],
+    ['rules', '处罚规则', 'Punishment Rules', [
+      ['rules#defaults', '内置规则', 'Default Rules'],
+      ['rules#ladder', '违规次数与时长', 'Repeat Offenses'],
+      ['rules#edit', '修改规则', 'Edit a Rule']
+    ]],
+    ['fixed-ban', '示例 · 固定封禁', 'Fixed Bans'],
+    ['custom-rule', '示例 · 重复违规加重处罚', 'Escalating a Penalty']],
+  ['日常管理', 'Moderation',
+    ['first-case', '使用处罚菜单', 'Punishment Menu'],
+    ['cases', '历史记录与纠错', 'History & Cases'],
+    ['appeals', '申诉与审批', 'Appeals'],
     ['commands', '命令速查', 'Commands', [
       ['commands#bans', '封禁与解封', 'Bans'],
       ['commands#mutes', '禁言与解除', 'Mutes'],
       ['commands#warnings', '警告与踢出', 'Warnings & Kicks'],
       ['commands#flags', '参数与时长', 'Flags & Durations'],
       ['commands#admin', '管理命令', 'Administration']
-    ]],
-    ['roles', '角色与权限', 'Permissions', [
-      ['roles#grant', '授予角色', 'Assign Roles'],
-      ['roles#actions', '权限对照表', 'Role Actions']
-    ]],
-    ['cases', '历史记录与纠错', 'History & Cases'],
-    ['appeals', '申诉与审批', 'Appeals']],
-  ['功能详解', 'Features',
-    ['rules', '处罚规则', 'Punishment Rules', [
-      ['custom-rule', '添加规则', 'Create a Rule']
-    ]],
+    ]]],
+  ['处罚范围与限制', 'Scopes & Restrictions',
+    ['scopes', '处罚生效范围', 'Server Scopes'],
+    ['restrictions', '聊天与交易限制', 'Chat & Trading'],
     ['ip-bans', 'IP 封禁', 'IP Bans'],
-    ['shadow', '隐藏处罚', 'Shadow Punishments'],
-    ['scopes', '处罚作用域', 'Server Scopes'],
-    ['restrictions', '聊天与交易限制', 'Restrictions']],
+    ['shadow', '隐藏处罚', 'Shadow Punishments']],
   ['配置', 'Configuration',
+    ['configuration', '配置文件与重载', 'Files & Reloads'],
     ['examples', '配置示例', 'Configuration Examples'],
     ['builder', '配置生成器', 'Configuration Builder'],
-    ['configuration', '配置文件与重载', 'Files & Reloads'],
     ['databases', '数据库', 'Storage'],
     ['messaging', '消息通信', 'Messaging'],
     ['ui', '语言与界面', 'Messages & Menus'],
@@ -69,9 +75,41 @@ export function menu(en) {
     text: group[+en], collapsed: ['Developers', 'Configuration'].includes(group[1]), items: group.slice(2).map(item)
   }))
   sidebar[0].items.unshift({ text: en ? 'User Guide' : '使用指南', link: base })
-  const nav = ['quick-start', 'commands', 'roles', 'questions', 'support'].map(slug => {
+  const nav = ['quick-start', 'roles', 'rules', 'commands', 'support'].map(slug => {
     const row = articles.find(page => page[0] === slug)
     return { text: row[1 + Number(en)], link: base + slug }
   })
   return { sidebar, nav }
+}
+
+
+// Installation options and example policies are alternatives, not consecutive steps.
+const readingPaths = {
+  'quick-start': ['overview', 'roles'],
+  'compatibility': ['overview', 'installation'],
+  'installation': ['compatibility', false],
+  'standalone': ['installation', 'roles'],
+  'velocity': ['installation', 'roles'],
+  'bungee': ['installation', 'roles'],
+  'geyser': ['installation', 'roles'],
+  'roles': ['quick-start', 'rules'],
+  'rules': ['roles', 'first-case'],
+  'fixed-ban': ['rules', 'first-case'],
+  'custom-rule': ['rules', 'first-case'],
+  'first-case': ['rules', 'cases'],
+  'support': ['faq', false],
+  'api': [false, 'events']
+}
+
+export function guideLinks(page) {
+  const zh = page.relativePath.startsWith('zh/')
+  const slug = page.relativePath.split('/').pop().replace(/\.md$/, '')
+  const path = readingPaths[slug]
+  if (!path) return
+  const link = id => id && ({
+    text: articles.find(row => row[0] === id)[zh ? 1 : 2],
+    link: (zh ? '/zh/' : '/') + id
+  })
+  page.frontmatter.prev = link(path[0])
+  page.frontmatter.next = link(path[1])
 }

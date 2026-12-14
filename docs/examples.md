@@ -6,6 +6,8 @@ import Builder from './.vitepress/theme/Builder.vue'
 
 For a new Paper or Folia server, [install the plugins](./quick-start) and keep the defaults. If you already have cases, [back up your data](./migration) before switching databases. Changing the connection alone leaves your records in the old database.
 
+Looking for staff policies? See [a fixed one-day ban](./fixed-ban), [a warning followed by a mute](./custom-rule) or [two chat spam examples](#spam).
+
 ## Pick your setup
 
 Expand one example to see the file paths and downloads. On a network, put `node.yml` on the proxy and the same `server.yml` on every game server. All examples use `network-id: main`. If you already use a different ID, keep it in every file.

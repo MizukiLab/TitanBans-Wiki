@@ -10,22 +10,23 @@
 
 有基岩版玩家？查看[间歇泉安装位置和玩家名写法](./geyser)。
 
-## 2. 给自己授权
+## 2. 按职责选一个角色
 
-在主机面板的**服务器控制台**执行下面这行命令。把 `Alex` 换成你的游戏名，开头不用加斜杠。
+只需要按预设规则处理聊天刷屏、辱骂与骚扰，选**协管**。还需要自己指定封禁或禁言时长，选**版主**，默认上限 30 天。[查看三个角色的区别](./roles)。
 
-```text
-lp user Alex permission set titanbans.role.moderator true
-```
+在**服务器控制台**选一行执行，把 `Alex` 换成要授权的游戏名。给自己授权时就填自己的名字，命令开头不用加斜杠。
 
-这条命令授予[版主角色](./roles#grant)（`moderator`），默认可以封禁或禁言最多 30 天。如果还需要作废案件或管理配置，可将命令里的 `moderator` 换成 `administrator`。
+| 角色 | 控制台命令 |
+| --- | --- |
+| 协管 | `lp user Alex permission set titanbans.role.helper true` |
+| 版主 | `lp user Alex permission set titanbans.role.moderator true` |
 
 ## 3. 在游戏里打开菜单
 
-回到 **Minecraft 聊天框**，输入带斜杠的命令。把 `River` 换成一名进过服的普通玩家。
+用刚刚授权的账号进服，在 **Minecraft 聊天框**输入带斜杠的命令。把 `River` 换成一名进过服的普通玩家。
 
 ```text
 /punish River
 ```
 
-选择「行为规范 → 聊天刷屏」查看将要执行的处罚。点「取消」不会留下处罚记录。[查看图文操作步骤](./first-case)或[查询玩家记录](./cases)。
+选择「行为规范 → 聊天刷屏」查看将要执行的禁言。默认首次禁言 30 分钟，30 天内第三次禁言 6 小时。点「确认」执行处罚，点「取消」不会留下处罚记录。[查看图文操作步骤](./first-case)或[查询玩家记录](./cases)。

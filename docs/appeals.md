@@ -1,5 +1,7 @@
 # Appeals and reviews
 
+Players submit an appeal about their own [case](./cases). A moderator or administrator reviews it. Replace `7AB2CDE` below with the case code from the punishment notice.
+
 ## How do I appeal?
 
 Run `/appeal` while connected, select your case and describe when it happened, what happened and what staff should check. If you know the case code, submit a message of 1–512 characters directly.

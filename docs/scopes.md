@@ -1,4 +1,6 @@
-# Scopes and restrictions
+# Server scopes
+
+A scope sets **where** a punishment applies. To mute someone in Survival while leaving lobby chat open, choose a group or server. The [staff role](./roles) must allow that scope.
 
 ## Where does a restriction apply?
 

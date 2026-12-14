@@ -1,6 +1,14 @@
 # Files and reloads
 
-Edit rules where moderation runs. On standalone use `plugins/TitanBansBukkit/`. On a network edit the proxy plugin folder. Backends receive validated settings through the database. Match the generated folder's case on Linux.
+To change [staff access](./roles) or [penalties](./rules), open the folder for your setup. Use the exact capitalization shown.
+
+| Setup | Folder for `config/` and `locales/` |
+| --- | --- |
+| Paper or Folia without a proxy | `plugins/TitanBansBukkit/` |
+| Velocity | `plugins/titanbans/` on the proxy |
+| BungeeCord | `plugins/TitanBans/` on the proxy |
+
+On a network, edit the rules once on the proxy. Each game server has its own `plugins/TitanBansBukkit/server.yml` for the database, messaging and chat settings.
 
 [Download example files](./examples) or [customize your setup](./builder).
 

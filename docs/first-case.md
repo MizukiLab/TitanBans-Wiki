@@ -2,6 +2,8 @@
 
 Someone is flooding chat. Should they get a warning or a mute? Choose the rule and TitanBans will show you what the player's history calls for. You can stop at the preview.
 
+This example uses the built-in **Chat Spam** rule. If you created the [patrol role](./fixed-ban), choose **Server Advertising** instead. Each role sees only the rules available to it.
+
 ## 1. Find the right player
 
 Use a [staff account](./roles). Replace `River` with a regular player who has joined before. If you're unsure of the name, use [lookup](./cases) first.

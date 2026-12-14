@@ -10,22 +10,23 @@ If players join through a proxy, go to [Velocity](./velocity) or [BungeeCord](./
 
 Have Bedrock players? See [Geyser & Floodgate](./geyser) for plugin placement and player names.
 
-## 2. Give yourself access
+## 2. Choose a staff role
 
-Run this command in the **server console** (usually in your hosting panel). Replace `Alex` with your Minecraft name. Leave off the slash.
+Use **helper** for someone who should follow preset rules for chat spam and abuse. Use **moderator** if they should also choose their own ban or mute durations up to 30 days. [Compare all three roles](./roles).
 
-```text
-lp user Alex permission set titanbans.role.moderator true
-```
+In your **server console**, run **one** line for the role you want. Replace `Alex` with the staff member’s Minecraft name. Leave off the slash.
 
-This grants the [moderator role](./roles#grant). It allows temporary bans and mutes for up to 30 days. To void cases or manage settings, replace `moderator` with `administrator` in the command.
+| Role | Console command |
+| --- | --- |
+| Helper | `lp user Alex permission set titanbans.role.helper true` |
+| Moderator | `lp user Alex permission set titanbans.role.moderator true` |
 
 ## 3. Open the menu in game
 
-In **Minecraft chat**, include the slash. Replace `River` with a regular player who has joined your server.
+The person you authorized can now open the menu. In **Minecraft chat**, include the slash. Replace `River` with a regular player who has joined your server.
 
 ```text
 /punish River
 ```
 
-Choose **Conduct → Chat Spam** to see the proposed penalty. **Cancel** leaves the player’s record unchanged. [See the menu with screenshots](./first-case) or [look up a player](./cases).
+Choose **Conduct → Chat Spam** to see the proposed mute. The first incident gets 30 minutes. The third within 30 days gets 6 hours. Choose **Confirm** to apply it. **Cancel** leaves the player’s record unchanged. [See the menu with screenshots](./first-case) or [look up a player](./cases).

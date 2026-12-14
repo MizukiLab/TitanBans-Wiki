@@ -2,7 +2,7 @@
 
 ## 禁言后为什么还能使用 /msg？
 
-默认禁言针对 `public`。若希望规则同时限制私聊，把 `defaults.mute-channels` 改为 `[public, private]`。在各服 `server.yml` 中把实际使用的命令映射到 `private`。
+默认禁言针对 `public`。若希望规则同时限制私聊，在 `config/punishments.yml` 中把 `defaults.mute-channels` 改为 `[public, private]`。在各服 `server.yml` 中把实际使用的命令映射到 `private`。
 
 ```yaml
 chat:

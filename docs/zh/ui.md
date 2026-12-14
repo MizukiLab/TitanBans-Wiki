@@ -2,7 +2,7 @@
 
 ## 如何显示中文？
 
-群组服可在代理 `config/network.yml` 中调整默认语言与时区。保留其他键。
+在单服或代理的 `config/network.yml` 中调整默认语言与时区。保留其他键。
 
 ```yaml
 default-locale: zh_CN
@@ -23,7 +23,7 @@ rules:
 ## 菜单、弹窗和通知
 
 - `/punish` 用物品栏选择分类和规则。修改原因、提交申诉和确认警告等操作可使用原生弹窗。
-- 原生弹窗要求客户端协议至少为 771。旧客户端或控制台可能看到聊天提示。群组服还要确保[通信可用](./messaging)。
+- 原生弹窗需要[兼容的 Java 版客户端](./compatibility)，基岩版请看[间歇泉与表单](./geyser)。旧客户端或控制台可能看到聊天提示。群组服还要确保[通信可用](./messaging)。
 - `config/ui/screens/` 中的 XML 定义封禁、踢出和限制界面。共享组件位于 `config/ui/components/common.xml`，通知位于 `config/ui/notifications.xml`。
 
 修改前备份文件。隐藏处罚的连接提示应保持通用，避免显示内部备注。

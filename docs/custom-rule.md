@@ -2,6 +2,8 @@
 
 Suppose you want staff to warn players the first time they advertise another server, then mute them for an hour if it happens again within 30 days.
 
+This is an alternative to the [fixed advertising ban](./fixed-ban). Choose one policy. In this example moderators handle advertising unless you also allow helpers.
+
 ## 1. Add a rule to Conduct
 
 Open `config/punishments.yml` on the standalone server or proxy. Paste the following **inside the existing `rules:` section**, aligned with `chat-spam`. Keep the other rules.
@@ -33,3 +35,6 @@ Add this under `rules:` in `locales/network/en_US.yml`. Use the same ID in other
 ```
 
 Run `tb reload` in the console. Staff can now select **Conduct → Advertising** in the [menu](./first-case). Keep `advertising` as the rule ID if you rename the label later so past incidents still count.
+
+
+In game, `/punish River advertising` opens the preview. If River already has one qualifying incident, the preview shows a one-hour mute. [Review the case after confirming](./cases).

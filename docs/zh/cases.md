@@ -2,6 +2,8 @@
 
 想看玩家过去的记录？把 `/tb history River` 里的 River 换成玩家名。玩家发来了案件编号？直接用 `/tb case 7AB2CDE` 查询，末尾七位换成对方提供的编号。
 
+每次执行处罚都会生成一条记录，称为**案件**。默认协管可以查看普通案件，版主可以提前解除处罚，管理员可以作废误罚。[查看角色权限](./roles#actions)。
+
 ## 查询玩家或案件
 
 在游戏里执行 `/titanbans lookup`，输入玩家名、UUID 或案件编号，例如 `#7AB2CDE`。
@@ -46,3 +48,6 @@
 ::: details 可选 · 关联工单号
 使用 `/tb case 7AB2CDE set meta:ticket "SUP-42"`，工单号两侧保留引号。用 `/tb case 7AB2CDE get meta:ticket` 查询。[消息模板](./placeholders)引用的字段只填写可以公开的信息。
 :::
+
+
+玩家对处罚有异议时，可以用同一个案件编号[处理申诉](./appeals)。

@@ -1,5 +1,9 @@
 # Frequently asked questions
 
+## Can staff use a fixed ban without choosing the duration?
+
+Yes. Give the role access to one rule with a single ban step and leave direct ban access unset. [Create a patrol role with a one-day ban](./fixed-ban).
+
 ## Do I need MySQL or Redis?
 
 No. [Single servers](./quick-start) use a local SQLite file. Networks need shared storage, and the default [plugin messaging](./messaging) works without a broker.

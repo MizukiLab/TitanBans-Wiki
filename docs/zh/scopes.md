@@ -1,4 +1,6 @@
-# 作用域与限制
+# 处罚生效范围
+
+处罚范围决定**在哪些服生效**。例如只想在生存服禁言，保留大厅聊天，就选生存分组或指定子服。[执行人的角色](./roles)也要有权管理这个范围。
 
 ## 限制生效在哪里？
 
@@ -11,7 +13,7 @@
 单服只支持 `network`。群组服授予管理员对应的 `limits.scopes.include` 后，以下示例只在生存组禁言 River，大厅不受影响。
 
 ```text
-/titanbans mute River 10m group:survival Repeated spam
+/titanbans mute River 10m group:survival 重复刷屏
 /titanbans check River survival-1
 /titanbans check River lobby
 ```

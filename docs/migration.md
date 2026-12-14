@@ -38,6 +38,6 @@ Case exports exclude IP bans. Keep a full database backup and plan for those add
 
 ## Switch deployment modes
 
-Stop the old deployment first. When reusing storage and network ID, transfer rules, roles and translations to the new command host. For a network, [install the proxy](./overview), configure `network.yml` and set every backend to `mode: network`. For standalone, review existing group and server cases, restrict rules to `network` and set `mode: standalone`.
+Stop the old deployment first. When reusing storage and network ID, transfer rules, roles and translations to the new command host. For a network, [install the proxy](./installation), configure `network.yml` and set every backend to `mode: network`. For standalone, review existing group and server cases, restrict rules to `network` and set `mode: standalone`.
 
 If verification fails, keep admission closed. Stop the destination and restore the matching previous binaries, database and configuration before reopening.

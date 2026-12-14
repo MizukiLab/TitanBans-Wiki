@@ -1,12 +1,13 @@
 import { defineConfig } from 'vitepress'
-import { menu } from './navigation.mjs'
+import { menu, guideLinks } from './navigation.mjs'
 
 const base = process.env.DOCS_BASE || '/'
 export default defineConfig({
   base,
+  transformPageData: guideLinks,
   title: 'TitanBans Wiki',
   lang: 'en-US',
-  description: 'Install and configure TitanBans for Minecraft. Learn about moderation commands, player appeals and the Java API.',
+  description: 'Set up staff roles, fixed bans and escalating penalties in TitanBans. Learn to moderate a Minecraft server and review appeals.',
   head: [['link', { rel: 'icon', href: base + 'favicon.svg' }]],
   locales: {
     root: { label: 'English', lang: 'en-US', themeConfig: menu(true) },

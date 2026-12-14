@@ -12,6 +12,8 @@ Bedrock players can join either setup. [Where to install Geyser and Floodgate](.
 
 You'll find the game plugin under `backend/` and both proxy plugins under `proxy/` in your download. Use one proxy plugin. Leave `examples/` outside the plugins folder.
 
+Follow only the guide for the platform you use. After installation, [assign staff roles](./roles).
+
 ## Do I need a database?
 
 A single server creates its own SQLite file. You can leave the default settings alone. On a network, the proxy and **every** game server need to read the same database.

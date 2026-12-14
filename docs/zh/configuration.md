@@ -1,6 +1,14 @@
 # 配置文件与重载
 
-先确定哪台服务器负责管理规则。单服在 `plugins/TitanBansBukkit/` 编辑。群组服在代理的插件目录编辑，子服通过数据库接收已验证的配置。Linux 上请以实际生成的目录名为准。
+想改[角色权限](./roles)或[处罚规则](./rules)，先按开服方式找到对应目录。注意目录名的大小写。
+
+| 开服方式 | `config/` 和 `locales/` 在哪个目录 |
+| --- | --- |
+| Paper 或 Folia 单服 | `plugins/TitanBansBukkit/` |
+| Velocity 群组服 | 代理的 `plugins/titanbans/` |
+| BungeeCord 群组服 | 代理的 `plugins/TitanBans/` |
+
+群组服的角色和规则只需在代理改一次。每台子服仍要在自己的 `plugins/TitanBansBukkit/server.yml` 中配置数据库、通信和聊天设置。
 
 可以[下载示例配置](./examples)，也可以[自己选择数据库和通信方式](./builder)。
 

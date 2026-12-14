@@ -6,6 +6,8 @@ import Builder from '../.vitepress/theme/Builder.vue'
 
 新开的 Paper 或 Folia 单服[装好插件](./quick-start)就能用。已有处罚记录的服务器请先[备份并迁移数据](./migration)。只更换数据库地址，旧记录会留在原来的数据库里。
 
+想调整服规？可以看[固定封禁 1 天](./fixed-ban)、[先警告再禁言](./custom-rule)或[两套刷屏处罚示例](#spam)。
+
 ## 按开服方式选择
 
 展开一套示例就能看到下载按钮和文件路径。群组服把 `node.yml` 放在代理上，每台子服使用同一份 `server.yml`。示例使用 `network-id: main`。如果原来的 `network-id` 不同，请在所有文件中保留原值。

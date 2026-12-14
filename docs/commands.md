@@ -1,6 +1,8 @@
 # Command reference
 
-Type `/punish River` to open the [menu](./first-case). For a single action, pick a command below and replace `River` with the player's name. In the server console, leave off the first slash.
+**Use a preset rule** with `/punish River`. Select the rule in the [menu](./first-case), then confirm or cancel. To preview Chat Spam directly, enter `/punish River chat-spam` without a reason.
+
+**Choose the penalty yourself** with the commands below. The default [moderator role](./roles) can use them. Ban, mute and warning commands can take effect immediately. Replace `River` with the player’s name. In the console, omit the slash.
 
 | I want to… | Use |
 |---|---|
