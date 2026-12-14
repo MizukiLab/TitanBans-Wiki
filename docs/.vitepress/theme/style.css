@@ -37,21 +37,6 @@
   .vp-doc h1 { font-size: 27px }
 }
 
-/* Match the masthead to the illustration while keeping article pages in the reader's theme. */
-.Layout:has(.home .guardian) .VPNavBar {
-  --vp-nav-bg-color: #090e16;
-  --vp-c-text-1: #f4fafa;
-  --vp-c-text-2: #b7c7d1;
-  --vp-c-brand-1: #6febc8;
-  --vp-c-default-soft: #19232e;
-  --vp-c-bg-soft: #19232e;
-  --vp-c-bg-alt: #141e28;
-  --vp-c-bg-elv: #141e28;
-  --vp-c-gutter: #1b2730;
-  --vp-c-divider: #2b3a43;
-  --vp-c-bg: #090e16;
-}
-.Layout:has(.home .guardian) .VPNavBarTitle .logo,
 .dark .VPNavBarTitle .logo {
   filter: brightness(0) saturate(100%) invert(84%) sepia(21%) saturate(886%) hue-rotate(106deg);
 }

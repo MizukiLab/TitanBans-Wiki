@@ -8,7 +8,7 @@ const read = file => readFileSync(file, 'utf8')
 const pages = articles.map(row => row[0])
 // Keep release labels and versioned filenames on compatibility pages. Ignore IPv4 examples.
 const productVersion = /(?:\btitanbans(?:[-\w]*| java api)(?:\s+(?:version|版本))?[\s:：-]*v?\d+\.\d+|(?<![\d.])\d+\.\d+\.\d+(?![\d.]))/iu
-for (const file of ['README.md', 'docs/.vitepress/theme/Home.vue', 'docs/.vitepress/theme/Builder.vue', 'docs/.vitepress/theme/settings.mjs', 'docs/.vitepress/navigation.mjs'])
+for (const file of ['README.md', 'docs/.vitepress/theme/Builder.vue', 'docs/.vitepress/theme/settings.mjs', 'docs/.vitepress/navigation.mjs'])
   assert.doesNotMatch(read(file), productVersion, file + ' contains a release number')
 assert.equal(new Set(pages).size, pages.length, 'Repeated sidebar entry')
 const images = new Set()
@@ -22,6 +22,10 @@ for (const locale of ['', 'zh/']) {
   assert.deepEqual(files.sort(), pages.map(slug => slug + '.md').sort())
   for (const route of [locale + 'index.html', ...pages.map(slug => locale + slug + '.html')]) {
     const html = read(dist + route)
+    if (route === locale + 'index.html') {
+      assert.match(html, /class="VPDoc\b[^"]*\bhas-sidebar\b/, route + ' should open as a Wiki article with navigation')
+      assert.ok(html.includes('href="' + base + locale + 'quick-start.html"'), route + ' missing quick start')
+    }
     assert.ok(html.includes('TitanBans Wiki'), route + ' title')
     const alternate = (locale ? '' : 'zh/') + route.slice(locale.length)
     assert.ok(existsSync(dist + alternate), route + ' missing translation')

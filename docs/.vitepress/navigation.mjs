@@ -66,6 +66,7 @@ export function menu(en) {
   const sidebar = sections.map(group => ({
     text: group[+en], collapsed: ['Developers', 'Configuration'].includes(group[1]), items: group.slice(2).map(item)
   }))
+  sidebar[0].items.unshift({ text: en ? 'User Guide' : '使用指南', link: base })
   const nav = ['quick-start', 'commands', 'roles', 'questions', 'support'].map(slug => {
     const row = articles.find(page => page[0] === slug)
     return { text: row[1 + Number(en)], link: base + slug }
