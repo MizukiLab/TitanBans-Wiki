@@ -33,7 +33,7 @@ const groups = ['book', 'layers', 'settings']
           {{ en ? 'Minecraft Moderation Guide' : 'Minecraft 服务器管理手册' }}
         </div>
         <h1>Titan<span>Bans</span></h1>
-        <p>{{ en ? 'Choose which rules each staff role can use. Set a fixed ban for advertising or increase mutes for repeat spam. Staff pick the rule in game and review the penalty before confirming.' : '服主定好每条服规怎么罚、哪些角色能用。比如发广告每次封禁 1 天，刷屏则按次数延长禁言。值班人员在游戏里选择规则，核对后确认。' }}</p>
+        <p>{{ en ? 'TitanBans is a moderation plugin for Minecraft servers and networks. Learn how to assign staff roles, set up punishment rules, and handle player appeals.' : 'TitanBans 是一款适用于 Minecraft 单服和群组服的处罚管理插件。本指南介绍如何分配管理角色、设置处罚规则和处理玩家申诉。' }}</p>
         <div class="actions">
           <a class="btn" :href="url('quick-start')">{{ en ? 'Quick start' : '快速开始' }} <span aria-hidden="true">→</span></a>
           <a class="secondary" :href="url('overview')">{{ en ? 'How it works' : '了解角色和服规' }}</a>
