@@ -1,6 +1,8 @@
 # 插件到底装在哪里？
 
-玩家直接连 Paper 或 Folia，按[单服教程](./standalone)安装。玩家先连代理再切服，选下表对应的代理教程。下载前先看[兼容性](./compatibility)。
+玩家直接连 Paper 或 Folia，按[单服教程](./standalone)安装。玩家通过代理进服，选下表对应的代理教程。下载前先看[兼容性](./compatibility)。
+
+两种方式都能让基岩版玩家进服。[查看间歇泉和 Floodgate 的安装位置](./geyser)。
 
 | 玩家通过哪里进服 | 代理的 `plugins/` | 每台游戏服的 `plugins/` |
 |---|---|---|

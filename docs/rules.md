@@ -39,10 +39,12 @@ titanbans ladder show chat-spam
 titanbans ladder status River chat-spam
 ```
 
+[Compare two more chat spam penalties](./examples#spam).
+
 ## Bundled rules
 
 - `abuse` moves from a warning to temporary or permanent bans.
 - `cheating` uses a 180-day window. Bans last 30 days, then 90 days, then permanently.
-- `scam-trading` restricts trades, then payment permissions, then bans for seven days. See [restrictions](./scopes).
+- `scam-trading` restricts trades, then payment permissions, then bans for seven days. See [restrictions](./restrictions).
 
 For new rules, update [role allowlists](./roles) and [translations](./ui). Review [revocation, voiding and resets](./cases) before changing counts.

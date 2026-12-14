@@ -2,6 +2,8 @@
 
 Use an [account ban](./commands#bans) if you only want to block one player. An IP ban covers an exact address across your network. Siblings on the same connection can both lose access.
 
+Using [Geyser or Floodgate](./geyser)? A gateway address can be shared by many players. TitanBans rejects bans by name for recognized Bedrock players with a local or private address.
+
 ::: warning Shared addresses
 Check that your standalone server or proxy sees real client addresses first. A ban disconnects online players sharing the address and can affect other accounts. You cannot ban your own connection or the address of an online player who is protected or outside your authority. Protected accounts and those beyond the issuing role's reach are also exempt at login.
 :::

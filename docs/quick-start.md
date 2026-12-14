@@ -1,21 +1,31 @@
 # Quick start
 
-Running a single Paper or Folia server? TitanBans comes with a local SQLite database and ready-to-use rules. You can leave the configuration files alone.
+If players join through a proxy, go to [Velocity](./velocity) or [BungeeCord](./bungee), even if you only have one game server. For a single Paper or Folia server, follow the steps below.
 
-Using a proxy? Follow the [Velocity](./velocity) or [BungeeCord](./bungee) instructions instead.
+## 1. Install two plugins
 
-## Install TitanBans
+1. Stop the server and unzip the TitanBans download.
+2. Put the Bukkit JAR from `backend/` and [LuckPerms for Bukkit](https://luckperms.net/download) in the server’s `plugins/` folder. On Folia, choose a [compatible LuckPerms build](./compatibility).
+3. Start the server. TitanBans creates its own SQLite database and rules. Leave `proxy/` and `examples/` in the download.
 
-1. Stop your server and unzip your TitanBans download.
-2. Put the Bukkit JAR from `backend/` in `plugins/` alongside [LuckPerms for Bukkit](https://luckperms.net/download). On Folia, choose a [compatible LuckPerms build](./compatibility).
-3. Start your server. **You're ready to go.**
+Have Bedrock players? See [Geyser & Floodgate](./geyser) for plugin placement and player names.
 
-## Give your team access
+## 2. Give yourself access
 
-In the server console, run this command with your moderator's Minecraft name in place of `Alex`.
+Run this command in the **server console** (usually in your hosting panel). Replace `Alex` with your Minecraft name. Leave off the slash.
 
 ```text
 lp user Alex permission set titanbans.role.moderator true
 ```
 
-Replace `River` with the player you want to manage. Moderators can open the [punishment menu](./first-case) with `/punish River` or use `/tb history River` to [review past cases](./cases). Want helpers to use only a few rules? [Choose a staff role](./roles).
+This grants the [moderator role](./roles#grant). It allows temporary bans and mutes for up to 30 days. To void cases or manage settings, replace `moderator` with `administrator` in the command.
+
+## 3. Open the menu in game
+
+In **Minecraft chat**, include the slash. Replace `River` with a regular player who has joined your server.
+
+```text
+/punish River
+```
+
+Choose **Conduct → Chat Spam** to see the proposed penalty. **Cancel** leaves the player’s record unchanged. [See the menu with screenshots](./first-case) or [look up a player](./cases).

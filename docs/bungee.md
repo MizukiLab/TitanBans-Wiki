@@ -4,13 +4,15 @@ You'll need the **BungeeCord JAR** on your proxy and the **Bukkit JAR** on each 
 
 ## 1. Prepare the files
 
-Open the [configuration builder](./builder), select **BungeeCord** and choose your [database](./databases). Leave messaging on **Player connection** unless you already use Redis or RabbitMQ. Download both files and set the listed variables in your hosting panel for the proxy and each game server.
+1. Unzip your TitanBans download for the JARs.
+2. Choose a [BungeeCord example](./examples) or select **BungeeCord** in the [configuration builder](./builder). Use one shared [database](./databases). Keep **Player connection** for messaging unless you already use Redis or RabbitMQ.
+3. Download `node.yml` and `server.yml` from that page. Set the listed environment variables on the proxy and **every game server** in your hosting panel.
 
 ## 2. Put each file in its folder
 
 Stop the servers. Create any missing folders. If you already have TitanBans installed, [back up your files](./migration) before changing them.
 
-| Where | File from the download | Destination |
+| Where | File | Destination |
 |---|---|---|
 | Proxy | BungeeCord JAR from `proxy/` | `plugins/` |
 | Proxy | `node.yml` | `plugins/TitanBans/` |
@@ -19,7 +21,7 @@ Stop the servers. Create any missing folders. If you already have TitanBans inst
 
 ## 3. Use your server names
 
-Start the proxy once to create its files, then stop it. Open `plugins/TitanBans/config/network.yml`. Use the exact names listed under `servers` in `config.yml`. Put your lobby first in `fallback-servers` so players have somewhere to go if they can't enter a game server.
+Leave the game servers stopped. Start the proxy once to create its files, then stop it. Open `plugins/TitanBans/config/network.yml`. Use the exact names listed under `servers` in `config.yml`. Put your lobby first in `fallback-servers` so players have somewhere to go if they can't enter a game server.
 
 ::: details Example for a lobby and a survival server
 ```yaml

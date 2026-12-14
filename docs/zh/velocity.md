@@ -4,7 +4,9 @@
 
 ## 1. 准备文件
 
-打开[配置生成器](./builder)，选择 **Velocity** 和要用的[数据库](./databases)。没有使用 Redis 或 RabbitMQ 时，通信方式保留「玩家连接」。下载两个文件，把页面列出的环境变量分别填进代理和每台子服的主机面板。
+1. 解压 TitanBans 下载包，取出插件 JAR。
+2. 选择一套 [Velocity 配置示例](./examples)，或在[配置生成器](./builder)中选择 **Velocity**。所有服务器共用同一个[数据库](./databases)。没有使用 Redis 或 RabbitMQ 时，通信方式保留「玩家连接」。
+3. 从刚才的页面下载 `node.yml` 和 `server.yml`。在主机面板里为代理和**每台子服**分别设置页面列出的环境变量。
 
 ## 2. 文件放在哪里？
 
@@ -19,7 +21,7 @@
 
 ## 3. 填入自己的子服名
 
-启动一次代理生成文件，然后关闭代理。打开 `plugins/titanbans/config/network.yml`，按 `velocity.toml` 中 `servers` 下的实际名称填写子服。把大厅排在 `fallback-servers` 第一位，玩家无法进入某个游戏服时会优先转到大厅。
+先保持子服关闭。启动一次代理生成文件，然后关闭代理。打开 `plugins/titanbans/config/network.yml`，按 `velocity.toml` 中 `servers` 下的实际名称填写子服。把大厅排在 `fallback-servers` 第一位，玩家无法进入某个游戏服时会优先转到大厅。
 
 ::: details 示例 · 一个大厅和一个生存服
 ```yaml

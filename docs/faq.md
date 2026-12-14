@@ -22,11 +22,11 @@ The first screen of `/punish River` is an inventory. Try `/titanbans lookup` for
 
 ## Why can a muted player still message or trade?
 
-Inspect the effective scope with `/titanbans check River`. The default mute covers public chat. Private messaging uses channel mappings and trading requires a custom action check or permission node. See [restrictions](./scopes).
+Inspect the effective scope with `/titanbans check River`. The default mute covers public chat. Private messaging uses channel mappings and trading requires a custom action check or permission node. See [restrictions](./restrictions).
 
-## What about Folia or BungeeCord warnings?
+## Why can’t I find a Bedrock player?
 
-Folia needs a compatible LuckPerms build. BungeeCord #2118 sometimes reports `ErrorManager: 1` after shutdown, including in a LuckPerms-only run. The exact cause remains unconfirmed. Inspect the first exception before shutdown to distinguish logging issues from failed writes.
+Use the name in the server player list. Keep any Floodgate prefix, for example `/tb history .River`. [See examples for spaces, prefixes and linked accounts](./geyser#names).
 
 ## Why does a restriction disappear after a server transfer?
 

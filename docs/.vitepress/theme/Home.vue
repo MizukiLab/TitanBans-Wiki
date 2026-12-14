@@ -56,7 +56,7 @@ const groups = ['book', 'layers', 'settings']
     </div>
 
     <nav class="shortcuts" :aria-label="en ? 'Common tasks' : '常用任务'">
-      <a v-for="slug in ['first-case', 'roles', 'cases', 'questions']" :key="slug" :href="url(slug)">{{ title(slug) }} <span aria-hidden="true">→</span></a>
+      <a v-for="slug in ['first-case', 'roles', 'geyser', 'examples']" :key="slug" :href="url(slug)">{{ title(slug) }} <span aria-hidden="true">→</span></a>
     </nav>
     <div class="links">
       <section v-for="(group, i) in sections.slice(1, 4)" :key="group[0]">

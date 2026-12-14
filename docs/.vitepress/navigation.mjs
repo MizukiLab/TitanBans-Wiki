@@ -9,7 +9,8 @@ export const sections = [
       ['standalone', 'Paper 与 Folia 单服', 'Paper & Folia'],
       ['velocity', 'Velocity 群组服', 'Velocity'],
       ['bungee', 'BungeeCord 群组服', 'BungeeCord']
-    ]]],
+    ]],
+    ['geyser', '间歇泉与基岩版玩家', 'Geyser & Floodgate']],
   ['日常管理', 'Usage',
     ['first-case', '处罚菜单', 'Punishment Menu'],
     ['commands', '命令速查', 'Commands', [
@@ -34,6 +35,7 @@ export const sections = [
     ['scopes', '处罚作用域', 'Server Scopes'],
     ['restrictions', '聊天与交易限制', 'Restrictions']],
   ['配置', 'Configuration',
+    ['examples', '配置示例', 'Configuration Examples'],
     ['builder', '配置生成器', 'Configuration Builder'],
     ['configuration', '配置文件与重载', 'Files & Reloads'],
     ['databases', '数据库', 'Storage'],

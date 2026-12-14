@@ -16,7 +16,7 @@ Check the name at the top. Choose the **book** for Conduct. The emerald opens Ec
 
 ## 2. Preview the next step
 
-Choose **Chat spam**. You can also go straight to this screen with `/punish River chat-spam`. Leave off the reason when previewing. Adding one can issue the punishment immediately.
+Choose **Chat Spam**. You can also go straight to this screen with `/punish River chat-spam`. Leave off the reason when previewing. Adding one can issue the punishment immediately.
 
 ![Confirmation screen with the green confirmation button and Cancel](/images/en/confirm.webp)
 

@@ -22,11 +22,11 @@
 
 ## 禁言后为什么还能私聊或交易？
 
-先用 `/titanbans check River` 查当前生效范围。默认禁言覆盖公开聊天。私聊依赖频道映射，交易需要自定义行为检查或相应权限节点。参见[限制说明](./scopes)。
+先用 `/titanbans check River` 查当前生效范围。默认禁言覆盖公开聊天。私聊依赖频道映射，交易需要自定义行为检查或相应权限节点。参见[限制说明](./restrictions)。
 
-## Folia 或 BungeeCord 出现警告怎么办？
+## 为什么查不到基岩版玩家？
 
-Folia 需要声明支持该平台的 LuckPerms。BungeeCord #2118 在停服后偶发 `ErrorManager: 1`，仅装 LuckPerms 时也观察到过同类日志，具体原因未确认。先核对停服前的首个异常，区分日志关闭错误和数据写入错误。
+用服务器玩家列表里的完整名字，保留 Floodgate 前缀，例如 `/tb history .River`。名字带空格或玩家绑定过账号时，请看[玩家名示例和绑定账号说明](./geyser#names)。
 
 ## 为什么跨服后处罚没有同步？
 

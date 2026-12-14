@@ -2,6 +2,8 @@
 
 把 [Bukkit 版 LuckPerms](https://luckperms.net/download) 和 `backend/` 中的 Bukkit 插件 JAR 放入游戏服的 `plugins/`。Folia 请选[支持 Folia 的 LuckPerms 构建](./compatibility)。启动服务器就能使用。
 
+接下来可以[给自己授权并打开菜单](./quick-start)。如果想用外部数据库，请看[配置示例](./examples)。
+
 ## 哪些可以保持默认？
 
 插件会自动生成 `plugins/TitanBansBukkit/server.yml`。新安装默认使用 SQLite，数据保存在插件目录下的 `data/titanbans.db`。无需安装代理插件、外部数据库或消息服务。命令里的 `network` 在单服代表整台服务器。

@@ -2,6 +2,8 @@
 
 Edit rules where moderation runs. On standalone use `plugins/TitanBansBukkit/`. On a network edit the proxy plugin folder. Backends receive validated settings through the database. Match the generated folder's case on Linux.
 
+[Download example files](./examples) or [customize your setup](./builder).
+
 ## Which file should I edit?
 
 | File | Controls | Apply with |

@@ -63,4 +63,4 @@ database:
 2. SQLite 相对路径以各自插件目录为起点。两台服务器使用相同的相对路径通常会打开两个文件。SQL 数据库请核对库名和 schema，MongoDB 除 URI 外还要核对 `name`。
 3. 在代理或单服用 `/tb case <编号>` 查询已知案件。能查到但限制未生效时，先查[作用域](./scopes)，避免重复导入。
 
-参阅[实测数据库](./compatibility)和[迁移指南](./migration)。
+需要搬迁旧记录时，请参阅[备份与迁移](./migration)。

@@ -63,4 +63,4 @@ Replace example hosts. A `${VARIABLE}` must occupy the whole value. Set variable
 2. For SQLite, resolve relative paths from each plugin folder. Two servers with the same relative path usually open different files. For SQL check the database and schema. For MongoDB check `name` as well as the URI.
 3. Reopen a known case with `/tb case <code>` on the proxy or standalone server. If it is present but the restriction has no effect, check [scope](./scopes) before importing anything.
 
-See [tested databases](./compatibility) and [migration](./migration).
+See [backup and migration](./migration) if you need to move existing records.

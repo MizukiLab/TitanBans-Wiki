@@ -1,6 +1,8 @@
 # Where do I install TitanBans?
 
-If players connect directly to Paper or Folia, follow the [single-server guide](./standalone). If players join a proxy and switch between servers, use the guide for that proxy. Check [compatibility](./compatibility) before choosing a build.
+If players connect directly to Paper or Folia, follow the [single-server guide](./standalone). If players connect through a proxy, use the guide for that proxy. Check [compatibility](./compatibility) before choosing a build.
+
+Bedrock players can join either setup. [Where to install Geyser and Floodgate](./geyser).
 
 | Players join through | Put these in the proxy's `plugins/` | Put these in each game server's `plugins/` |
 |---|---|---|

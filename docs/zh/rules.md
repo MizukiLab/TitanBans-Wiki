@@ -39,10 +39,12 @@ titanbans ladder show chat-spam
 titanbans ladder status River chat-spam
 ```
 
+[查看另外两套刷屏处罚示例](./examples#spam)。
+
 ## 内置规则
 
 - `abuse` 从警告升级到限时或永久封禁。
 - `cheating` 使用 180 天窗口。前两次分别封禁 30、90 天，第三次永久。
-- `scam-trading` 从交易限制升级到付款权限限制，第三次封禁 7 天。详见[行为限制](./scopes)。
+- `scam-trading` 从交易限制升级到付款权限限制，第三次封禁 7 天。详见[行为限制](./restrictions)。
 
 新增规则时同步更新 [角色白名单](./roles) 和 [语言文件](./ui)。需要免除历史计数时，先区分[撤销、作废和重置](./cases)。
