@@ -21,6 +21,10 @@ TitanBans 是一款适用于 Minecraft 单服和群组服的管理插件，可�
 
 可以。比如给巡查员只开放「发布服务器广告」这一条规则，每次固定封禁 1 天。巡查员可以在 `/punish` 里选择这条规则，但不能用 `/tb ban` 自定封禁时长。查看[固定封禁的完整设置](./fixed-ban)，或了解[如何让重复违规罚得更重](./custom-rule)。
 
+## 重复记录了一次违规怎么办？
+
+如果同一次刷屏被登记了两次，下一次刷屏可能被当成第三次，原本 30 分钟的禁言会变成 6 小时。管理员[作废重复案件](./cases#corrections)后，插件会重新计算后续处罚。如果玩家通过游戏内的[申诉](./appeals)反映问题，审批人员也能在确认前查看会影响多少条记录。
+
 ## 功能索引 {#features}
 
 | 我想做什么？ | 对应指南 |
@@ -28,7 +32,7 @@ TitanBans 是一款适用于 Minecraft 单服和群组服的管理插件，可�
 | 处理玩家违规 | [处罚菜单](./first-case)、[账号封禁与解封](./commands#bans)、[IP 封禁](./ip-bans)、[禁言与解除](./commands#mutes)、[警告与踢出](./commands#warnings) |
 | 跟进警告 | [确认时间和待确认警告](./warnings)、[隐藏处罚](./shadow) |
 | 给管理成员授权 | [角色与目标保护](./roles)、[固定封禁](./fixed-ban)、[累进处罚和计数窗口](./custom-rule)、[查询与重置](./commands#ladder) |
-| 限制某项操作 | [私聊](./restrictions)、[权限节点与交易行为](./restrictions#permissions)、[生效范围和分组](./scopes) |
+| 限制某项操作 | [暂停排位与多项限制](./action-restrictions)、[分频道禁言](./restrictions#channels)、[隐式禁言](./shadow)、[私聊](./restrictions)、[权限节点与交易行为](./restrictions#permissions)、[生效范围和分组](./scopes) |
 | 查案与纠错 | [查询、历史与提醒](./commands#lookup)、[备注与字段](./commands#cases)、[修改、撤销与重算](./cases)、[申诉与回复](./appeals) |
 | 定制玩家界面 | [语言、对话框与 XML](./ui)、[占位符](./placeholders)、[基岩版表单](./geyser) |
 | 部署与维护 | [安装](./installation)、[配置生成器](./builder)、[存储](./databases)、[消息](./messaging)、[状态和重载](./commands#admin)、[迁移](./migration) |

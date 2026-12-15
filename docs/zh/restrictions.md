@@ -2,7 +2,9 @@
 
 禁言默认只限制公共聊天。你可以把私聊也纳入禁言范围，还可以用单独的规则限制交易和付款。
 
-## 禁言后为什么还能使用 /msg？
+想只暂停排位、保留休闲对局，或了解两条限制同时生效时会怎样？先看[行为限制](./action-restrictions)。
+
+## 禁言后为什么还能使用 /msg？ {#channels}
 
 若希望规则同时限制私聊，在 `config/punishments.yml` 中把 `defaults.mute-channels` 改为 `[public, private]`。在各服 `server.yml` 中把实际使用的命令映射到 `private`。
 
@@ -17,7 +19,7 @@ chat:
     reply: private
 ```
 
-## 交易和付款
+## 交易和付款 {#trading}
 
 `scam-trading` 第一档限制 `shops:trade` 和 `auction:sell` 3 天。第二档限制 30 天，额外通过 LuckPerms 临时拒绝 `essentials.pay`。只有实际检查相应权限的插件才会响应权限限制。自定义行为需要交易插件接入 [RestrictionService](./api)。
 

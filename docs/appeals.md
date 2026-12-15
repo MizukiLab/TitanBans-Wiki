@@ -39,6 +39,10 @@ If the payment restriction was a mistake, select **Accept · Void**, enter a rep
 
 ![Confirmation of the reply and the number of affected later cases](/images/en/confirm-void.webp)
 
+## What if two moderators review the same appeal?
+
+The first decision saved takes effect. If the other reviewer submits from an outdated dialog, TitanBans rejects that submission to preserve the first decision and reply. Reopen the case to see the result.
+
 ## How do I shorten a one-hour mute to ten minutes?
 
 ```text

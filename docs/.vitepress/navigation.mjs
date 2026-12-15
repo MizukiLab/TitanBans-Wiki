@@ -45,6 +45,7 @@ export const sections = [
     ]]],
   ['处罚范围与限制', 'Scopes & Restrictions',
     ['scopes', '处罚生效范围', 'Server Scopes'],
+    ['action-restrictions', '行为限制', 'Action Restrictions'],
     ['restrictions', '聊天、权限与交易', 'Chat, Permissions & Trading'],
     ['ip-bans', 'IP 封禁', 'IP Bans'],
     ['shadow', '隐藏处罚', 'Shadow Punishments']],
