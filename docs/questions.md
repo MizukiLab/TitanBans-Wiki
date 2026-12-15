@@ -27,3 +27,15 @@ Players who can join can open `/appeal` for eligible cases. If the ban prevents 
 ## Why can someone still join after a server ban?
 
 A ban scoped to Survival can leave the lobby available. [Compare scopes](./scopes) or [troubleshoot an unexpected result](./faq).
+
+## Can I restrict just one chest or one animal species?
+
+A [chest restriction](./containers) follows the player across the selected scope. You can choose the material, but you cannot select a chest by coordinates. [Animal restrictions](./animals) can target the interaction or the item in hand. They cannot single out a species.
+
+## Why can’t the player drop anything after I selected diamonds?
+
+An all-item restriction also covers diamonds. In [item restrictions](./items), leave the broad checkbox off. Check [other active cases](./combined#overlap) too.
+
+## Do I need another plugin to restrict trading?
+
+[Villager trades](./containers) work directly. For plugin shops, use the [permission the shop checks](./plugin-permissions) or a shop with [TitanBans integration](./restrictions#trading).

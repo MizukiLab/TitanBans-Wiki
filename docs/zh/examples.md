@@ -8,6 +8,8 @@ import Builder from '../.vitepress/theme/Builder.vue'
 
 新装[单服](./quick-start)可以保留默认设置。已有记录的服务器切换数据库前，请先[备份并迁移数据](./migration)。
 
+设置游戏限制或管理权限，请先[选择服规与团队配置示例](./recipes)。
+
 ## 按开服方式选择
 
 展开一套示例就能看到下载按钮和文件路径。群组服把 `node.yml` 放在代理上，每台子服使用同一份 `server.yml`。示例使用 `network-id: main`。如果原来的 `network-id` 不同，请在所有文件中保留原值。

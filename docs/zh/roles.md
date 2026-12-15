@@ -6,6 +6,8 @@ import ModerationBuilder from '../.vitepress/theme/ModerationBuilder.vue'
 
 角色决定成员能使用哪些规则、能否直接处罚玩家，以及最长能罚多久。通过 LuckPerms 分配内置角色即可使用，无需修改配置。
 
+参考[生存服管理组与独立申诉团队示例](./recipes#teams)。
+
 ## 默认角色
 
 | 角色 | 主要权限 | 上限 |

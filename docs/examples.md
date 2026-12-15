@@ -8,6 +8,8 @@ Download a configuration for your server setup below, or go directly to the exam
 
 A new [single server](./quick-start) can keep the defaults. If you switch databases, [back up and migrate existing records](./migration) first.
 
+For gameplay restrictions and staff access, [choose a rule or team example](./recipes).
+
 ## Pick your setup
 
 Expand one example to see the file paths and downloads. On a network, put `node.yml` on the proxy and the same `server.yml` on every game server. All examples use `network-id: main`. If you already use a different ID, keep it in every file.

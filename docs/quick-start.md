@@ -30,3 +30,5 @@ The person you authorized can now open the menu. In **Minecraft chat**, include 
 ```
 
 Choose **Conduct → Chat Spam** to see the proposed mute. The first incident gets 30 minutes. The third within 30 days gets 6 hours. Choose **Confirm** to apply it. **Cancel** leaves the player’s record unchanged. [See the menu with screenshots](./first-case) or [look up a player](./cases).
+
+The default rules are ready to use. To adapt them later, see [rule examples](./recipes).

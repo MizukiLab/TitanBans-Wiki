@@ -6,6 +6,8 @@ import ModerationBuilder from './.vitepress/theme/ModerationBuilder.vue'
 
 A role determines which rules a staff member can use, whether they can issue penalties directly, and how long those penalties can last. Assign a built-in role through LuckPerms to get started.
 
+See [Survival staff and appeal team examples](./recipes#teams).
+
 ## Default roles
 
 | Role | Main capabilities | Limit |

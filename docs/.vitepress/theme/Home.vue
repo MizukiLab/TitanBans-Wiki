@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
-import { sections, articles } from '../navigation.mjs'
+import { articles } from '../navigation.mjs'
 import Shield from './Shield.vue'
 
 const { lang } = useData()
@@ -17,37 +17,69 @@ const routes = [
   ['first-case', 'Use the punishment menu', '使用处罚菜单', '在游戏里选择玩家和规则，核对后确认或取消。', 'Select a player and a rule, then review the penalty in game.']
 ]
 const guideGroups = [
-  { icon: 'book', section: sections[1] },
-  { icon: 'layers', section: sections[2] },
-  { icon: 'settings', section: sections[4] }
+  { icon: 'book', en: 'Staff & Rules', zh: '角色与服规', pages: ['roles', 'rules', 'fixed-ban', 'custom-rule'] },
+  { icon: 'layers', en: 'Moderation', zh: '日常管理', pages: ['first-case', 'cases', 'appeals', 'ip-bans'] },
+  { icon: 'settings', en: 'Configuration', zh: '配置', pages: ['configuration', 'examples', 'ui', 'migration'] }
 ]
 const features = [
   {
-    icon: 'roles', en: 'Roles and penalties', zh: '角色与处罚',
+    icon: 'roles', en: 'Staff roles', zh: '管理角色',
     items: [
-      ['fixed-ban', '按指定规则执行固定封禁', 'Allow fixed bans by rule'],
-      ['roles', '保护同级与上级成员', 'Protect peers and senior staff'],
-      ['scopes', '按子服分配管理权限', 'Delegate by server'],
-      ['rules', '重复违规时逐级加重处罚', 'Escalate repeat offenses']
+      ['roles#limits', '指定成员可用的规则', 'Choose who can apply each rule'],
+      ['roles#targets', '保护同级与上级成员', 'Protect peers and senior staff'],
+      ['recipes#teams', '让生存服团队只管生存服', 'Give staff access to Survival only'],
+      ['roles#selectors', '排除特定规则或子服', 'Exclude specific rules or servers'],
+      ['roles', '设置处罚时长上限', 'Set maximum penalty durations'],
+      ['recipes#review', '分配独立申诉审批员', 'Assign dedicated appeal reviewers']
     ]
   },
   {
-    icon: 'settings', en: 'Targeted restrictions', zh: '行为与聊天限制',
+    icon: 'book', en: 'Punishment rules', zh: '处罚规则',
     items: [
-      ['action-restrictions#builder', '生成红石、物品与实体限制规则', 'Build rules for blocks, items and entities'],
-      ['action-restrictions#available', '暂停排位，保留休闲对局', 'Suspend ranked play only'],
-      ['restrictions', '单独限制交易与付款', 'Restrict trades and payments'],
+      ['fixed-ban', '只允许按规则封禁一天', 'Allow a fixed one-day ban'],
+      ['rules#ladder', '按近期违规次数加重处罚', 'Count repeat offenses by rule'],
+      ['custom-rule', '从警告升级到禁言', 'Start with a warning, then mute'],
+      ['combat#example', '从暂停 PvP 升级到封禁', 'Escalate a PvP restriction to a ban'],
+      ['scopes', '按子服或分组处罚', 'Limit penalties to a server group'],
+      ['commands#ladder', '查看下一档或重置次数', 'Preview the next step or reset counts']
+    ]
+  },
+  {
+    icon: 'settings', en: 'Gameplay restrictions', zh: '游戏行为限制',
+    items: [
+      ['writing', '限制告示牌或签署成书', 'Restrict signs and book signing'],
+      ['animals', '保护动物，保留喂食', 'Prevent harm to animals'],
+      ['items', '限制指定物品的左键或右键', 'Limit clicks with a specific item'],
+      ['containers', '禁止从箱子里取走钻石', 'Block diamond withdrawals'],
+      ['redstone', '保护红石线路', 'Protect redstone circuits'],
+      ['movement', '限制传送和进入指定世界', 'Limit travel and world access']
+    ]
+  },
+  {
+    icon: 'layers', en: 'Permission restrictions', zh: '权限限制',
+    items: [
+      ['plugin-permissions', '暂停排位，保留休闲对局', 'Suspend ranked play only'],
+      ['restrictions#permissions', '暂停付款，保留收款', 'Pause outgoing payments'],
+      ['combined#trade', '同时暂停交易与拍卖上架', 'Restrict trades and auction listings'],
+      ['combined#overlap', '了解多条限制如何同时生效', 'Handle overlapping restrictions']
+    ]
+  },
+  {
+    icon: 'first-case', en: 'Moderation tools', zh: '管理工具',
+    items: [
+      ['cases', '用原生对话框查找玩家', 'Look up players in a Java dialog'],
       ['restrictions#channels', '按频道禁言', 'Mute selected channels'],
-      ['shadow', '隐式禁言与隐藏处罚', 'Use shadow mutes and bans']
+      ['shadow', '隐式禁言与隐藏处罚', 'Use shadow mutes and bans'],
+      ['warnings', '查看警告确认时间', 'Check warning acknowledgements']
     ]
   },
   {
-    icon: 'review', en: 'Case reviews', zh: '案件与申诉',
+    icon: 'review', en: 'Cases and appeals', zh: '案件与申诉',
     items: [
-      ['warnings', '查看警告确认时间', 'Check warning acknowledgements'],
-      ['geyser', '基岩版玩家用表单确认警告', 'Show warnings in Bedrock forms'],
-      ['appeals', '在游戏内审批，避免重复处理', 'Prevent conflicting appeal decisions'],
-      ['cases#corrections', '作废误罚，自动重算后续处罚', 'Recalculate penalties after a void']
+      ['case-notes', '添加内部备注或工单号', 'Add a private note or ticket ID'],
+      ['corrections', '区分提前解除与作废误罚', 'Decide whether to revoke or void'],
+      ['recalculation', '查看误罚如何影响后续案件', 'See which penalties change after a void'],
+      ['appeals', '在游戏内审批，避免重复处理', 'Review appeals without conflicting edits']
     ]
   }
 ]
@@ -71,7 +103,7 @@ const icons = {
           {{ en ? 'Minecraft Moderation Guide' : 'Minecraft 服务器管理手册' }}
         </div>
         <h1>Titan<span>Bans</span></h1>
-        <p>{{ en ? 'TitanBans brings your Minecraft server rules into the punishment menu. You decide which rules each staff role can use. Staff select a violation and see the penalty for that player before they confirm.' : 'TitanBans 把 Minecraft 服务器的服规做成了游戏内的处罚菜单。服主决定每个角色可以执行哪些规则。管理成员选中违规行为，就能看到这名玩家本次应受的处罚，核对后再确认。' }}</p>
+        <p>{{ en ? 'TitanBans helps staff moderate Minecraft servers and networks. Choose which rules each role can use and how penalties change for repeat offenses. Staff can pause PvP, trading or item use while the player stays in game.' : 'TitanBans 是一款适用于 Minecraft 单服和群组服的管理插件。你可以指定每个角色能执行哪些服规，设置重复违规时如何加重处罚。管理成员还可以单独限制 PvP、交易或物品使用，让玩家继续参与其他活动。' }}</p>
         <div class="actions">
           <a class="btn" :href="url('quick-start')">{{ en ? 'Quick start' : '快速开始' }} <span aria-hidden="true">→</span></a>
           <a class="secondary" :href="url('overview')">{{ en ? 'How it works' : '查看处罚示例' }}</a>
@@ -94,15 +126,15 @@ const icons = {
     </div>
 
     <nav class="shortcuts" :aria-label="en ? 'Common tasks' : '常用任务'">
-      <a v-for="slug in ['rules', 'commands', 'examples', 'geyser', 'compatibility']" :key="slug" :href="url(slug)">{{ title(slug) }} <span aria-hidden="true">→</span></a>
+      <a v-for="slug in ['commands', 'action-restrictions', 'recipes', 'geyser', 'compatibility']" :key="slug" :href="url(slug)">{{ title(slug) }} <span aria-hidden="true">→</span></a>
     </nav>
     <div class="links">
-      <section v-for="{ icon, section: group } in guideGroups" :key="group[0]">
+      <section v-for="group in guideGroups" :key="group.icon">
         <h2>
-          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path :d="icons[icon]"/></svg>
-          {{ group[en ? 1 : 0] }}
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path :d="icons[group.icon]"/></svg>
+          {{ en ? group.en : group.zh }}
         </h2>
-        <a v-for="[slug] in group.slice(2)" :key="slug" :href="url(slug)">{{ title(slug) }} <span class="arrow" aria-hidden="true">→</span></a>
+        <a v-for="slug in group.pages" :key="slug" :href="url(slug)">{{ title(slug) }} <span class="arrow" aria-hidden="true">→</span></a>
       </section>
     </div>
     <section class="features" aria-labelledby="core">

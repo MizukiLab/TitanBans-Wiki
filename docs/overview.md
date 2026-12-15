@@ -5,6 +5,17 @@ TitanBans is a Minecraft moderation plugin for single servers and proxy networks
 - **Roles decide who can act.** Choose the rules a staff member may use, the players and servers they can moderate, and the longest penalty they can issue.
 - **Rules decide what happens.** Set one penalty for every incident, or increase it for repeat offenses. Staff identify the violation and select the rule in game.
 
+## Can players keep playing?
+
+Staff can apply a temporary restriction to one player in the punishment menu. The player keeps access to everything outside the restriction.
+
+- [Protect animals](./animals) while allowing feeding and shearing.
+- [Block diamond withdrawals](./containers) while allowing deposits and other supplies.
+- [Pause PvP](./combat#example) for an hour, add a pearl restriction next time and escalate to a ban for repeated incidents.
+- [Suspend payments](./combined#example) while leaving chat and building open. Payment restrictions depend on the permissions checked by your economy plugin.
+
+These are examples you can add to your server. [See the built-in rules](./rules#defaults) or [copy a rule and its menu text](./recipes).
+
 ## How a helper handles chat spam
 
 Alex is a **helper**. River floods chat. Alex opens `/punish River` and chooses **Conduct → Chat Spam**. With the default rules, TitanBans counts River’s previous spam incidents in the same scope over the past 30 days.
@@ -23,7 +34,7 @@ Yes. For example, give a patrol member one rule, **Server Advertising**, that al
 
 ## What if staff record the same incident twice?
 
-A duplicate spam case can turn the next 30-minute mute into a six-hour mute. [Void the duplicate](./cases#corrections) and TitanBans recalculates later penalties. If the player [appeals in game](./appeals), the reviewer can see how many later cases would change before confirming.
+A duplicate spam case can turn the next 30-minute mute into a six-hour mute. [Void the duplicate](./corrections) and TitanBans recalculates later penalties. If the player [appeals in game](./appeals), the reviewer can see how many later cases would change before confirming.
 
 ## Find a feature {#features}
 
@@ -32,9 +43,9 @@ A duplicate spam case can turn the next 30-minute mute into a six-hour mute. [Vo
 | Moderate a player | [Punishment menu](./first-case), [ban or unban](./commands#bans), [IP bans](./ip-bans), [mute or unmute](./commands#mutes), [warn or kick](./commands#warnings) |
 | Follow up on a warning | [Acknowledgement time and pending warnings](./warnings), [shadow punishments](./shadow) |
 | Delegate a rule | [Roles and target protection](./roles), [fixed bans](./fixed-ban), [escalation and counting windows](./custom-rule), [rule status and resets](./commands#ladder) |
-| Restrict gameplay | [Action rule builder](./action-restrictions#builder), [animals and PvP](./action-restrictions#damage), [redstone](./action-restrictions#redstone), [items and chests](./action-restrictions#native), [worlds and writing](./action-restrictions#more) |
-| Limit specific actions | [Ranked play and overlapping restrictions](./action-restrictions#available), [channel mutes](./restrictions#channels), [shadow mutes](./shadow), [private messages](./restrictions), [LuckPerms nodes and trade actions](./restrictions#permissions), [server groups and scopes](./scopes) |
-| Investigate and correct a case | [Search, history and staff alerts](./commands#lookup), [notes and fields](./commands#cases), [edits, revocation and recalculation](./cases), [appeals and replies](./appeals) |
+| Restrict gameplay | [Action rule builder](./action-restrictions#builder), [animals](./animals), [PvP](./combat), [redstone](./redstone), [item clicks](./items), [chests](./containers), [worlds](./movement), [writing](./writing) |
+| Limit specific actions | [Ranked play and overlapping restrictions](./plugin-permissions), [channel mutes](./restrictions#channels), [shadow mutes](./shadow), [private messages](./restrictions), [LuckPerms nodes and trade actions](./restrictions#permissions), [server groups and scopes](./scopes) |
+| Investigate and correct a case | [Search, history and staff alerts](./commands#lookup), [notes and fields](./case-notes), [revocation](./corrections), [automatic corrections](./recalculation), [appeals and replies](./appeals) |
 | Customize player screens | [Languages, dialogs and XML](./ui), [placeholders](./placeholders), [Bedrock forms](./geyser) |
 | Run the server | [Installation](./installation), [configuration builder](./builder), [storage](./databases), [messaging](./messaging), [health and reload](./commands#admin), [migration](./migration) |
 | Connect another plugin | [Java API](./api) · [Rule previews and events](./events) |
