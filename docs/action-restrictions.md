@@ -1,10 +1,50 @@
+<script setup>
+import ClickRule from './.vitepress/theme/ClickRule.vue'
+</script>
+
 # Action restrictions
 
-A player keeps leaving ranked matches early. You want to suspend ranked play for a week while they can still practice with friends. If your minigame plugin checks a separate permission for ranked play, TitanBans can suspend that permission for seven days.
+You can stop a player from chopping logs with a wooden axe while still allowing them to strip bark or switch to an iron axe. TitanBans handles Minecraft actions directly. Other plugins can also provide separate permissions for their features.
 
 The restriction is a punishment with a case number. Staff can look up the reason, add a private note and [review an appeal](./appeals) if the rule allows it.
 
-## What can I restrict today? {#available}
+## Restrict an item by mouse button {#clicks}
+
+Enter a vanilla material such as `wooden_axe`. Select one or both buttons to block, then choose a target. **Any target** covers air, blocks and entities.
+
+<ClickRule />
+
+1. Paste the snippet under the existing `rules:` in `config/punishments.yml` on your standalone server or proxy, aligned with `chat-spam:`. Use a unique ID for each new rule.
+2. [Name the menu entry](./ui), [grant rule access](./roles#limits) and run `tb reload` in the console.
+3. Preview with `/punish River tool-misuse`. Substitute your player and rule ID. Check the result before confirming.
+
+| Block this action | Entry in `actions` |
+| --- | --- |
+| Left-click a block with a wooden axe | `titanbans:left-click-block/wooden_axe` |
+| Right-click any target with a wooden axe | `titanbans:right-click/wooden_axe` |
+| Right-click air with a snowball | `titanbans:right-click-air/snowball` |
+| Right-click an entity with a stick | `titanbans:right-click-entity/stick` |
+
+The check uses the vanilla material in the hand performing the action. Left-clicking an entity covers direct attack damage. Only events received by the server can be cancelled. Players may still see the swing animation, and plugins that ignore cancelled events may still act.
+
+## Other Minecraft actions {#native}
+
+Combine actions in one step. For example, `1: restrict 1h (actions=[titanbans:block-place/repeater, titanbans:block-place/piston])` prevents placing repeaters and pistons while leaving other blocks available.
+
+| Action | ID |
+| --- | --- |
+| Damage players, melee only or projectile only | `titanbans:pvp`, `titanbans:pvp-melee`, `titanbans:pvp-projectile` |
+| Throw or teleport with pearls, start gliding | `titanbans:ender-pearl`, `titanbans:elytra` |
+| Edit signs, edit or sign books, sign books only | `titanbans:sign-write`, `titanbans:book-write`, `titanbans:book-sign` |
+| Trade with villagers and wandering traders | `titanbans:villager-trade` |
+| Enter the End, Nether or a named world | `titanbans:enter-end`, `titanbans:enter-nether`, `titanbans:world/event` |
+| Break, place or right-click a specific block | `titanbans:block-break/diamond_ore`, `titanbans:block-place/piston`, `titanbans:block-interact/lever` |
+| Consume a specific food | `titanbans:item-consume/golden_apple` |
+| Pick up, drop or withdraw a specific item from a physical chest | `titanbans:item-pickup/gold_ingot`, `titanbans:item-drop/diamond`, `titanbans:chest-withdraw/diamond` |
+
+For breaking, placing, pickup, drop and chest withdrawals, omit the slash and material to restrict all types. Chest deposits remain available. Replace `event` with the exact world name. World restrictions check cross-world teleports and portals. Players already there stay put. On a network, update every backend JAR first.
+
+## Restrict a permission from another plugin {#available}
 
 Start with the plugin that handles the action. Check its permissions list to see whether it checks the two activities separately. If a single permission controls both, suspending it affects both.
 
@@ -42,20 +82,3 @@ Suppose one case blocks payments for a day and a second case suspends ranked pla
 If two active cases block **the same permission**, lifting just one leaves the other in force. When a case ends, TitanBans removes its own temporary denial. The player’s other permissions still apply.
 
 [Revoke a valid penalty](./cases#corrections) to end it early. If the incident was recorded by mistake, void it so TitanBans can correct later penalties under the same rule and scope.
-
-## Minecraft action preview {#preview}
-
-These examples show how upcoming built-in restrictions would work. They are not available as built-in settings yet. For options available today, see [permission and trading restrictions](./restrictions).
-
-| Situation | What the restriction would do |
-| --- | --- |
-| A player camps the spawn point | Block damage to other players while allowing combat against mobs. |
-| Someone abuses ender pearls during an event | Disable pearl use or elytra gliding separately and leave other travel available. |
-| Advertising moves from chat to signs or books | Limit writing on signs or in books while leaving normal chat open. |
-| A player exploits villager trades | Pause villager trading while keeping player shops open. |
-| A player disrupts an event in the End | Block entry to the End while keeping the Overworld accessible. |
-| A redstone build repeatedly causes problems | Restrict repeater placement while allowing ordinary building. |
-| A builder breaks other players’ work | Block breaking blocks while allowing placement. |
-| Items go missing from shared chests | Allow deposits while blocking withdrawals. |
-
-For example, a server could handle spawn camping with an hour away from PvP, then seven days away from PvP, then a seven-day ban for a third incident within 30 days. Players could still build and fight mobs during the first two penalties.
