@@ -4,7 +4,7 @@ import Builder from './.vitepress/theme/Builder.vue'
 
 # Configuration examples
 
-Download a configuration for your server setup below, or go directly to the examples for [fixed bans](./fixed-ban), [escalating penalties](./custom-rule) or [chat spam](#spam).
+Download a configuration for your server setup below, or go directly to the examples for [fixed bans](./fixed-ban), [escalating penalties](./custom-rule), [protecting animals](./action-restrictions#apply) or [chat spam](#spam).
 
 A new [single server](./quick-start) can keep the defaults. If you switch databases, [back up and migrate existing records](./migration) first.
 

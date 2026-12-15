@@ -34,7 +34,8 @@ const features = [
   {
     icon: 'settings', en: 'Targeted restrictions', zh: '行为与聊天限制',
     items: [
-      ['action-restrictions', '暂停排位，保留休闲对局', 'Suspend ranked play only'],
+      ['action-restrictions#builder', '生成红石、物品与实体限制规则', 'Build rules for blocks, items and entities'],
+      ['action-restrictions#available', '暂停排位，保留休闲对局', 'Suspend ranked play only'],
       ['restrictions', '单独限制交易与付款', 'Restrict trades and payments'],
       ['restrictions#channels', '按频道禁言', 'Mute selected channels'],
       ['shadow', '隐式禁言与隐藏处罚', 'Use shadow mutes and bans']

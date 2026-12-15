@@ -4,19 +4,96 @@ import ClickRule from './.vitepress/theme/ClickRule.vue'
 
 # Action restrictions
 
-You can stop a player from chopping logs with a wooden axe while still allowing them to strip bark or switch to an iron axe. TitanBans handles Minecraft actions directly. Other plugins can also provide separate permissions for their features.
+To protect animals while letting a player feed and shear them, select **Harming animals**. Select **PvP damage** as well to protect other players. The restriction starts when staff apply the rule to a player.
 
-The restriction is a punishment with a case number. Staff can look up the reason, add a private note and [review an appeal](./appeals) if the rule allows it.
+Each restriction has a case number. Staff can look up the reason, add a private note and [review an appeal](./appeals).
 
-## Restrict an item by mouse button {#clicks}
+## Action rule builder {#builder}
 
-Enter a vanilla material such as `wooden_axe`. Select one or both buttons to block, then choose a target. **Any target** covers air, blocks and entities.
+- **Block an entire activity** with a checkbox. For example, **Dropping items** covers every material.
+- **Limit a specific item** with a category button. To block dropping diamonds alone, leave **Dropping items** unchecked and choose **Items & chests → Drop** with the ID `diamond`.
+- **Combine actions** by choosing a category again. Each selection applies independently for the same duration. Use separate rules if the restrictions should expire at different times.
 
 <ClickRule />
 
-1. Paste the snippet under the existing `rules:` in `config/punishments.yml` on your standalone server or proxy, aligned with `chat-spam:`. Use a unique ID for each new rule.
-2. [Name the menu entry](./ui), [grant rule access](./roles#limits) and run `tb reload` in the console.
-3. Preview with `/punish River tool-misuse`. Substitute your player and rule ID. Check the result before confirming.
+## From the builder to the punishment menu {#apply}
+
+Suppose you want to protect farm animals for 30 minutes after a first offense and for one day from the third offense within 30 days. Players should still be able to feed animals, shear sheep and fight monsters.
+
+1. **Choose the action.** Select **Harming animals**. Leave **Animal interactions** unchecked to allow right-clicks.
+2. **Set the duration.** Keep `30m` for the first step. Choose **Add escalation step**, set **From incident** to `3`, enter `1d` and keep the counting window at `30d`. The first two incidents carry a 30-minute restriction. The third and later incidents carry a one-day restriction. For a fixed penalty, keep only the first step.
+3. **Name the rule.** Open **Rule, menu, scope and appeals**. Use `farm-protection` for the rule ID, **Farm protection** for the menu name, **Gameplay** for the category and **Harming farm animals** for the reason. Keep **Allow appeals** checked to let players [appeal the case](./appeals). Keep the default scope on a standalone server. Networks can target a [server or group](./scopes).
+4. **Copy the two snippets separately.** In the [standalone server or proxy folder](./configuration), paste **Rule** under the existing `rules:` in `config/punishments.yml`, aligned with `chat-spam:`. Switch to **Menu text** and paste it under `rules:` in `locales/network/en_US.yml`. For [other languages](./ui), translate the menu name and reason while keeping the same ID.
+5. **Give staff access.** Check the [role’s allowed rules, scopes and duration limit](./roles#limits). Run `tb reload` in the console. In game, use `/punish River farm-protection`, replacing `River` with the player’s name. The penalty starts when you confirm the preview.
+
+::: details See both snippets for this example
+Under `rules:` in `config/punishments.yml`
+
+```yaml
+  "farm-protection":
+    category: gameplay
+    reason: "Harming farm animals"
+    scope: network
+    appealable: true
+    ladder-window: 30d
+    ladder:
+      1: restrict 30m (actions=[titanbans:animal-damage])
+      3: restrict 1d (actions=[titanbans:animal-damage])
+```
+
+Under `rules:` in `locales/network/en_US.yml`
+
+```yaml
+  "farm-protection":
+    name: "Farm protection"
+    reason: "Harming farm animals"
+```
+:::
+
+**The rule name sets no location boundary.** The example protects animals throughout the selected scope, including outside the farm. Choose a unique rule ID using lowercase letters, digits and hyphens. Keep it when renaming the menu entry to preserve [incident counts](./rules#ladder).
+
+Custom durations accept values such as `1h30m` or `permanent`. The counting window needs a finite duration. In the builder, each step changes the duration of the same actions. To add more restrictions or switch to a ban at a later step, see [the Trade Scams example](#trade).
+
+## Protect animals and players {#damage}
+
+| Selection | Effect | Action ID |
+| --- | --- | --- |
+| Harming animals | Prevent damage to animals while allowing feeding | `titanbans:animal-damage` |
+| PvP damage | Prevent damage to other players while allowing combat with mobs | `titanbans:pvp` |
+| Animal interactions | Block right-clicks with either hand, even empty-handed. Select **Harming animals** separately to prevent attacks | `titanbans:animal-interact` |
+
+Damage restrictions follow the target, including unarmed hits, tool changes and projectiles. They cover entity damage the server attributes to the restricted player. Environmental damage such as falls is unaffected. For ranged PvP alone, leave **PvP damage** unchecked and select **Player combat → Projectiles only**.
+
+Animals include Bukkit animals such as cows, sheep, wolves and cats, plus fish, squid, dolphins and bats. Villagers are separate. Install a backend JAR that supports animal restrictions on each game server before using them.
+
+## Redstone {#redstone}
+
+| Goal | Choose in the builder |
+| --- | --- |
+| Stop players from expanding piston machines | Place → Piston, Sticky piston, Observer |
+| Protect existing wiring | Break → Redstone wire, Repeater, Comparator |
+| Prevent switching levers or changing repeater delays | Right-click → Lever, Repeater |
+
+Placement and breaking use the **block in the world**. Redstone dust becomes `redstone_wire` when placed. In an inventory it is `redstone`. Wall and standing redstone torches also have separate IDs. Add other components such as `birch_button` under **More IDs**.
+
+Right-clicking a lever uses `titanbans:block-interact/lever`. This leaves existing circuits running and still lets players step on pressure plates. To protect the lever itself, add **Break → Lever** as a second action.
+
+## Animals and entities {#animals}
+
+To leave other interactions available, keep **Animal interactions** unchecked and choose **Items on entities**. Selecting wheat stops a player from using wheat on cows and sheep. They can still harvest wheat. Selecting shears prevents right-click shearing while leaving leaf cutting available.
+
+| Held items | Examples of affected interactions |
+| --- | --- |
+| Wheat, carrots, wheat seeds | Using food on cows, pigs or chickens |
+| Bones, raw cod, raw salmon | Using these items on wolves or cats |
+| Leads, name tags | Leashing or naming entities |
+| Empty buckets | Milking cows and other bucket interactions with entities |
+
+**You cannot single out one species.** Wheat generates `titanbans:right-click-entity/wheat`, which applies to every entity. It cannot distinguish feeding from breeding or other right-click uses. Empty hands, left-click attacks and automatic dispensers are unaffected.
+
+## Restrict an item by mouse button {#clicks}
+
+Select **Item clicks** and enter one or more vanilla material IDs, such as `wooden_axe`, separated by commas. Every selected button applies to every selected target. **Any target** covers air, blocks and entities. To block left-clicks on blocks and right-clicks on entities, add two separate actions.
 
 | Block this action | Entry in `actions` |
 | --- | --- |
@@ -27,24 +104,41 @@ Enter a vanilla material such as `wooden_axe`. Select one or both buttons to blo
 
 The check uses the vanilla material in the hand performing the action. Left-clicking an entity covers direct attack damage. Only events received by the server can be cancelled. Players may still see the swing animation, and plugins that ignore cancelled events may still act.
 
-## Other Minecraft actions {#native}
+## Blocks, items and trading {#native}
 
-Combine actions in one step. For example, `1: restrict 1h (actions=[titanbans:block-place/repeater, titanbans:block-place/piston])` prevents placing repeaters and pistons while leaving other blocks available.
+Choose **Blocks** or **Items & chests**, pick an action and enter a vanilla ID. Both `diamond` and `minecraft:diamond` work. Separate multiple IDs with commas. **All materials** applies the selected action to every material.
 
-| Action | ID |
-| --- | --- |
-| Damage players, melee only or projectile only | `titanbans:pvp`, `titanbans:pvp-melee`, `titanbans:pvp-projectile` |
-| Throw or teleport with pearls, start gliding | `titanbans:ender-pearl`, `titanbans:elytra` |
-| Edit signs, edit or sign books, sign books only | `titanbans:sign-write`, `titanbans:book-write`, `titanbans:book-sign` |
-| Trade with villagers and wandering traders | `titanbans:villager-trade` |
-| Enter the End, Nether or a named world | `titanbans:enter-end`, `titanbans:enter-nether`, `titanbans:world/event` |
-| Break, place or right-click a specific block | `titanbans:block-break/diamond_ore`, `titanbans:block-place/piston`, `titanbans:block-interact/lever` |
-| Consume a specific food | `titanbans:item-consume/golden_apple` |
-| Pick up, drop or withdraw a specific item from a physical chest | `titanbans:item-pickup/gold_ingot`, `titanbans:item-drop/diamond`, `titanbans:chest-withdraw/diamond` |
+| Activity | All materials | One material |
+| --- | --- | --- |
+| Breaking blocks | `titanbans:block-break` | `titanbans:block-break/diamond_ore` |
+| Placing blocks | `titanbans:block-place` | `titanbans:block-place/piston` |
+| Right-clicking blocks | Choose a block | `titanbans:block-interact/lever` |
+| Picking up ground items | `titanbans:item-pickup` | `titanbans:item-pickup/gold_ingot` |
+| Dropping items voluntarily | `titanbans:item-drop` | `titanbans:item-drop/diamond` |
+| Taking items from chests | `titanbans:chest-withdraw` | `titanbans:chest-withdraw/diamond` |
+| Eating or drinking | Choose an item | `titanbans:item-consume/golden_apple` |
 
-For breaking, placing, pickup, drop and chest withdrawals, omit the slash and material to restrict all types. Chest deposits remain available. Replace `event` with the exact world name. World restrictions check cross-world teleports and portals. Players already there stay put. On a network, update every backend JAR first.
+**Protect community storage.** Choose **Items & chests → Take from chests** and enter `diamond, emerald`. Players can still deposit items and take other materials. This applies to single and double chests in the world. Barrels, ender chests and plugin storage are separate. Picking up drops from the ground is another action.
+
+**Pause villager trading.** Select **Villager trades** to block trading with villagers and wandering traders (`titanbans:villager-trade`). Plugin shops, auction houses and payments between players have [separate controls](#available).
+
+## Combat, movement and writing {#more}
+
+| Choose in the builder | Effect | Action ID |
+| --- | --- | --- |
+| Player combat → Melee only / Projectiles only | Block the selected type of damage against other players | `titanbans:pvp-melee` / `titanbans:pvp-projectile` |
+| Movement & worlds → Use ender pearls | Block pearl launches and pearl teleports | `titanbans:ender-pearl` |
+| Movement & worlds → Start gliding | Prevent new glides while letting players already gliding land normally | `titanbans:elytra` |
+| Movement & worlds → Enter the Nether / Enter the End | Block travel into the chosen dimension | `titanbans:enter-nether` / `titanbans:enter-end` |
+| Movement & worlds → Enter a named world | Match the exact world name, including case | `titanbans:world/event` |
+| Signs & books → Edit signs | Block writing on new or existing signs | `titanbans:sign-write` |
+| Signs & books → Edit or sign books / Sign books only | Block both changes or allow drafts while preventing signing | `titanbans:book-write` / `titanbans:book-sign` |
+
+Replace `event` with your world name. World restrictions check cross-world teleports and portals. Players already there stay put, and login and respawn locations are unchanged. To disable PvP on an event server while allowing entry, select **PvP damage** and choose that [server as the scope](./scopes).
 
 ## Restrict a permission from another plugin {#available}
+
+Select **Plugin permissions** and enter the LuckPerms nodes the plugin checks, such as `essentials.pay`. Separate multiple nodes with commas. Select **Villager trades** as well to make both restrictions expire with the same case.
 
 Start with the plugin that handles the action. Check its permissions list to see whether it checks the two activities separately. If a single permission controls both, suspending it affects both.
 
@@ -63,7 +157,7 @@ For a complete example, follow [Suspend a payment permission for one day](./rest
 
 ## How can a rule escalate? {#trade}
 
-The built-in **Trade Scams** rule counts incidents over 30 days. When staff select the rule in the [punishment menu](./first-case), they can see which step applies.
+To change which actions apply at each step, edit the rule’s `ladder` in `config/punishments.yml`. The built-in **Trade Scams** rule counts incidents over 30 days. When staff select the rule in the [punishment menu](./first-case), they can see which step applies.
 
 | Incident | Penalty |
 | --- | --- |
@@ -76,6 +170,8 @@ Trading and auction listings require plugins that check the corresponding action
 To give an economy team access to just this rule, [limit its role](./roles#limits) and choose the [servers it covers](./scopes). Set the role’s duration limit with the 30-day step in mind. A staff member with a one-day limit cannot issue that step.
 
 ## What happens when restrictions overlap? {#overlap}
+
+If one case blocks dropping all items and another blocks dropping diamonds, lifting the first lets the player drop other items. The diamond restriction continues until the second case ends.
 
 Suppose one case blocks payments for a day and a second case suspends ranked play for a week. Tomorrow, the player can pay again if they normally have permission. The ranked suspension still has six days left.
 

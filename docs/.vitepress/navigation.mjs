@@ -46,8 +46,14 @@ export const sections = [
   ['处罚范围与限制', 'Scopes & Restrictions',
     ['scopes', '处罚生效范围', 'Server Scopes'],
     ['action-restrictions', '行为限制', 'Action Restrictions', [
+      ['action-restrictions#builder', '行为限制生成器', 'Action Rule Builder'],
+      ['action-restrictions#apply', '添加到处罚菜单', 'Add to the Menu'],
+      ['action-restrictions#damage', '动物保护与 PvP', 'Animals & PvP'],
+      ['action-restrictions#redstone', '红石元件', 'Redstone'],
+      ['action-restrictions#animals', '动物与实体', 'Animals & Entities'],
       ['action-restrictions#clicks', '物品左右键限制', 'Item Clicks'],
-      ['action-restrictions#native', '原版行为列表', 'Minecraft Actions'],
+      ['action-restrictions#native', '方块、物品与交易', 'Blocks, Items & Trading'],
+      ['action-restrictions#more', '战斗、移动与文字', 'Combat, Travel & Writing'],
       ['action-restrictions#available', '插件权限限制', 'Plugin Permissions']
     ]],
     ['restrictions', '聊天、权限与交易', 'Chat, Permissions & Trading'],

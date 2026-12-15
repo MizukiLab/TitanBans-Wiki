@@ -1,3 +1,4 @@
+import './check-actions.mjs'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { articles, sections, flatten } from '../docs/.vitepress/navigation.mjs'

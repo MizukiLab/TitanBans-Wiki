@@ -32,7 +32,8 @@ TitanBans 是一款适用于 Minecraft 单服和群组服的管理插件，可�
 | 处理玩家违规 | [处罚菜单](./first-case)、[账号封禁与解封](./commands#bans)、[IP 封禁](./ip-bans)、[禁言与解除](./commands#mutes)、[警告与踢出](./commands#warnings) |
 | 跟进警告 | [确认时间和待确认警告](./warnings)、[隐藏处罚](./shadow) |
 | 给管理成员授权 | [角色与目标保护](./roles)、[固定封禁](./fixed-ban)、[累进处罚和计数窗口](./custom-rule)、[查询与重置](./commands#ladder) |
-| 限制某项操作 | [暂停排位与多项限制](./action-restrictions)、[分频道禁言](./restrictions#channels)、[隐式禁言](./shadow)、[私聊](./restrictions)、[权限节点与交易行为](./restrictions#permissions)、[生效范围和分组](./scopes) |
+| 设置游戏内限制 | [行为限制生成器](./action-restrictions#builder)、[动物保护与 PvP](./action-restrictions#damage)、[红石元件](./action-restrictions#redstone)、[物品与箱子](./action-restrictions#native)、[世界与文字](./action-restrictions#more) |
+| 限制某项操作 | [暂停排位与多项限制](./action-restrictions#available)、[分频道禁言](./restrictions#channels)、[隐式禁言](./shadow)、[私聊](./restrictions)、[权限节点与交易行为](./restrictions#permissions)、[生效范围和分组](./scopes) |
 | 查案与纠错 | [查询、历史与提醒](./commands#lookup)、[备注与字段](./commands#cases)、[修改、撤销与重算](./cases)、[申诉与回复](./appeals) |
 | 定制玩家界面 | [语言、对话框与 XML](./ui)、[占位符](./placeholders)、[基岩版表单](./geyser) |
 | 部署与维护 | [安装](./installation)、[配置生成器](./builder)、[存储](./databases)、[消息](./messaging)、[状态和重载](./commands#admin)、[迁移](./migration) |

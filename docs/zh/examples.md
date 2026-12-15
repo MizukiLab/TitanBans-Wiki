@@ -4,7 +4,7 @@ import Builder from '../.vitepress/theme/Builder.vue'
 
 # 配置示例
 
-下方提供六套单服和群组服配置，可直接预览或下载。调整服规请看[固定封禁](./fixed-ban)、[累进处罚](./custom-rule)或[刷屏处罚示例](#spam)。
+下方提供六套单服和群组服配置，可直接预览或下载。调整服规请看[固定封禁](./fixed-ban)、[累进处罚](./custom-rule)、[保护牧场动物](./action-restrictions#apply)或[刷屏处罚示例](#spam)。
 
 新装[单服](./quick-start)可以保留默认设置。已有记录的服务器切换数据库前，请先[备份并迁移数据](./migration)。
 

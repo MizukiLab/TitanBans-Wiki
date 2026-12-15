@@ -4,19 +4,96 @@ import ClickRule from '../.vitepress/theme/ClickRule.vue'
 
 # 行为限制
 
-例如，只禁止用木斧左键砍树，右键给原木去皮和使用铁斧都照常。原版行为由 TitanBans 后端直接处理，插件提供的功能还可以通过权限单独限制。
+想保护牧场里的动物，又让玩家继续喂食和剪羊毛？只勾选「禁止伤害动物」即可。要同时保护其他玩家，再勾选「禁止 PvP」。管理成员用这条规则处罚玩家后，限制才会生效。
 
-行为限制和封禁一样，有独立的案件编号。管理成员可以查原因、写内部备注。如果规则允许申诉，玩家还可以[对这条限制提出申诉](./appeals)。
+每次处罚都有案件编号，可以查看原因、写内部备注，也可以[处理申诉](./appeals)。
 
-## 按物品限制左右键 {#clicks}
+## 行为限制生成器 {#builder}
 
-填入手持物品的原版 ID，例如 `wooden_axe`。勾选希望禁止的按键，再选择点击目标。「全部目标」会同时涵盖空气、方块和实体。可以同时勾选左右键。
+- **禁止整类操作**时直接勾选。例如「禁止丢弃物品」适用于所有物品。
+- **只限制特定操作**时点分类按钮。例如只禁丢弃钻石，选择「物品与箱子 → 丢弃」，填入 `diamond`，并取消「禁止丢弃物品」。
+- **同时限制多项操作**时，再点一次分类按钮添加另一项。所有选中项分别生效，共用同一时长。要让两项在不同时间到期，请建两条规则。
 
 <ClickRule />
 
-1. 把生成的片段放到单服或代理的 `config/punishments.yml` 中，放在已有的 `rules:` 下，与 `chat-spam:` 对齐。添加多条规则时，每条使用不同的规则 ID。
-2. 在[语言文件](./ui)里设置菜单名称，并[给相应角色授权](./roles#limits)。在控制台执行 `tb reload`。
-3. 用 `/punish River tool-misuse` 预览。替换玩家名及你改过的规则 ID，核对后再确认。
+## 从生成规则到游戏内使用 {#apply}
+
+以保护牧场为例，第一次禁止伤害动物 30 分钟，30 天内第三次起限制 1 天。玩家还能喂食、剪羊毛和攻击怪物。
+
+1. **选择行为。** 只勾选「禁止伤害动物」。保留「禁止与动物交互」未选中，这样玩家仍能右键动物。
+2. **设置时长。** 第一档保留 `30m`，点「添加累进档位」。第二档从第 `3` 次起，时长填 `1d`，统计周期填 `30d`。前两次都是 30 分钟，第三次及以后都是 1 天。想每次都限制 30 分钟，保留第一档即可。
+3. **填写规则。** 展开「规则、菜单、范围与申诉」，将规则 ID 设为 `farm-protection`，菜单名填「保护牧场」，分类选「游戏行为」，原因填「伤害牧场动物」。保留「允许申诉」即可让玩家[提交申诉](./appeals)。单服保留「单服或全网」。群组服可指定[子服或分组](./scopes)。
+4. **分别复制两个片段。** 在[单服或代理的插件目录](./configuration)里，把「处罚规则」粘贴到 `config/punishments.yml` 已有的 `rules:` 下，与 `chat-spam:` 对齐。再切到「菜单文案」，复制到 `locales/network/zh_CN.yml` 的 `rules:` 下。需要英文菜单时，在 [`en_US.yml`](./ui) 中沿用相同 ID，翻译名称和原因。
+5. **让管理成员使用。** 检查[角色允许的规则、范围和时长](./roles#limits)，在控制台执行 `tb reload`。游戏内输入 `/punish River farm-protection`，把 `River` 换成玩家名。核对预览后确认，处罚才会生效。
+
+::: details 查看这个例子的两个配置片段
+`config/punishments.yml` 的 `rules:` 下
+
+```yaml
+  "farm-protection":
+    category: gameplay
+    reason: "伤害牧场动物"
+    scope: network
+    appealable: true
+    ladder-window: 30d
+    ladder:
+      1: restrict 30m (actions=[titanbans:animal-damage])
+      3: restrict 1d (actions=[titanbans:animal-damage])
+```
+
+`locales/network/zh_CN.yml` 的 `rules:` 下
+
+```yaml
+  "farm-protection":
+    name: "保护牧场"
+    reason: "伤害牧场动物"
+```
+:::
+
+**规则名称不会限制地点。** 上例保护生效范围内的所有动物，在牧场外也有效。规则 ID 请用小写字母、数字和短横线，新增时避免重名。以后改菜单名时保留原 ID，方便[延续违规计数](./rules#ladder)。
+
+自定义时长可以填 `1h30m` 或 `permanent`（永久）。统计周期必须是有限时长。生成器的累进档位改变同一组限制的时长。如果还想在后续档位增加其他限制或改为封禁，可以参考[交易诈骗的阶梯配置](#trade)。
+
+## 禁止伤害动物或玩家 {#damage}
+
+| 选项 | 限制内容 | 行为 ID |
+| --- | --- | --- |
+| 禁止伤害动物 | 禁止对动物造成伤害，仍可右键喂食 | `titanbans:animal-damage` |
+| 禁止 PvP | 禁止伤害其他玩家，仍可打怪 | `titanbans:pvp` |
+| 禁止与动物交互 | 禁止右键动物，包括空手和副手。要同时禁止攻击，请另勾「禁止伤害动物」 | `titanbans:animal-interact` |
+
+伤害限制看受伤的目标，换工具、空手攻击和发射弹射物都适用。只有服务器能归到受罚玩家名下的实体伤害才会被拦截，摔落等环境伤害不受影响。如果只禁远程 PvP，选「玩家战斗 → 仅弹射物」，并保留「禁止 PvP」未勾选。
+
+动物范围包括牛、羊、狼、猫等 Bukkit 认定的动物，以及鱼、鱿鱼、海豚和蝙蝠。村民不在其中。使用新增的动物限制前，单服或每台子服都要安装支持这些行为的后端 JAR。
+
+## 红石元件 {#redstone}
+
+| 想达到的效果 | 在生成器中选择 |
+| --- | --- |
+| 不让玩家扩建活塞装置 | 放置 → 活塞、黏性活塞、侦测器 |
+| 保护已有线路 | 破坏 → 红石线、中继器、比较器 |
+| 不让玩家开关拉杆或调整延迟 | 右键操作 → 拉杆、中继器 |
+
+放置和破坏按**世界里的方块**匹配。地上的红石线是 `redstone_wire`，背包里的红石粉是 `redstone`。墙上的红石火把和落地火把也要分别选。列表里没有的元件可以在「补充 ID」里填，比如 `birch_button`。
+
+右键拉杆对应 `titanbans:block-interact/lever`。它不会阻止玩家踩压力板，也不会停止已有电路。若还要禁止拆掉拉杆，需再加一项「破坏 → 拉杆」。
+
+## 动物与实体 {#animals}
+
+如需保留其他右键操作，不勾选「禁止与动物交互」，改选「用物品右键实体」。比如选「小麦」，玩家无法拿小麦右键牛和羊，仍可以收割小麦。选「剪刀」会影响右键剪羊毛，仍可以用剪刀剪树叶。
+
+| 手持物品 | 会受影响的操作 |
+| --- | --- |
+| 小麦、胡萝卜、小麦种子 | 用对应食物右键牛、猪、鸡等实体 |
+| 骨头、生鳕鱼、生鲑鱼 | 用这些物品右键狼、猫等实体 |
+| 拴绳、命名牌 | 给实体拴绳、改名 |
+| 空桶 | 右键挤奶等实体交互 |
+
+**不能只选某种动物。** 例如小麦会生成 `titanbans:right-click-entity/wheat`，对所有实体生效。它无法区分喂食、繁殖和其他右键用途，也不会阻止空手交互、左键攻击或发射器自动操作。
+
+## 按物品限制左右键 {#clicks}
+
+选择「物品左右键」，填入 `wooden_axe` 之类的原版物品 ID，多个物品用逗号分开。所选按键会应用到每一个目标。「全部目标」包括空气、方块和实体。左键只限方块、右键只限实体时，分两项添加。
 
 | 想限制的操作 | 写入 `actions` 的内容 |
 | --- | --- |
@@ -27,24 +104,41 @@ import ClickRule from '../.vitepress/theme/ClickRule.vue'
 
 这里的物品指实际使用的那只手里的物品，按原版材质匹配。左键点实体针对直接攻击伤害。服务器只能处理收到的事件，客户端挥手动画可能仍会显示。第三方插件如果忽略事件取消，仍可能执行自己的操作。
 
-## 还能单独限制什么？ {#native}
+## 方块、物品与交易 {#native}
 
-同一档可以列出多项操作，例如 `1: restrict 1h (actions=[titanbans:block-place/repeater, titanbans:block-place/piston])`。只限制中继器和活塞的放置，其他方块仍可放置。
+在「方块操作」或「物品与箱子」中选好操作，再填原版 ID。可以用 `diamond` 或 `minecraft:diamond`，多项用逗号分隔。勾选「所有材质」时，限制会覆盖该操作的全部材质。
 
-| 操作 | 行为 ID |
-| --- | --- |
-| 禁止伤害其他玩家，或只限近战、弹射物 | `titanbans:pvp`、`titanbans:pvp-melee`、`titanbans:pvp-projectile` |
-| 投掷末影珍珠及其传送、开始鞘翅滑翔 | `titanbans:ender-pearl`、`titanbans:elytra` |
-| 修改告示牌、编辑或签署书、仅签署书 | `titanbans:sign-write`、`titanbans:book-write`、`titanbans:book-sign` |
-| 和村民或流浪商人交易 | `titanbans:villager-trade` |
-| 跨世界传送进入末地、下界、指定名称的世界 | `titanbans:enter-end`、`titanbans:enter-nether`、`titanbans:world/event` |
-| 破坏、放置、右键操作指定方块 | `titanbans:block-break/diamond_ore`、`titanbans:block-place/piston`、`titanbans:block-interact/lever` |
-| 吃下指定食物 | `titanbans:item-consume/golden_apple` |
-| 拾取、丢弃、从实体箱子取出指定物品 | `titanbans:item-pickup/gold_ingot`、`titanbans:item-drop/diamond`、`titanbans:chest-withdraw/diamond` |
+| 想禁止的操作 | 整类行为 ID | 只限指定材质的例子 |
+| --- | --- | --- |
+| 破坏方块 | `titanbans:block-break` | `titanbans:block-break/diamond_ore` |
+| 放置方块 | `titanbans:block-place` | `titanbans:block-place/piston` |
+| 右键操作方块 | 需指定方块 | `titanbans:block-interact/lever` |
+| 拾取地上物品 | `titanbans:item-pickup` | `titanbans:item-pickup/gold_ingot` |
+| 主动丢弃物品 | `titanbans:item-drop` | `titanbans:item-drop/diamond` |
+| 从箱子取出物品 | `titanbans:chest-withdraw` | `titanbans:chest-withdraw/diamond` |
+| 吃下食物或喝下饮品 | 需指定物品 | `titanbans:item-consume/golden_apple` |
 
-破坏、放置、拾取、丢弃和箱子取出可以省略斜杠和后面的 ID，限制所有材质。箱子取出限制仍允许存入。世界名 `event` 要换成实际名称，限制只检查跨世界传送和传送门，不会把已经在里面的玩家移走。群组服请先更新所有子服的后端 JAR。
+**保护公共仓库。** 选「物品与箱子 → 从箱子取出」，填 `diamond, emerald`。玩家仍可存入物品，也可以拿取其他物品。这项限制适用于放在世界里的单箱和大箱。木桶、末影箱和插件仓库需要另行处理。拾取地上的掉落物是另一项操作。
+
+**暂停村民交易。** 勾选「禁止村民交易」会限制村民和流浪商人的交易界面（`titanbans:villager-trade`）。插件商店、拍卖行和玩家付款需要[单独设置](#available)。
+
+## 战斗、移动与文字 {#more}
+
+| 在生成器中选择 | 限制效果 | 行为 ID |
+| --- | --- | --- |
+| 玩家战斗 → 仅近战 / 仅弹射物 | 只禁止对其他玩家造成对应类型的伤害 | `titanbans:pvp-melee` / `titanbans:pvp-projectile` |
+| 移动与世界 → 使用末影珍珠 | 限制投掷及珍珠传送 | `titanbans:ender-pearl` |
+| 移动与世界 → 开始滑翔 | 不能开始鞘翅滑翔，不会强制正在滑翔的玩家落地 | `titanbans:elytra` |
+| 移动与世界 → 进入下界 / 进入末地 | 限制进入对应维度 | `titanbans:enter-nether` / `titanbans:enter-end` |
+| 移动与世界 → 进入指定世界 | 按实际世界名匹配，区分大小写 | `titanbans:world/event` |
+| 告示牌与书 → 修改告示牌 | 限制新建或修改告示牌上的文字 | `titanbans:sign-write` |
+| 告示牌与书 → 编辑或签署书 / 仅签署书 | 前者拦截编辑和签署，后者允许保存草稿 | `titanbans:book-write` / `titanbans:book-sign` |
+
+「进入指定世界」里的 `event` 要换成世界名称。它限制跨世界传送和传送门，不会把已经在里面的玩家移走，也不会改变登录和重生位置。如果只想在活动服禁止 PvP，请在[生效范围](./scopes)选择该子服，保留玩家进入世界的权限。
 
 ## 通过其他插件的权限限制操作 {#available}
+
+在生成器里选「插件权限」，填入目标插件检查的 LuckPerms 权限节点，例如 `essentials.pay`。多个节点用逗号分开。可以同时勾选「禁止村民交易」，两项会随同一个案件到期。
 
 先查负责这项操作的插件，看它是否给下表左右两项分别设置了权限。如果两项操作共用一个权限，暂停后两项都会受影响。
 
@@ -63,7 +157,7 @@ import ClickRule from '../.vitepress/theme/ClickRule.vue'
 
 ## 同一条规则怎样逐步加重？ {#trade}
 
-以自带的「交易诈骗」规则为例，插件统计最近 30 天内的违规次数。管理成员在[处罚菜单](./first-case)里选中规则后，可以先核对本次处罚。
+要让不同档位限制不同操作，可以直接编辑 `config/punishments.yml` 中对应规则的 `ladder`。以自带的「交易诈骗」规则为例，插件统计最近 30 天内的违规次数。管理成员在[处罚菜单](./first-case)里选中规则后，可以先核对本次处罚。
 
 | 违规次数 | 处罚内容 |
 | --- | --- |
@@ -76,6 +170,8 @@ import ClickRule from '../.vitepress/theme/ClickRule.vue'
 如果经济管理组只负责这一条规则，可以[限制角色可用的规则](./roles#limits)，再指定[负责的子服](./scopes)。分配权限时也要留意时长上限。上限为 1 天的成员无法执行第二档的 30 天限制。
 
 ## 两条限制同时生效，解除一条会怎样？ {#overlap}
+
+例如，一条案件禁止丢弃所有物品，另一条只禁止丢弃钻石。解除第一条后，玩家可以丢弃其他物品，钻石限制会持续到第二条结束。
 
 假设同一天有两条案件，一条暂停付款 1 天，另一条暂停排位 7 天。第二天，玩家原本有的付款权限恢复，排位限制还剩 6 天。
 
