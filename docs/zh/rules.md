@@ -1,3 +1,7 @@
+<script setup>
+import ModerationBuilder from '../.vitepress/theme/ModerationBuilder.vue'
+</script>
+
 # 固定处罚与累进处罚
 
 管理人员在 `/punish` 里选中一条服规后，TitanBans 会按服主设好的标准给出处罚。[角色](./roles)决定谁可以使用这条规则。默认服规可以直接用。
@@ -60,3 +64,31 @@ titanbans ladder status River chat-spam
 ```
 
 [查看另外两套刷屏处罚示例](./examples#spam)。
+
+## 累进处罚生成器 {#builder}
+
+以发布广告为例，第一次警告，第二次禁公共聊天，第三次连私聊一起禁，第四次起封禁。次数可以跳号，插件沿用已达到的最高一档。想固定处罚就只留第一档。限制物品、排位或交易时请用[行为限制生成器](./action-restrictions#builder)。
+
+<ModerationBuilder mode="ladder" />
+
+`channels=["public", "private"]` 只改变该档的禁言频道。请在各服[映射私聊命令](./restrictions#channels)。保存规则并[设置菜单名及授权](./custom-rule)，执行 `tb reload`，再用 `/tb ladder show advertising` 查看。改了 ID 时替换命令里的 ID。
+
+### 每一档都能用不同理由吗？ {#step-options}
+
+可以。留空时沿用规则原因。若第二档设置了独立原因，可在 `locales/network/zh_CN.yml` 已有的 `rules:` 下为该档提供翻译。`step-reasons` 的数字与该档开始次数一致。
+
+
+```yaml
+  advertising:
+    name: "发布广告"
+    reason: "宣传其他服务器"
+    step-reasons:
+      2: "重复发布广告"
+```
+
+下列两行是手写 `ladder:` 档位的示例。第二档附带可用于[通知模板](./placeholders)的 `meta:headline`，第四档让在线玩家收到局部封禁时断开连接。保留包含冒号和空格的整行值外侧的单引号。私密信息请写入内部备注。
+
+```yaml
+      2: 'mute 1h (channels=[public], reason="Repeated advertising", meta={headline: "Chat paused"})'
+      4: ban 7d (eviction=disconnect)
+```

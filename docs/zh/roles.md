@@ -1,3 +1,7 @@
+<script setup>
+import ModerationBuilder from '../.vitepress/theme/ModerationBuilder.vue'
+</script>
+
 # 角色与权限
 
 角色决定成员能使用哪些规则、能否直接处罚玩家，以及最长能罚多久。通过 LuckPerms 分配内置角色即可使用，无需修改配置。
@@ -89,3 +93,24 @@
 授予了角色却不能处罚时，依次检查目标等级、`allowed-rules`、时长上限、作用域和[动作权限](./commands)。
 
 :::
+
+## 角色生成器 {#builder}
+
+想让巡查员处理聊天问题，但不能直接指定封禁时长？下方会创建一个独立角色，可以查询玩家并执行允许的服规。默认的 `chat-*` 匹配 `chat-spam` 和今后所有以 `chat-` 开头的规则。只想允许一条就填完整 ID。多项用逗号分隔。
+
+<ModerationBuilder mode="role" />
+
+保存后运行 `tb reload`，再按[授权步骤](#grant)授予权限。默认示例在单服控制台执行 `lp user Alex permission set titanbans.role.patrol true`。若填了自定义 `permission`，请使用生成的节点。不要给成员同时分配两个互不继承的角色。
+
+### 规则与管理范围怎样配合？ {#selectors}
+
+| 需求 | 在生成器中填写 |
+| --- | --- |
+| 除作弊外可处理所有规则 | 允许使用的规则填 `*`，排除的规则填 `cheating` |
+| 只管指定生存子服 | 允许的范围填 `server:survival-*`，排除的范围填 `server:survival-2` |
+| 按整个生存组处罚 | 允许的范围填 `group:survival`，对应规则也选这个分组 |
+| 管理任意单个子服 | 填 `server:*`。要执行全网规则还需要 `network` |
+
+`allowed-rules.exclude` 优先于允许列表。使用具体规则名时，规则必须已存在。手写带星号的选择器时请加引号。分组授权只匹配该分组，想单独管理组内某台服务器还要列出对应的 `server:` 选择器。`limits.scopes.exclude` 排除了某台服务器后，覆盖它的分组和全网处罚也会被拒绝。排除一个组会同时排除它的成员。
+
+`protected: true` 会要求额外确认，目标层级限制仍然生效。`max-duration: unlimited` 取消临时处罚上限，永久处罚还需 `allow-permanent: true`。这个角色没有继承其他角色的权限。若给现有高级角色排除某条服规，请同时核对其直接处罚权限。

@@ -1,3 +1,5 @@
+import { blocks, items, consumables } from './materials.mjs'
+
 // The first entry is the default when the user switches a row to a different group.
 export const groups = {
   clicks: ['Item clicks', '物品左右键', 'tool-misuse', 'Tool misuse', '违规使用工具'],
@@ -74,7 +76,13 @@ export const animalItems = [
 ]
 const examples = {
   clicks: 'wooden_axe', blocks: 'diamond_ore', inventory: 'diamond',
-  permissions: 'essentials.pay', travel: 'event'
+  permissions: 'essentials.pay'
+}
+export function changeOperation(row, next) {
+  if (row.group === 'travel') row.value = next === 'world' ? 'event' : ''
+  if (next === 'item-consume' && row.value === examples.inventory) row.value = 'golden_apple'
+  row.operation = next
+  row.all = false
 }
 export function newRow(group) {
   return {
@@ -93,7 +101,7 @@ export function rowEntries(row, t) {
   if (group === 'quick') return { actions: [native(operation)] }
   if (group === 'permissions') {
     const nodes = value.trim().split(/[\s,，]+/u)
-    if (!nodes.every(node => /^[a-zA-Z0-9_*-]+(?:\.[a-zA-Z0-9_*-]+)*$/.test(node) && node.length <= 256))
+    if (!nodes.every(node => /^(?:\*|[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)*(?:\.\*)?)$/.test(node) && node.length <= 256))
       return { error: t('Enter permission nodes such as essentials.pay.', '请填写权限节点，例如 essentials.pay。') }
     return { nodes }
   }
@@ -113,6 +121,14 @@ export function rowEntries(row, t) {
     return { error: t('Choose a material or enter a Minecraft ID.', '请选择材质或输入原版 ID。') }
   if (['redstone', 'blocks'].includes(group) && materials.includes('redstone'))
     return { error: t('Use redstone_wire for placed dust.', '地上的红石粉请填 redstone_wire。') }
+  const block = group === 'redstone' || group === 'blocks'
+  const invalid = materials.find(id => !(block ? blocks : items).has(id))
+  if (invalid) return { error: block ? t('Unknown block ID · ', '未知方块 ID · ') + invalid
+    : t('Unknown item ID · ', '未知物品 ID · ') + invalid }
+  if (operation === 'item-consume') {
+    const inedible = materials.find(id => !consumables.has(id))
+    if (inedible) return { error: t('Choose vanilla food or drink instead of ', '请填写原版食物或饮品，无法食用 ') + inedible }
+  }
   if (group === 'clicks') {
     if (!row.buttons.length || !row.targets.length)
       return { error: t('Select a button and a target.', '至少选择一个按键和一个目标。') }
@@ -124,8 +140,17 @@ export function rowEntries(row, t) {
   return { actions: materials.map(id => native(prefix + '/' + id)) }
 }
 
-const units = { ms: 1, s: 1000, m: 60000, h: 3600000, d: 86400000, w: 604800000 }
-function validDuration(value) {
+function covered(id, actions) {
+  const [base, item] = id.split('/')
+  if (item && actions.has(base)) return true
+  if (item && /-click-(air|block|entity)$/.test(base))
+    return actions.has(base.replace(/-(air|block|entity)$/, '') + '/' + item)
+  if (base === 'titanbans:pvp-melee' || base === 'titanbans:pvp-projectile') return actions.has('titanbans:pvp')
+  return base === 'titanbans:book-sign' && actions.has('titanbans:book-write')
+}
+
+export const units = { ms: 1, s: 1000, m: 60000, h: 3600000, d: 86400000, w: 604800000 }
+export function validDuration(value) {
   if (!/^(?:[1-9]\d*(?:ms|[smhdw]))+$/.test(value)) return false
   let total = 0
   for (const [, amount, unit] of value.matchAll(/(\d+)(ms|[smhdw])/g)) total += Number(amount) * units[unit]
@@ -155,6 +180,7 @@ export function buildRule(settings, rows, steps, t) {
     entries.actions?.forEach(action => actions.add(action))
     entries.nodes?.forEach(node => nodes.add(node))
   }
+  const overlaps = [...actions].some(id => covered(id, actions))
   const count = actions.size + nodes.size
   if (!count || count > 128)
     return { error: t('Choose between 1 and 128 actions and permissions combined.', '行为与权限合计应为 1 至 128 项。') }
@@ -179,6 +205,6 @@ export function buildRule(settings, rows, steps, t) {
     '    appealable: ' + appealable]
   if (steps.length > 1) rule.push('    ladder-window: ' + window)
   rule.push('    ladder:', ...ladder)
-  return { count, rule: rule.join('\n'),
+  return { count, overlaps, rule: rule.join('\n'),
     labels: [key, '    name: ' + quote(name), '    reason: ' + quote(reason)].join('\n') }
 }

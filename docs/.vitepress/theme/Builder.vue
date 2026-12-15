@@ -29,7 +29,7 @@ async function copy(name, text) {
   <div class="builder">
     <label v-if="!preset">{{ t('Where do players connect?', '玩家从哪里进入服务器？') }}
       <select v-model="platform">
-        <option value="single">{{ t('One Paper or Folia server', '一台 Paper 或 Folia 单服') }}</option>
+        <option value="single">{{ t('One Spigot, Paper or Folia server', '一台 Spigot、Paper 或 Folia 单服') }}</option>
         <option>Velocity</option><option>BungeeCord</option>
       </select>
     </label>
@@ -61,7 +61,7 @@ async function copy(name, text) {
       </details>
     </template>
     <section v-for="(text, name) in config.files" :key="name">
-      <strong>{{ name === 'node.yml' ? platform : network ? t('Each game server','每台子服') : 'Paper / Folia' }}</strong>
+      <strong>{{ name === 'node.yml' ? platform : network ? t('Each game server','每台子服') : 'Spigot / Paper / Folia' }}</strong>
       <div>plugins/{{ name === 'server.yml' ? 'TitanBansBukkit' : platform === 'Velocity' ? 'titanbans' : 'TitanBans' }}/{{ name }}</div>
       <a :href="'data:text/plain;charset=utf-8,' + encodeURIComponent(text)" :download="name">{{ t('Download','下载') }} {{ name }}</a>
       <button type="button" @click="copy(name, text)">{{ t('Copy','复制') }}</button>

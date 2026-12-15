@@ -13,6 +13,7 @@ export const sections = [
     ['geyser', '间歇泉与基岩版玩家', 'Geyser & Floodgate']],
   ['角色与服规', 'Staff & Rules',
     ['roles', '角色与权限', 'Staff Roles', [
+      ['roles#builder', '角色生成器', 'Staff Role Builder'],
       ['roles#grant', '授予角色', 'Assign Roles'],
       ['roles#limits', '限制可用规则', 'Limit Rules'],
       ['roles#actions', '权限对照表', 'Role Actions']
@@ -20,6 +21,7 @@ export const sections = [
     ['rules', '处罚规则', 'Punishment Rules', [
       ['rules#defaults', '内置规则', 'Default Rules'],
       ['rules#ladder', '违规次数与时长', 'Repeat Offenses'],
+      ['rules#builder', '累进处罚生成器', 'Escalation Builder'],
       ['rules#edit', '修改规则', 'Edit a Rule']
     ]],
     ['fixed-ban', '示例 · 固定封禁', 'Fixed Bans'],
@@ -60,12 +62,12 @@ export const sections = [
     ['ip-bans', 'IP 封禁', 'IP Bans'],
     ['shadow', '隐藏处罚', 'Shadow Punishments']],
   ['配置', 'Configuration',
-    ['configuration', '配置文件与重载', 'Files & Reloads'],
+    ['configuration', '配置文件与重载', 'Files & Reloads', [['configuration#advanced', '高级设置', 'Advanced Settings']]],
     ['examples', '配置示例', 'Configuration Examples'],
     ['builder', '配置生成器', 'Configuration Builder'],
     ['databases', '数据库', 'Storage'],
     ['messaging', '消息通信', 'Messaging'],
-    ['ui', '语言与界面', 'Messages & Menus'],
+    ['ui', '语言与界面', 'Messages & Menus', [['ui#notifications', '通知生成器', 'Notification Builder']]],
     ['placeholders', '占位符', 'Placeholders'],
     ['migration', '备份、升级与迁移', 'Backup & Migration']],
   ['帮助与支持', 'Support',

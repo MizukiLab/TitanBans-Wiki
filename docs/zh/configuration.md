@@ -26,3 +26,14 @@
 ## 安全地更新配置
 
 先备份，再修改一类设置。YAML 用空格缩进，每个顶层键只出现一次。运行 `titanbans reload` 可更新规则、角色和消息。更改 `node.yml` 或 `server.yml` 后需重启。
+
+## 高级设置 {#advanced}
+
+| 配置项 | 默认值 | 何时调整 |
+| --- | --- | --- |
+| `login.database-failure-policy` | `deny` | 仅单服的 `server.yml`。登录时查不到处罚数据默认拒绝登录。`allow` 允许玩家在检查失败时进入，可能暂时无法执行限制 |
+| `workers.storage` | `2` | 游戏服的 `server.yml` 或代理的 `node.yml` 中执行存储任务的线程数。通常保留默认值 |
+| `timing.expiry-interval` | `30s` | 单服的 `server.yml` 或代理的 `node.yml` 中处理到期事件与通知的周期。缩短周期会增加查询频率，不会改变案件截止时间 |
+| `defaults.online-ban-action` | `move-to-fallback` | 在 `config/punishments.yml` 中设置局部封禁后的处理方式。默认按 `fallback-servers` 顺序尝试转移，改成 `disconnect` 则断开连接 |
+
+全网封禁始终断开连接。可以在[单个封禁档位](./rules#step-options)使用 `eviction=disconnect` 或 `eviction=move-to-fallback` 覆盖默认值。调整处罚规则用 `tb reload`，更改启动配置需要重启对应节点。

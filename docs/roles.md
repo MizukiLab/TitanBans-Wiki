@@ -1,3 +1,7 @@
+<script setup>
+import ModerationBuilder from './.vitepress/theme/ModerationBuilder.vue'
+</script>
+
 # Staff roles and permissions
 
 A role determines which rules a staff member can use, whether they can issue penalties directly, and how long those penalties can last. Assign a built-in role through LuckPerms to get started.
@@ -89,3 +93,24 @@ The highest role in one inheritance chain wins. Unrelated roles conflict and giv
 If an action still fails, check the target rank, `allowed-rules`, duration limit, scopes and [action permissions](./commands).
 
 :::
+
+## Staff role builder {#builder}
+
+Give a patrol team player lookup and access to selected rules without direct ban commands. The example creates a standalone role. Its default `chat-*` includes `chat-spam` and any future rule starting with `chat-`. Enter an exact ID for just one rule. Separate entries with commas.
+
+<ModerationBuilder mode="role" />
+
+Save, run `tb reload` and [grant the role](#grant). With the defaults, use `lp user Alex permission set titanbans.role.patrol true` in the standalone console. If you set a custom `permission`, grant that node instead. Avoid granting two unrelated roles to the same person.
+
+### Combining rules and scopes {#selectors}
+
+| Goal | Builder settings |
+| --- | --- |
+| Allow every rule except cheating | Include `*` and exclude `cheating` |
+| Manage selected survival servers | Include `server:survival-*` and exclude `server:survival-2` |
+| Issue penalties for the entire survival group | Include `group:survival` and give the rule that same scope |
+| Manage any individual backend | Include `server:*`. Network-wide rules require `network` |
+
+`allowed-rules.exclude` takes precedence. Exact rule IDs must already exist. Quote wildcard selectors when editing YAML by hand. A group grant covers that group as a whole. To act on individual members, also include the relevant `server:` selectors. A server listed under `limits.scopes.exclude` also prevents issuing penalties for its parent groups or the whole network. Excluding a group excludes its members.
+
+`protected: true` requires extra confirmation. Target rank checks still apply. Setting `max-duration: unlimited` removes the temporary duration cap. Permanent penalties also require `allow-permanent: true`. This role has no parent. When excluding a rule from an existing senior role, review its direct command permissions too.

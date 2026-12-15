@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { useData } from 'vitepress'
-import { animalItems, buildRule, buttons, components, groups, newRow, operations, quickActions, supportsAll, targets } from './actionRules.mjs'
+import { animalItems, buildRule, buttons, changeOperation, components, groups, newRow, operations, quickActions, supportsAll, targets } from './actionRules.mjs'
 
 const { lang } = useData()
 const t = (english, chinese) => lang.value === 'zh-CN' ? chinese : english
@@ -40,7 +40,7 @@ const summary = computed(() => {
   for (const row of rows.value) {
     const options = row.group === 'redstone' ? components : animalItems
     const items = row.items.map(key => options.find(([id]) => key === id)).map(([, en, zh]) => t(en, zh))
-    if (row.value) items.push(row.value)
+    if (row.value && (row.group !== 'travel' || row.operation === 'world')) items.push(row.value)
     const values = row.all ? t('all materials', '全部材质') : items.join(t(', ', '、'))
     if (row.group === 'clicks') {
       const list = (choices, keys) => choices.filter(([id]) => keys.includes(id)).map(([, en, zh]) => t(en, zh)).join(' / ')
@@ -58,8 +58,6 @@ const scopeText = computed(() => {
   if (scope === 'network') return t('Whole server or network', '单服或全网')
   return (scope === 'server' ? t('Server ', '子服 ') : t('Group ', '分组 ')) + scopeId
 })
-const overlaps = computed(() => rows.value.some(row =>
-  selected.value.includes(row.operation) || (row.group === 'combat' && selected.value.includes('pvp'))))
 const output = ref('rule')
 const feedback = ref('')
 const filename = computed(() => output.value === 'rule'
@@ -121,7 +119,7 @@ function fieldLabel(row) {
           </select>
         </label>
         <label v-if="operations[row.group]">{{ t('Block this action', '禁止操作') }}
-          <select v-model="row.operation" @change="row.all = false">
+          <select :value="row.operation" @change="changeOperation(row, $event.target.value)">
             <option v-for="[op, en, zh] in operations[row.group]" :key="op" :value="op">{{ t(en, zh) }}</option>
           </select>
         </label>
@@ -184,7 +182,7 @@ function fieldLabel(row) {
     <div v-if="combined.length" class="review">
       <div class="subtitle">{{ scopeText }} · {{ steps.map(s => (steps.length > 1 ? t('From #', '第 ') + s.at + t(' → ', ' 次起 ') : '') + s.duration).join(' / ') }}</div>
       <div v-for="label in summary" :key="label">{{ label }}</div>
-      <div v-if="overlaps" class="notice">{{ t('A broader selection also applies. Uncheck it above to restrict only the specific action.', '上方已勾选整类限制，具体选项不会缩小范围。若只想限制指定操作，请取消对应的整类勾选。') }}</div>
+      <div v-if="result.overlaps" class="notice">{{ t('A broader selection also applies. Remove it to restrict only the specific action.', '已选整类限制，具体选项不会缩小范围。若只想限制指定操作，请移除对应的整类限制。') }}</div>
     </div>
     <details>
       <summary>{{ t('Rule, menu, scope and appeals', '规则、菜单、范围与申诉') }} · {{ settings.id }}</summary>
@@ -193,9 +191,9 @@ function fieldLabel(row) {
         <label>{{ t('Menu name', '菜单名称') }}<input v-model="settings.name"></label>
         <label>{{ t('Menu category', '菜单分类') }}
           <select v-model="settings.category">
-            <option value="gameplay">{{ t('Gameplay', '游戏行为') }}</option>
+            <option value="gameplay">{{ t('Gameplay', '游戏玩法') }}</option>
             <option value="conduct">{{ t('Conduct', '行为规范') }}</option>
-            <option value="economy">{{ t('Economy', '经济') }}</option>
+            <option value="economy">{{ t('Economy', '经济交易') }}</option>
           </select>
         </label>
       </div>

@@ -26,3 +26,14 @@ On a network, edit the rules once on the proxy. Each game server has its own `pl
 ## Apply a change
 
 Back up first and change one section at a time. Indent YAML with spaces and use each top-level key once. Run `titanbans reload` for rules, roles and messages. Restart after editing `node.yml` or `server.yml`.
+
+## Advanced settings {#advanced}
+
+| Setting | Default | When to change it |
+| --- | --- | --- |
+| `login.database-failure-policy` | `deny` | Standalone `server.yml` only. Reject logins if the database check fails. Choosing `allow` admits players during failures and may temporarily leave restrictions unenforced |
+| `workers.storage` | `2` | Storage threads in the game server’s `server.yml` or proxy’s `node.yml`. Keep the default for most installations |
+| `timing.expiry-interval` | `30s` | Expiry event and notification interval in standalone `server.yml` or proxy `node.yml`. A shorter interval increases database queries. The case end time stays the same |
+| `defaults.online-ban-action` | `move-to-fallback` | For scoped bans, `config/punishments.yml` defaults to trying `fallback-servers` in order. Choose `disconnect` to disconnect immediately |
+
+Network bans always disconnect. Use `eviction=disconnect` or `eviction=move-to-fallback` on an [individual ban step](./rules#step-options) to override the default. Run `tb reload` for rule changes and restart each affected node for startup settings.

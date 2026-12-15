@@ -26,3 +26,9 @@ For a case with code `7AB2CDE`, the player sees `#7AB2CDE`. The `#` is ordinary 
 ## Can I display my own fields?
 
 A field like `meta:headline` reads a custom value [saved on the case](./cases). Use only public information. `meta:notes` is private and rejected in XML. Reload [message changes](./ui) with `tb reload`.
+
+## Read raw case values {#fields}
+
+Run `/tb case 7AB2CDE get case:status` with the actual case code. Timed penalties use `active` or `expired`. Permanent penalties use `permanent`. Revoked and voided cases use `revoked` and `voided`. Warnings and kicks use `recorded` with a `case:duration` of `once`.
+
+Use `case:actor` for the issuer, `case:kind` for the penalty type, `case:id` for the internal ID and `case:locale` for the viewer’s language. The command checks shadow status, pending appeals and final denials when reading `case:appealable`. In notifications the same field reflects case and rule eligibility. Submitting an appeal also checks appeal history.

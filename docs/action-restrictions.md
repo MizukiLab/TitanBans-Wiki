@@ -14,6 +14,8 @@ Each restriction has a case number. Staff can look up the reason, add a private 
 - **Limit a specific item** with a category button. To block dropping diamonds alone, leave **Dropping items** unchecked and choose **Items & chests → Drop** with the ID `diamond`.
 - **Combine actions** by choosing a category again. Each selection applies independently for the same duration. Use separate rules if the restrictions should expire at different times.
 
+The builder checks vanilla item, block and food IDs. Choose materials available on your server. After expanding combinations, each step can contain up to 128 actions and permission nodes in total.
+
 <ClickRule />
 
 ## From the builder to the punishment menu {#apply}
@@ -118,7 +120,7 @@ Choose **Blocks** or **Items & chests**, pick an action and enter a vanilla ID. 
 | Taking items from chests | `titanbans:chest-withdraw` | `titanbans:chest-withdraw/diamond` |
 | Eating or drinking | Choose an item | `titanbans:item-consume/golden_apple` |
 
-**Protect community storage.** Choose **Items & chests → Take from chests** and enter `diamond, emerald`. Players can still deposit items and take other materials. This applies to single and double chests in the world. Barrels, ender chests and plugin storage are separate. Picking up drops from the ground is another action.
+**Protect community storage.** Choose **Items & chests → Take from chests** and enter `diamond, emerald`. Players can still deposit items and take other materials. This applies to single and double chests in the world. Barrels, ender chests and plugin storage are separate. A double-click that could collect restricted items from the chest is cancelled. If the chest has no matching stacks, you can still combine stacks in your own inventory. Ground pickups are separate.
 
 **Pause villager trading.** Select **Villager trades** to block trading with villagers and wandering traders (`titanbans:villager-trade`). Plugin shops, auction houses and payments between players have [separate controls](#available).
 

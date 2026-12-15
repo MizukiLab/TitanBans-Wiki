@@ -1,3 +1,7 @@
+<script setup>
+import ModerationBuilder from './.vitepress/theme/ModerationBuilder.vue'
+</script>
+
 # Fixed and escalating penalties
 
 When staff select a rule in `/punish`, TitanBans uses the penalty you set for that violation. A [role](./roles) controls who can use the rule. The default rules are ready to use.
@@ -60,3 +64,31 @@ titanbans ladder status River chat-spam
 ```
 
 [Compare two more chat spam penalties](./examples#spam).
+
+## Escalation builder {#builder}
+
+For advertising, start with a warning, mute public chat next, include private messages on the third incident and ban from the fourth. You can skip counts. The highest threshold reached applies. Keep just one step for a fixed penalty. For items, ranked play or trades, use the [action rule builder](./action-restrictions#builder).
+
+<ModerationBuilder mode="ladder" />
+
+`channels=["public", "private"]` overrides the mute channels for that step. [Map private commands](./restrictions#channels) on each server. Save, [set a menu name and grant access](./custom-rule), then run `tb reload`. View the ladder with `/tb ladder show advertising`, using your own rule ID.
+
+### Can each step give a different reason? {#step-options}
+
+Yes. Leave a step reason blank to use the rule reason. When step two has its own reason, add a translation under the existing `rules:` in `locales/network/en_US.yml`. The number in `step-reasons` matches the starting incident count.
+
+
+```yaml
+  advertising:
+    name: "Advertising"
+    reason: "Advertising another server"
+    step-reasons:
+      2: "Repeated advertising"
+```
+
+These two example lines go under `ladder:`. The second step supplies a `meta:headline` for [notifications](./placeholders). The fourth disconnects an online player for a scoped ban. Keep the outer single quotes around a value containing a colon followed by a space. Put confidential information in private notes.
+
+```yaml
+      2: 'mute 1h (channels=[public], reason="Repeated advertising", meta={headline: "Chat paused"})'
+      4: ban 7d (eviction=disconnect)
+```

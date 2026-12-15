@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
-import { buildRule, newRow, quickActions, rowEntries } from '../docs/.vitepress/theme/actionRules.mjs'
+import { buildRule, changeOperation, newRow, quickActions, rowEntries } from '../docs/.vitepress/theme/actionRules.mjs'
+import { events, notificationSnippet, roleSnippet, ladderSnippet } from '../docs/.vitepress/theme/moderation.mjs'
+import { items } from '../docs/.vitepress/theme/materials.mjs'
 
 const t = en => en
 const settings = {
@@ -32,6 +34,35 @@ assert.match(combo.rule, /nodes=\["essentials.pay"\]/)
 const clicks = { ...newRow('clicks'), value: 'minecraft:wooden_axe, stick', buttons: ['left', 'right'], targets: ['air', 'block'] }
 assert.equal(build([clicks]).count, 8)
 assert.ok(build([{ ...clicks, buttons: [] }]).error)
-assert.ok(build([{ ...clicks, value: Array.from({ length: 33 }, (_, i) => 'id' + i).join(',') }]).error)
+assert.equal(build([{ ...clicks, value: [...items].slice(0,32).join(',') }]).count, 128)
+assert.ok(build([{ ...clicks, value: [...items].slice(0,33).join(',') }]).error)
 assert.equal(build([{ ...newRow('blocks'), all: true }]).count, 1)
-console.log('Verified action rule builder selections, limits and YAML fragments')
+const travel = newRow('travel')
+changeOperation(travel, 'world')
+travel.value = 'Skyland'
+changeOperation(travel, 'elytra')
+assert.equal(travel.value, '')
+assert.doesNotMatch(build([travel]).rule, /Skyland/)
+const food = newRow('inventory')
+changeOperation(food, 'item-consume')
+assert.match(build([food]).rule, /item-consume\/golden_apple/)
+for (const value of ['diamond', 'not_a_material', 'air', 'cod_bucket'])
+  assert.ok(build([{ ...food, value }]).error)
+assert.ok(build([{ ...clicks, value: 'redstone_wire' }]).error)
+assert.ok(build([{ ...newRow('blocks'), value: 'wooden_axe' }]).error)
+assert.ok(build([{ ...newRow('blocks'), all: true }, { ...redstone, operation: 'block-break' }]).overlaps)
+assert.ok(build([clicks, { ...clicks, targets: ['any'] }]).overlaps)
+assert.ok(build([quick('pvp'), { ...newRow('combat'), operation: 'pvp-melee' }]).overlaps)
+assert.ok(!build([quick('animal-damage'), quick('animal-interact')]).overlaps)
+for (const [event] of events) {
+  const result = notificationSnippet({ event, title: '<test&>', reason: true }, t)
+  assert.ok(result.text.includes('&lt;test&amp;&gt;'))
+  assert.ok(result.text.includes('audience="' + (event === 'on-deny' ? 'subject' : 'staff') + '"'))
+}
+const role = { id: 'patrol', include: 'chat-*', exclude: 'abuse', scopes: 'server:survival-*', exceptions: 'server:survival-2', permission: '', limit: '1d', permanent: false, protected: true }
+assert.match(roleSnippet(role, t).text, /titanbans\.role\.patrol/)
+assert.ok(roleSnippet({ ...role, exceptions: 'network' }, t).error)
+const rule = { id: 'advertising', window: '30d', reason: 'Ads', steps: [{ at: 1, kind: 'mute', duration: '30m', channels: 'public, private', reason: "Don't spam" }] }
+assert.match(ladderSnippet(rule, t).text, /Don''t spam/)
+assert.ok(ladderSnippet({ ...rule, steps: [...rule.steps, ...rule.steps] }, t).error)
+console.log('Verified action restrictions, roles, ladders and notifications')
