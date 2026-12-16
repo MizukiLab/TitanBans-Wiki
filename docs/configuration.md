@@ -31,7 +31,7 @@ Back up first and change one section at a time. Indent YAML with spaces and use 
 
 | Setting | Default | When to change it |
 | --- | --- | --- |
-| `login.database-failure-policy` | `deny` | Standalone `server.yml` only. Reject logins if the database check fails. Choosing `allow` admits players during failures and may temporarily leave restrictions unenforced |
+| `login.database-failure-policy` | `deny` | Set this in the standalone server’s `server.yml` or the proxy’s `node.yml` and restart. If a ban check fails, new logins are refused even on upgrades with no policy set. Choosing `allow` may admit banned players during outages. Velocity checks again on transfers and by default keeps the player on the current server if the check fails. BungeeCord uses cached restrictions for transfers. |
 | `workers.storage` | `2` | Storage threads in the game server’s `server.yml` or proxy’s `node.yml`. Keep the default for most installations |
 | `timing.expiry-interval` | `30s` | Expiry event and notification interval in standalone `server.yml` or proxy `node.yml`. A shorter interval increases database queries. The case end time stays the same |
 | `defaults.online-ban-action` | `move-to-fallback` | For scoped bans, `config/punishments.yml` defaults to trying `fallback-servers` in order. Choose `disconnect` to disconnect immediately |

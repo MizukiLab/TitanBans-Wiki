@@ -44,6 +44,8 @@ By default, a moderator can act on a regular player or a helper. They cannot pun
 
 Use [scopes](./scopes) to limit a team to specific servers. For example, give a Survival team access to `group:survival` and use rules with that same scope.
 
+Case alerts respect these limits too. Staff assigned only to Survival receive no alerts about cases outside their scope, including hidden cases.
+
 ## What do the permission names mean? {#actions}
 
 Grant the **role node** in LuckPerms. The actions below belong inside `roles.yml`. They describe the bundled defaults.

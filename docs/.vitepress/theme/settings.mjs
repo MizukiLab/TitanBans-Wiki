@@ -1,4 +1,6 @@
-export function settings(platform, store, transport) {
+export function settings(platform, store, transport, policy = 'deny') {
+  if (!['deny', 'allow'].includes(policy)) throw new RangeError('Unknown login policy')
+  const login = 'login:\n  database-failure-policy: ' + policy + '\n'
   const network = platform !== 'single'
   const variables = {}
   function env(key, hint) {
@@ -39,8 +41,8 @@ commands:
     reply: private
 `
   const files = {}
-  if (network) files['node.yml'] = shared + host
+  if (network) files['node.yml'] = shared + login + host
   files['server.yml'] = network ? 'mode: network\n' + shared + chat
-    : 'mode: standalone\n' + shared + 'login:\n  database-failure-policy: deny\n' + host + chat
+    : 'mode: standalone\n' + shared + login + host + chat
   return { variables, files }
 }

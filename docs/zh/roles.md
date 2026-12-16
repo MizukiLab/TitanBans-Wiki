@@ -44,6 +44,8 @@ import ModerationBuilder from '../.vitepress/theme/ModerationBuilder.vue'
 
 还可以用[生效范围](./scopes)限制管理区域。例如，生存服管理组只授予 `group:survival` 范围，使用的规则也要设为相同范围。
 
+案件提醒也遵守角色的范围设置。只负责生存服的管理员不会收到其他范围的案件提醒，隐藏案件也一样。
+
 ## 权限名称分别代表什么？ {#actions}
 
 在 LuckPerms 中给玩家授予**角色节点**。下表中的动作写在 `roles.yml` 内，表格按默认配置整理。

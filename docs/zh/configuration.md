@@ -31,7 +31,7 @@
 
 | 配置项 | 默认值 | 何时调整 |
 | --- | --- | --- |
-| `login.database-failure-policy` | `deny` | 仅单服的 `server.yml`。登录时查不到处罚数据默认拒绝登录。`allow` 允许玩家在检查失败时进入，可能暂时无法执行限制 |
+| `login.database-failure-policy` | `deny` | 单服改 `server.yml`，群组服只改代理的 `node.yml`，重启生效。查封禁失败时默认拒绝登录，旧配置未填写时也一样。选 `allow` 可能让被封禁的玩家在故障期间进入。Velocity 切服时会重新检查，默认检查失败会留在原服。BungeeCord 切服时使用缓存。 |
 | `workers.storage` | `2` | 游戏服的 `server.yml` 或代理的 `node.yml` 中执行存储任务的线程数。通常保留默认值 |
 | `timing.expiry-interval` | `30s` | 单服的 `server.yml` 或代理的 `node.yml` 中处理到期事件与通知的周期。缩短周期会增加查询频率，不会改变案件截止时间 |
 | `defaults.online-ban-action` | `move-to-fallback` | 在 `config/punishments.yml` 中设置局部封禁后的处理方式。默认按 `fallback-servers` 顺序尝试转移，改成 `disconnect` 则断开连接 |

@@ -12,8 +12,9 @@ const props = defineProps({
 const platform = ref(props.preset || 'single')
 const store = ref(props.database)
 const transport = ref(props.messaging)
+const policy = ref('deny')
 const network = computed(() => platform.value !== 'single')
-const config = computed(() => settings(platform.value, store.value, transport.value))
+const config = computed(() => settings(platform.value, store.value, transport.value, policy.value))
 const result = ref('')
 watch(config, () => { result.value = '' })
 async function copy(name, text) {
@@ -45,7 +46,14 @@ async function copy(name, text) {
         <option value="redis">Redis</option><option value="rabbitmq">RabbitMQ</option>
       </select>
     </label>
-    <p v-if="store === 'sqlite' && !network">{{ t('These are the built-in defaults. A fresh installation needs no download.', '这就是单服默认配置，新装服务器无需下载。') }}</p>
+    <label v-if="!preset">{{ t('What if the database cannot check bans?', '无法查询封禁记录时怎么办？') }}
+      <select v-model="policy">
+        <option value="deny">{{ t('Refuse logins (default)', '拒绝登录（默认）') }}</option>
+        <option value="allow">{{ t('Allow logins', '允许登录') }}</option>
+      </select>
+    </label>
+    <p v-if="policy === 'allow'">{{ t('Banned players may be able to join during a database outage.', '数据库故障期间，被封禁的玩家也可能进入服务器。') }}</p>
+    <p v-if="store === 'sqlite' && !network && policy === 'deny'">{{ t('These are the built-in defaults. A fresh installation needs no download.', '这就是单服默认配置，新装服务器无需下载。') }}</p>
     <p v-if="store === 'sqlite' && network">{{ t('Only use SQLite if every server can open the same file on one machine. For separate hosts, use MySQL, PostgreSQL or a MongoDB replica set.', '只有所有服务器都在同一台机器上且能打开同一个文件时才选 SQLite。多台机器请改选其他数据库。') }}</p>
     <p v-if="store === 'mysql' || store === 'postgresql'">{{ t('Create the database first. In the example address, replace db.example.org, the port and titanbans with your host, port and database name.', '请先创建数据库。将示例地址里的 db.example.org、端口和 titanbans 换成你的主机、端口和库名。') }}</p>
     <p v-if="store === 'mongodb'">{{ t('Use a replica set. The database name is titanbans.', '请使用副本集，数据库名为 titanbans。') }}</p>

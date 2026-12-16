@@ -3,6 +3,18 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { articles, sections, flatten } from '../docs/.vitepress/navigation.mjs'
 
+import { settings } from '../docs/.vitepress/theme/settings.mjs'
+
+for (const platform of ['single', 'velocity', 'bungee']) {
+  for (const policy of [undefined, 'deny', 'allow']) {
+    const { files } = settings(platform, 'sqlite', 'plugin-message', policy)
+    const owner = platform === 'single' ? 'server.yml' : 'node.yml'
+    assert.ok(files[owner].includes('login:\n  database-failure-policy: ' + (policy ?? 'deny') + '\n'))
+    if (platform !== 'single') assert.doesNotMatch(files['server.yml'], /^login:/m)
+  }
+}
+assert.throws(() => settings('single', 'sqlite', 'plugin-message', 'invalid'), RangeError)
+
 const base = process.env.DOCS_BASE || '/'
 const dist = 'docs/.vitepress/dist/'
 const read = file => readFileSync(file, 'utf8')
